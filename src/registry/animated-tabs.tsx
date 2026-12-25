@@ -39,7 +39,9 @@ export function AnimatedTabs({
   const select = (id: string, focus = false) => {
     setActive(id);
     onChange?.(id);
-    if (focus) list.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`)?.focus();
+    const tab = list.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
+    tab?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (focus) tab?.focus();
   };
   const current = tabs.find((t) => t.id === active);
   return (
