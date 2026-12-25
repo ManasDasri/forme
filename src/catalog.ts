@@ -523,11 +523,11 @@ export const catalog: CatalogItem[] = [
     slug: "card-stack",
     name: "Card stack",
     category: "Cards",
-    description: "A deck you flick through. The top card goes to the back.",
+    description: "A deck you flick through. The top card swings round to the back.",
     usage:
       "<CardStack label=\"Reviews\">\n  {reviews.map((r) => <Review key={r.id} {...r} />)}\n</CardStack>",
     props:
-      "children are the cards, two or more. Throw one either way, or use the Next card button, which works from the keyboard. Only the top card can be reached with Tab. onChange receives the new index.",
+      "children are the cards, two or more. Drag or flick one either way, or use the Next card button, which works from the keyboard. Only the top card can be reached with Tab. onChange receives the new index.",
     traits: ["reduced-motion","keyboard","zero-deps"],
     ink: "spruce",
     span: "wide",
@@ -698,11 +698,11 @@ export const catalog: CatalogItem[] = [
     slug: "reaction-bar",
     name: "Reaction bar",
     category: "Feedback",
-    description: "Emoji that float off when you add yours.",
+    description: "Five little characters. Pick one and it jumps out and does its thing.",
     usage:
-      "<ReactionBar reactions={[\n  { emoji: \"🔥\", name: \"Fire\", count: 12 },\n  { emoji: \"👏\", name: \"Clap\", count: 8 },\n]} onToggle={(name, on) => react(name, on)} />",
+      "<ReactionBar reactions={[\n  { icon: \"love\", name: \"Love\", count: 24 },\n  { icon: \"laugh\", name: \"Laugh\", count: 8 },\n  { icon: \"🎉\", name: \"Party\", count: 2 },\n]} onToggle={(name, on) => react(name, on)} />",
     props:
-      "reactions take emoji, name, and a count without this visitor. Each is a toggle button named in words, so nothing depends on the emoji. defaultMine lists the ones already chosen. Set --forme-react-on for the chosen color.",
+      "reactions take icon, name, and a count without this visitor. icon is love, fire, laugh, wow, or grow, or any emoji or element of your own. Each is a toggle button named in words. defaultMine lists the ones already chosen. Set --forme-react-tray for the tray color.",
     traits: ["reduced-motion","keyboard","zero-deps"],
     ink: "blush",
     span: "wide",

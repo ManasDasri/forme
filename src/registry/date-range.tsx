@@ -27,13 +27,21 @@ export function DateRange({
 }) {
   const grid = useRef<HTMLDivElement>(null);
   const [range, setRange] = useState(defaultValue);
-  const [month, setMonth] = useState(() => defaultMonth ?? defaultValue.start ?? new Date());
+  const known = defaultMonth ?? defaultValue.start;
+  const [month, setMonth] = useState(() => known ?? day(2024, 0, 1));
   const [cursor, setCursor] = useState(() => defaultValue.start ?? month);
   const [preview, setPreview] = useState<Date | null>(null);
   const [today, setToday] = useState<Date | null>(null);
   const moved = useRef(false);
   // Read today's date after mount, so server and browser markup agree.
-  useEffect(() => setToday(new Date()), []);
+  // With no month given, the calendar holds its space unseen until then.
+  useEffect(() => {
+    const now = new Date();
+    setToday(now);
+    if (known) return;
+    setMonth(now);
+    setCursor(now);
+  }, []);
   useEffect(() => {
     if (!moved.current) return;
     moved.current = false;
@@ -62,7 +70,7 @@ export function DateRange({
   const long = new Intl.DateTimeFormat(locale, { dateStyle: "full" });
   const nights = range.start && range.end ? Math.round((range.end.getTime() - range.start.getTime()) / 864e5) : 0;
   return (
-    <div className={`forme-dates ${className}`}>
+    <div className={`forme-dates ${className}`} data-waiting={(!known && !today) || undefined}>
       <header>
         <button type="button" aria-label="Previous month" onClick={() => turn(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true">

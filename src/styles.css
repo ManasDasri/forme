@@ -81,54 +81,44 @@
   color: #fbeaf4;
 }
 
-/* Under each demo, the same ink as a bed of blocks. Forme's Type bed rendered these once, so they cost nothing to run. */
+/* Behind each demo, a quiet landscape painted entirely in that ink. */
 .stage[data-ink]::before,
 .kinds [data-ink]::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--bed) center / cover;
+  background: var(--view) center / cover;
 }
 [data-ink="paper"] {
-  --bed: url("/images/beds/paper.webp");
+  --view: url("/images/views/paper.webp");
 }
 [data-ink="metal"] {
-  --bed: url("/images/beds/metal.webp");
+  --view: url("/images/views/metal.webp");
 }
 [data-ink="coal"] {
-  --bed: url("/images/beds/coal.webp");
+  --view: url("/images/views/coal.webp");
 }
 [data-ink="ultramarine"] {
-  --bed: url("/images/beds/ultramarine.webp");
+  --view: url("/images/views/ultramarine.webp");
 }
 [data-ink="vermilion"] {
-  --bed: url("/images/beds/vermilion.webp");
+  --view: url("/images/views/vermilion.webp");
 }
 [data-ink="maize"] {
-  --bed: url("/images/beds/maize.webp");
+  --view: url("/images/views/maize.webp");
 }
 [data-ink="spruce"] {
-  --bed: url("/images/beds/spruce.webp");
+  --view: url("/images/views/spruce.webp");
 }
 [data-ink="blush"] {
-  --bed: url("/images/beds/blush.webp");
+  --view: url("/images/views/blush.webp");
 }
 [data-ink="sky"] {
-  --bed: url("/images/beds/sky.webp");
+  --view: url("/images/views/sky.webp");
 }
 [data-ink="plum"] {
-  --bed: url("/images/beds/plum.webp");
-}
-/* Around loose text the blocks melt into smooth ink. */
-.stage[data-smooth]::before,
-.kinds [data-ink]::before {
-  -webkit-mask-image: radial-gradient(ellipse 72% 66%, rgb(0 0 0 / 0.07) 58%, #000 100%);
-  mask-image: radial-gradient(ellipse 72% 66%, rgb(0 0 0 / 0.07) 58%, #000 100%);
-}
-.kinds [data-ink]::before {
-  -webkit-mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.06) 42%, #000 96%);
-  mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.06) 42%, #000 96%);
+  --view: url("/images/views/plum.webp");
 }
 /* Neighbours in the same ink face the other way. */
 .tile:nth-child(even) .stage::before {
@@ -988,7 +978,7 @@ figure.block,
   --forme-sky-size: 78px;
 }
 .demo-flap.forme-flap {
-  font-size: clamp(20px, 9.6cqi, 52px);
+  font-size: clamp(18px, 8.8cqi, 50px);
 }
 .demo-near {
   font-size: clamp(44px, 6vw, 88px);
@@ -1097,12 +1087,12 @@ figure.block,
   stroke-width: 2.4;
 }
 .demo-island-row.is-call {
-  padding: 6px 0;
-  font-size: 17px;
+  padding: 3px 0;
 }
 .demo-island-row.is-call > span {
   display: grid;
-  margin-right: 14px;
+  min-width: 0;
+  margin-right: 10px;
   line-height: 1.25;
 }
 .demo-island-row small {
@@ -1112,9 +1102,10 @@ figure.block,
 .demo-island-row i,
 .demo-island-row em {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #f2bfc4;
   color: #3a1118;

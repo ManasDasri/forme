@@ -113,7 +113,6 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
             { id: "overview", label: "Overview", content: <p>Everything you need to ship a polished interface, in one place.</p> },
             { id: "pricing", label: "Pricing", content: <p>Free for every component. Keep the source, change anything.</p> },
             { id: "keys", label: "Keyboard", content: <p>Home jumps to the first tab and End to the last.</p> },
-            { id: "faq", label: "FAQ", content: <p>Use the arrow keys, Home, and End to move between tabs.</p> },
           ]}
         />
       </div>
@@ -311,12 +310,7 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
 
 // None of these read the pointer position, so scaling them up is safe.
 const small = new Set(
-  "key-button ink-button like-button async-button undo-button hold-button copy-button speed-dial segmented-switch number-stepper star-rating reaction-bar live-island bottom-sheet tooltip confetti pour-loader cradle-loader toc-rail checklist rocker-switch shimmer-text".split(" "),
-);
-
-// Solid objects can sit straight on the blocks. Anything with loose text gets smooth ink around it.
-const solid = new Set(
-  "key-button slide-button async-button undo-button speed-dial theme-toggle rocker-switch wheel-picker date-range number-stepper swatch-fan sortable-list command-palette holo-card book envelope folder-card ticket photo-fan loupe image-compare notebook-tabs dock live-island confetti reaction-bar bottom-sheet toast split-flap fridge-magnets gauge skeleton".split(" "),
+  "key-button ink-button like-button async-button undo-button hold-button copy-button speed-dial segmented-switch number-stepper star-rating live-island bottom-sheet tooltip confetti pour-loader cradle-loader toc-rail checklist rocker-switch shimmer-text".split(" "),
 );
 
 export function Demo({
@@ -338,7 +332,7 @@ export function Demo({
   const render = live[slug] ?? fields[slug] ?? objects[slug];
   const surface = ink ?? item.ink;
   return (
-    <div className="stage" data-ink={surface} data-small={small.has(slug) || undefined} data-smooth={!solid.has(slug) || undefined}>
+    <div className="stage" data-ink={surface} data-small={small.has(slug) || undefined}>
       {surface && !live[slug] ? <div className="specimen">{render({ color, speed, title, image })}</div> : render({ color, speed, title, image })}
     </div>
   );

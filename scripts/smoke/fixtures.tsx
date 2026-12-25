@@ -164,7 +164,7 @@ export const fixtures: Record<string, () => ReactNode> = {
   "toc-rail": () => <TocRail items={[{ id: "a", label: "One" }, { id: "b", label: "Two", level: 2 }]} />,
   "notebook-tabs": () => <NotebookTabs tabs={[{ id: "a", label: "One", content: <p>First</p> }, { id: "b", label: "Two", content: <p>Second</p> }]} />,
   "confetti": () => <Confetti><button>Throw</button></Confetti>,
-  "reaction-bar": () => <ReactionBar reactions={[{ emoji: "🔥", name: "Fire", count: 2 }]} />,
+  "reaction-bar": () => <ReactionBar reactions={[{ icon: "love", name: "Love", count: 2 }, { icon: "🔥", name: "Fire", count: 2 }]} />,
   "live-island": () => <LiveIsland view="a">Status</LiveIsland>,
   "bottom-sheet": () => <BottomSheet open={false} onClose={() => {}} title="Sheet">Content</BottomSheet>,
   "split-flap": () => <SplitFlap text="Oslo" />,

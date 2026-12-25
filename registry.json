@@ -655,7 +655,7 @@
       "name": "card-stack",
       "type": "registry:component",
       "title": "Card stack",
-      "description": "A deck you flick through. The top card goes to the back.",
+      "description": "A deck you flick through. The top card swings round to the back.",
       "files": [
         {
           "path": "src/registry/card-stack.tsx",
@@ -907,7 +907,7 @@
       "name": "reaction-bar",
       "type": "registry:component",
       "title": "Reaction bar",
-      "description": "Emoji that float off when you add yours.",
+      "description": "Five little characters. Pick one and it jumps out and does its thing.",
       "files": [
         {
           "path": "src/registry/reaction-bar.tsx",

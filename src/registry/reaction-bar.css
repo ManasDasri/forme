@@ -1,90 +1,239 @@
 .forme-react {
-  --forme-react-on: #2b3fd0;
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: flex;
   align-self: center;
-  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--forme-react-items) * 66px + 16px);
+  padding: 8px;
+  border-radius: 26px;
+  background: var(--forme-react-tray, #ffffff);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 14px 28px -14px rgb(0 0 0 / 0.45);
+  color: #17181b;
 }
 .forme-react button {
-  position: relative;
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 66px;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 15px 0 12px;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px 4px 6px;
   border: 0;
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
-  color: #17181b;
+  border-radius: 18px;
+  background: none;
+  color: inherit;
   font: inherit;
-  font-size: 16px;
-  font-weight: 550;
-  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.forme-react button[aria-pressed="true"] {
-  background: var(--forme-react-on);
-  color: #fff;
+  -webkit-tap-highlight-color: transparent;
 }
 .forme-react button:focus-visible {
-  outline: 2.5px solid currentColor;
-  outline-offset: 3px;
+  outline: 2.5px solid #2b3fd0;
+  outline-offset: -2px;
 }
-.forme-react-emoji {
-  font-size: 22px;
+.forme-react-lift {
+  position: relative;
+  display: block;
+  width: min(42px, 100%);
+  aspect-ratio: 1;
+  transform-origin: 50% 90%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+.forme-react-icon {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 32px;
   line-height: 1;
-  transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+  transform-origin: 50% 90%;
 }
-.forme-react button:hover .forme-react-emoji {
-  transform: scale(1.25) rotate(-9deg);
+.forme-react-icon svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
 }
-.forme-react button:active .forme-react-emoji {
-  transform: scale(0.8);
+/* Hovering lifts one, and its neighbours lean in. */
+@media (hover: hover) {
+  .forme-react button:hover + button .forme-react-lift,
+  .forme-react button:has(+ button:hover) .forme-react-lift {
+    transform: translateY(-2px) scale(1.06);
+  }
+  .forme-react button:hover .forme-react-lift {
+    transform: translateY(-6px) scale(1.18);
+  }
+}
+.forme-react button[aria-pressed="true"] .forme-react-lift {
+  transform: translateY(-13px) scale(1.36);
+  filter: drop-shadow(0 5px 5px rgb(0 0 0 / 0.22));
+}
+.forme-react button:active .forme-react-lift {
+  transform: translateY(2px) scale(0.86, 0.78);
+  transition-duration: 0.09s;
 }
 .forme-react-count {
-  animation: forme-react-count 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: block;
+  overflow: hidden;
+  padding: 0 7px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  opacity: 0.66;
+}
+.forme-react-count > span {
+  display: block;
+}
+.forme-react button[aria-pressed="true"] .forme-react-count {
+  background: var(--forme-react-color, #17181b);
+  color: #fff;
+  opacity: 1;
+}
+.forme-react [data-fresh] .forme-react-count > span {
+  animation: forme-react-down 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.forme-react [data-fresh][aria-pressed="true"] .forme-react-count > span {
+  animation-name: forme-react-up;
 }
 .forme-react i {
   position: absolute;
-  bottom: 60%;
-  left: 10px;
-  font-size: 22px;
-  font-style: normal;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--forme-react-color, #17181b);
   opacity: 0;
   pointer-events: none;
-  animation: forme-react-fly 1s cubic-bezier(0.2, 0.7, 0.4, 1);
+  animation: forme-react-spark 0.6s 0.06s cubic-bezier(0.1, 0.7, 0.3, 1);
 }
-@keyframes forme-react-count {
+
+/* Each one has its own way of reacting. */
+.forme-react [data-fresh][aria-pressed="true"] .forme-react-icon {
+  animation: forme-react-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.forme-react [data-fresh][aria-pressed="true"][data-face="love"] .forme-react-icon {
+  animation: forme-react-beat 0.9s ease-in-out;
+}
+.forme-react [data-fresh][aria-pressed="true"][data-face="laugh"] .forme-react-icon {
+  animation: forme-react-rock 0.95s ease-in-out;
+}
+.forme-react svg * {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.forme-react [data-fresh][aria-pressed="true"] .forme-react-flare {
+  animation: forme-react-flare 0.9s ease-in-out;
+}
+.forme-react [data-fresh][aria-pressed="true"] .forme-react-core {
+  animation: forme-react-flare 0.9s 0.07s ease-in-out;
+}
+.forme-react [data-fresh][aria-pressed="true"] .forme-react-tear {
+  animation: forme-react-tear 0.48s 2 ease-in;
+}
+.forme-react .forme-react-tear.is-right {
+  --forme-react-side: 1;
+}
+.forme-react [data-fresh][aria-pressed="true"] .forme-react-gasp {
+  transform-origin: 50% 0;
+  animation: forme-react-gasp 0.95s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-react [data-fresh][aria-pressed="true"] .forme-react-brow {
+  animation: forme-react-brow 0.95s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-react [data-fresh][aria-pressed="true"] .forme-react-leaves {
+  animation: forme-react-sprout 0.95s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes forme-react-up {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(100%);
   }
 }
-@keyframes forme-react-fly {
-  0% {
-    opacity: 1;
-    transform: scale(0.6);
+@keyframes forme-react-down {
+  from {
+    transform: translateY(-100%);
   }
-  60% {
+}
+@keyframes forme-react-spark {
+  from {
     opacity: 1;
+    transform: rotate(var(--forme-react-turn)) translateX(16px);
   }
-  100% {
+  to {
     opacity: 0;
-    transform: translate(var(--forme-react-drift), -90px) scale(1.3) rotate(calc(var(--forme-react-drift) / 1px * 1deg));
+    transform: rotate(var(--forme-react-turn)) translateX(38px) scale(0.3);
+  }
+}
+@keyframes forme-react-hop {
+  35% {
+    transform: translateY(-12px) scale(0.94, 1.08);
+  }
+  75% {
+    transform: scale(1.1, 0.9);
+  }
+}
+@keyframes forme-react-beat {
+  15%,
+  50% {
+    transform: scale(1.22);
+  }
+  32%,
+  70% {
+    transform: scale(0.95);
+  }
+}
+@keyframes forme-react-rock {
+  15%,
+  45%,
+  75% {
+    transform: rotate(-13deg);
+  }
+  30%,
+  60%,
+  90% {
+    transform: rotate(13deg);
+  }
+}
+@keyframes forme-react-flare {
+  20% {
+    transform: scale(0.9, 1.26) skewX(-5deg);
+  }
+  45% {
+    transform: scale(1.06, 0.94) skewX(4deg);
+  }
+  70% {
+    transform: scale(0.95, 1.14) skewX(-3deg);
+  }
+}
+@keyframes forme-react-tear {
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--forme-react-side, -1) * 11px), 9px) scale(0.6);
+  }
+}
+@keyframes forme-react-gasp {
+  35%,
+  65% {
+    transform: scale(1.5, 1.6);
+  }
+}
+@keyframes forme-react-brow {
+  35%,
+  65% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes forme-react-sprout {
+  from {
+    transform: scale(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-react *,
   .forme-react button {
     transition: none !important;
-    animation-duration: 0.01s !important;
-  }
-  .forme-react i {
-    display: none;
+    animation: none !important;
   }
 }

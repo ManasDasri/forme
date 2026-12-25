@@ -1,7 +1,15 @@
+.forme-island-slot {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  width: 380px;
+  max-width: 100%;
+  pointer-events: none;
+}
 .forme-island {
   position: relative;
-  align-self: center;
-  max-width: 100%;
+  flex: none;
+  pointer-events: auto;
   overflow: hidden;
   border-radius: 28px;
   background: #000000;
@@ -17,7 +25,6 @@
   top: 0;
   left: 50%;
   width: max-content;
-  max-width: min(360px, 90vw);
   box-sizing: border-box;
   padding: 11px 18px;
   transform: translateX(-50%);

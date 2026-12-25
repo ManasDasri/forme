@@ -377,12 +377,13 @@ export const objects: Record<string, (p: DemoProps) => ReactNode> = {
   ),
   "reaction-bar": () => (
     <ReactionBar
-      defaultMine={["Clap"]}
+      defaultMine={["Laugh"]}
       reactions={[
-        { emoji: "🔥", name: "Fire", count: 12 },
-        { emoji: "👏", name: "Clap", count: 8 },
-        { emoji: "😂", name: "Laugh", count: 21 },
-        { emoji: "🌱", name: "Growing", count: 3 },
+        { icon: "love", name: "Love", count: 24 },
+        { icon: "fire", name: "Fire", count: 12 },
+        { icon: "laugh", name: "Laugh", count: 8 },
+        { icon: "wow", name: "Wow", count: 5 },
+        { icon: "grow", name: "Keep going", count: 3 },
       ]}
     />
   ),
