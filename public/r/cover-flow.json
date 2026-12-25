@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cover-flow",
+  "type": "registry:component",
+  "title": "Cover flow",
+  "description": "Covers that turn to face you as they reach the middle.",
+  "files": [
+    {
+      "path": "src/registry/cover-flow.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/cover-flow.tsx",
+      "content": "\"use client\";\nimport type { CSSProperties, ReactNode } from \"react\";\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./cover-flow.css\";\n\n/** Covers that turn to face you as they reach the middle. Native scrolling underneath. */\nexport function CoverFlow({\n  label,\n  items,\n  start = 0,\n  size = 190,\n  className = \"\",\n}: {\n  label: string;\n  items: { id: string; title: string; cover: ReactNode }[];\n  start?: number;\n  size?: number;\n  className?: string;\n}) {\n  const rail = useRef<HTMLUListElement>(null);\n  const step = size * 0.62;\n  const [at, setAt] = useState(start);\n  const [near, setNear] = useState(start);\n  useEffect(() => {\n    rail.current!.scrollLeft = start * step;\n  }, [start, step]);\n  const go = (i: number) => {\n    const smooth = !matchMedia(\"(prefers-reduced-motion:reduce)\").matches;\n    rail.current!.scrollTo({ left: Math.max(0, Math.min(items.length - 1, i)) * step, behavior: smooth ? \"smooth\" : \"auto\" });\n  };\n  return (\n    <div role=\"group\" aria-label={label} className={`forme-flow ${className}`} style={{ \"--forme-flow-size\": `${size}px`, \"--forme-flow-step\": `${step}px` } as CSSProperties}>\n      <ul\n        ref={rail}\n        tabIndex={0}\n        aria-label={`${label}, scroll with arrow keys`}\n        onScroll={(e) => {\n          const next = e.currentTarget.scrollLeft / step;\n          setAt(next);\n          setNear(Math.max(0, Math.min(items.length - 1, Math.round(next))));\n        }}\n        onKeyDown={(e) => {\n          const by = e.key === \"ArrowRight\" ? 1 : e.key === \"ArrowLeft\" ? -1 : 0;\n          if (!by) return;\n          e.preventDefault();\n          go(near + by);\n        }}\n      >\n        {items.map((item, i) => {\n          const away = Math.max(-1, Math.min(1, i - at));\n          return (\n            <li key={item.id} aria-label={item.title} aria-current={i === near || undefined} style={{ zIndex: 50 - Math.round(Math.abs(i - at) * 4) }} onClick={() => go(i)}>\n              <div style={{ transform: `translateX(${away * 24}%) translateZ(${-Math.abs(away) * 90}px) rotateY(${away * -58}deg)` }}>{item.cover}</div>\n            </li>\n          );\n        })}\n      </ul>\n      <p aria-live=\"polite\">{items[near]?.title}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/cover-flow.css",
+      "type": "registry:file",
+      "target": "@components/forme/cover-flow.css",
+      "content": ".forme-flow {\n  align-self: center;\n  width: 100%;\n  min-width: 0;\n}\n.forme-flow ul {\n  display: flex;\n  margin: 0;\n  padding: 22px calc(50% - var(--forme-flow-step) / 2) 30px;\n  overflow-x: auto;\n  overscroll-behavior-x: contain;\n  list-style: none;\n  scroll-snap-type: x mandatory;\n  scrollbar-width: none;\n}\n.forme-flow ul:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: -4px;\n}\n.forme-flow li {\n  position: relative;\n  flex: 0 0 var(--forme-flow-step);\n  min-width: 0;\n  display: flex;\n  justify-content: center;\n  height: var(--forme-flow-size);\n  perspective: 700px;\n  scroll-snap-align: center;\n  cursor: pointer;\n}\n.forme-flow li > div {\n  flex: 0 0 var(--forme-flow-size);\n  height: var(--forme-flow-size);\n  overflow: hidden;\n  border-radius: 8px;\n  background: #d9dcde;\n  box-shadow: 0 18px 24px -12px rgb(0 0 0 / 0.55);\n}\n.forme-flow li > div > * {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n.forme-flow p {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n  text-align: center;\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-flow li > div {\n    transform: none !important;\n  }\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+.forme-ink {
+  --forme-ink-fill: #2b3fd0;
+  --forme-ink-over: #ffffff;
+  --forme-ink-x: 50%;
+  --forme-ink-y: 50%;
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+  height: 56px;
+  padding: 0 30px;
+  overflow: hidden;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.forme-ink-blot {
+  position: absolute;
+  top: var(--forme-ink-y);
+  left: var(--forme-ink-x);
+  z-index: -1;
+  width: 220%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--forme-ink-fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.forme-ink-label {
+  transition: color 0.3s 0.05s;
+}
+.forme-ink:hover .forme-ink-blot,
+.forme-ink:focus-visible .forme-ink-blot {
+  transform: translate(-50%, -50%) scale(1);
+}
+.forme-ink:hover .forme-ink-label,
+.forme-ink:focus-visible .forme-ink-label {
+  color: var(--forme-ink-over);
+}
+.forme-ink:active {
+  transform: scale(0.98);
+}
+.forme-ink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.forme-ink:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-ink-blot,
+  .forme-ink-label {
+    transition: none;
+  }
+}

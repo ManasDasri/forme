@@ -1,0 +1,78 @@
+.forme-sort {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 340px;
+}
+.forme-sort ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.forme-sort li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  color: #17181b;
+  font-size: 16px;
+  font-weight: 500;
+}
+.forme-sort [data-dragging] li {
+  transition: transform 0.28s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.forme-sort [data-dragging] li[data-held] {
+  z-index: 2;
+  box-shadow: 0 20px 28px -14px rgb(0 0 0 / 0.5);
+  transition: box-shadow 0.2s;
+}
+.forme-sort li > div {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16px;
+}
+.forme-sort button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8b9096;
+  cursor: grab;
+  touch-action: none;
+}
+.forme-sort button:hover {
+  color: #17181b;
+}
+.forme-sort button:active {
+  cursor: grabbing;
+}
+.forme-sort button:focus-visible {
+  border-radius: 12px;
+  outline: 2.5px solid #17181b;
+  outline-offset: -5px;
+}
+.forme-sort svg {
+  width: 12px;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+.forme-sort-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-sort [data-dragging] li {
+    transition: none;
+  }
+}

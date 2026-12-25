@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "holo-card",
+  "type": "registry:component",
+  "title": "Holo card",
+  "description": "A trading card with foil that slides under the light.",
+  "files": [
+    {
+      "path": "src/registry/holo-card.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/holo-card.tsx",
+      "content": "\"use client\";\nimport type { HTMLAttributes, PointerEvent } from \"react\";\nimport \"./holo-card.css\";\n\n/** A trading card with real-feeling foil: it tilts, and the rainbow slides with the light. */\nexport function HoloCard({ children, className = \"\", ...props }: HTMLAttributes<HTMLDivElement>) {\n  const tilt = (e: PointerEvent<HTMLDivElement>) => {\n    const node = e.currentTarget;\n    const r = node.getBoundingClientRect();\n    const x = (e.clientX - r.left) / r.width,\n      y = (e.clientY - r.top) / r.height;\n    node.style.setProperty(\"--forme-holo-x\", x.toFixed(3));\n    node.style.setProperty(\"--forme-holo-y\", y.toFixed(3));\n    node.dataset.held = \"\";\n  };\n  return (\n    <div\n      {...props}\n      className={`forme-holo ${className}`}\n      onPointerMove={(e) => {\n        tilt(e);\n        props.onPointerMove?.(e);\n      }}\n      onPointerLeave={(e) => {\n        delete e.currentTarget.dataset.held;\n        e.currentTarget.style.removeProperty(\"--forme-holo-x\");\n        e.currentTarget.style.removeProperty(\"--forme-holo-y\");\n        props.onPointerLeave?.(e);\n      }}\n    >\n      <div className=\"forme-holo-card\">\n        {children}\n        <span className=\"forme-holo-foil\" aria-hidden=\"true\" />\n        <span className=\"forme-holo-glare\" aria-hidden=\"true\" />\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/holo-card.css",
+      "type": "registry:file",
+      "target": "@components/forme/holo-card.css",
+      "content": "@property --forme-holo-x {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0.35;\n}\n@property --forme-holo-y {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0.3;\n}\n.forme-holo {\n  --forme-holo-foil: 0.55;\n  align-self: center;\n  width: 100%;\n  max-width: 230px;\n  perspective: 800px;\n  touch-action: pan-y;\n  transition:\n    --forme-holo-x 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),\n    --forme-holo-y 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);\n}\n.forme-holo[data-held] {\n  transition-duration: 0.09s;\n}\n.forme-holo-card {\n  position: relative;\n  isolation: isolate;\n  aspect-ratio: 5 / 7;\n  overflow: hidden;\n  border-radius: 14px;\n  background: #1d2027;\n  box-shadow: calc((0.5 - var(--forme-holo-x)) * 30px) calc(18px + (0.5 - var(--forme-holo-y)) * 24px) 34px -14px rgb(0 0 0 / 0.6);\n  color: #fff;\n  transform: rotateY(calc((var(--forme-holo-x) - 0.5) * 30deg)) rotateX(calc((0.5 - var(--forme-holo-y)) * 26deg));\n}\n.forme-holo-foil,\n.forme-holo-glare {\n  position: absolute;\n  inset: 0;\n  z-index: 2;\n  pointer-events: none;\n}\n.forme-holo-foil {\n  background:\n    repeating-linear-gradient(115deg, #ff5a7a 0%, #ffd84d 7%, #6dfb8c 14%, #54e4ff 21%, #7f86ff 28%, #ff6bf0 35%, #ff5a7a 42%) calc(var(--forme-holo-x) * 100%) calc(var(--forme-holo-y) * 100%) / 260% 260%,\n    repeating-linear-gradient(115deg, #0a0d14 0 3%, #8d98a8 4% 5%, #0a0d14 6% 9%) calc(var(--forme-holo-x) * 100%) calc(var(--forme-holo-y) * 100%) / 300% 300%;\n  background-blend-mode: hard-light;\n  mix-blend-mode: color-dodge;\n  opacity: var(--forme-holo-foil);\n  -webkit-mask-image: radial-gradient(75% 60% at calc(var(--forme-holo-x) * 100%) calc(var(--forme-holo-y) * 100%), #000, transparent);\n  mask-image: radial-gradient(75% 60% at calc(var(--forme-holo-x) * 100%) calc(var(--forme-holo-y) * 100%), #000, transparent);\n}\n.forme-holo-glare {\n  background: radial-gradient(60% 50% at calc(var(--forme-holo-x) * 100%) calc(var(--forme-holo-y) * 100%), rgb(255 255 255 / 0.5), transparent 70%);\n  mix-blend-mode: soft-light;\n}\n@media (prefers-reduced-motion: reduce) {\n  /* The foil still answers the pointer; the card itself stays flat. */\n  .forme-holo {\n    transition: none;\n  }\n  .forme-holo-card {\n    transform: none;\n  }\n}\n"
+    }
+  ]
+}

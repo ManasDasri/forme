@@ -1,0 +1,113 @@
+.forme-like {
+  --forme-like-color: #e5344b;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.forme-like:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.forme-like:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.forme-like-heart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+.forme-like svg {
+  width: 26px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  transition:
+    fill 0.15s,
+    stroke 0.15s;
+}
+.forme-like:active svg {
+  transform: scale(0.8);
+}
+.forme-like[aria-pressed="true"] svg {
+  fill: var(--forme-like-color);
+  stroke: var(--forme-like-color);
+}
+.forme-like[aria-pressed="true"][data-touched] svg {
+  animation: forme-like-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.forme-like i {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--forme-like-color);
+  opacity: 0;
+  transform: rotate(var(--forme-like-angle)) translateY(-8px);
+}
+.forme-like i:nth-of-type(3n) {
+  background: #f2a93b;
+}
+.forme-like[aria-pressed="true"][data-touched] i {
+  animation: forme-like-spark 0.6s 0.08s cubic-bezier(0.1, 0.7, 0.3, 1);
+}
+.forme-like-count {
+  display: grid;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.forme-like-count span {
+  transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.forme-like[aria-pressed="true"] .forme-like-count span {
+  transform: translateY(-100%);
+}
+@keyframes forme-like-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  45% {
+    transform: scale(1.35) rotate(-7deg);
+  }
+  70% {
+    transform: scale(0.92) rotate(3deg);
+  }
+}
+@keyframes forme-like-spark {
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--forme-like-angle)) translateY(calc(var(--forme-like-far) * -1)) scale(0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-like *,
+  .forme-like[data-touched] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-button",
+  "type": "registry:component",
+  "title": "Ink button",
+  "description": "Color floods in from the edge you enter and drains out where you leave.",
+  "files": [
+    {
+      "path": "src/registry/ink-button.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/ink-button.tsx",
+      "content": "\"use client\";\nimport type { ButtonHTMLAttributes, PointerEvent } from \"react\";\nimport \"./ink-button.css\";\n\n/** Ink floods in from the edge you enter and drains toward the edge you leave. */\nexport function InkButton({ children, className = \"\", type = \"button\", ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {\n  const place = (e: PointerEvent<HTMLButtonElement>) => {\n    const r = e.currentTarget.getBoundingClientRect();\n    e.currentTarget.style.setProperty(\"--forme-ink-x\", `${e.clientX - r.left}px`);\n    e.currentTarget.style.setProperty(\"--forme-ink-y\", `${e.clientY - r.top}px`);\n  };\n  return (\n    <button\n      {...props}\n      type={type}\n      className={`forme-ink ${className}`}\n      onPointerEnter={(e) => {\n        place(e);\n        props.onPointerEnter?.(e);\n      }}\n      onPointerLeave={(e) => {\n        place(e);\n        props.onPointerLeave?.(e);\n      }}\n    >\n      <span className=\"forme-ink-blot\" aria-hidden=\"true\" />\n      <span className=\"forme-ink-label\">{children}</span>\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/ink-button.css",
+      "type": "registry:file",
+      "target": "@components/forme/ink-button.css",
+      "content": ".forme-ink {\n  --forme-ink-fill: #2b3fd0;\n  --forme-ink-over: #ffffff;\n  --forme-ink-x: 50%;\n  --forme-ink-y: 50%;\n  position: relative;\n  isolation: isolate;\n  align-self: center;\n  height: 56px;\n  padding: 0 30px;\n  overflow: hidden;\n  border: 1.5px solid currentColor;\n  border-radius: 999px;\n  background: none;\n  color: inherit;\n  font: inherit;\n  font-size: 17px;\n  font-weight: 550;\n  cursor: pointer;\n}\n.forme-ink-blot {\n  position: absolute;\n  top: var(--forme-ink-y);\n  left: var(--forme-ink-x);\n  z-index: -1;\n  width: 220%;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  background: var(--forme-ink-fill);\n  transform: translate(-50%, -50%) scale(0);\n  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);\n}\n.forme-ink-label {\n  transition: color 0.3s 0.05s;\n}\n.forme-ink:hover .forme-ink-blot,\n.forme-ink:focus-visible .forme-ink-blot {\n  transform: translate(-50%, -50%) scale(1);\n}\n.forme-ink:hover .forme-ink-label,\n.forme-ink:focus-visible .forme-ink-label {\n  color: var(--forme-ink-over);\n}\n.forme-ink:active {\n  transform: scale(0.98);\n}\n.forme-ink:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 3px;\n}\n.forme-ink:disabled {\n  opacity: 0.45;\n  pointer-events: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-ink-blot,\n  .forme-ink-label {\n    transition: none;\n  }\n}\n"
+    }
+  ]
+}

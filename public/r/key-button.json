@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "key-button",
+  "type": "registry:component",
+  "title": "Key button",
+  "description": "A keyboard keycap that travels when you press it.",
+  "files": [
+    {
+      "path": "src/registry/key-button.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/key-button.tsx",
+      "content": "\"use client\";\nimport type { ButtonHTMLAttributes, CSSProperties, ReactNode } from \"react\";\nimport \"./key-button.css\";\n\n/** A keyboard keycap that travels when pressed. Any color; the sides are mixed from it. */\nexport function KeyButton({\n  children,\n  legend,\n  color = \"#eceef0\",\n  ink = \"#17181b\",\n  className = \"\",\n  type = \"button\",\n  style,\n  ...props\n}: ButtonHTMLAttributes<HTMLButtonElement> & { legend?: ReactNode; color?: string; ink?: string }) {\n  return (\n    <button\n      {...props}\n      type={type}\n      className={`forme-key ${className}`}\n      style={{ \"--forme-key\": color, \"--forme-key-ink\": ink, ...style } as CSSProperties}\n    >\n      <span className=\"forme-key-cap\">\n        {legend && <kbd>{legend}</kbd>}\n        <span>{children}</span>\n      </span>\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/key-button.css",
+      "type": "registry:file",
+      "target": "@components/forme/key-button.css",
+      "content": ".forme-key {\n  --forme-key-travel: 7px;\n  box-sizing: border-box;\n  align-self: center;\n  padding: 0 5px var(--forme-key-travel);\n  border: 0;\n  border-radius: 14px;\n  background: linear-gradient(\n    90deg,\n    color-mix(in srgb, var(--forme-key), #000 34%),\n    color-mix(in srgb, var(--forme-key), #000 18%) 8% 92%,\n    color-mix(in srgb, var(--forme-key), #000 34%)\n  );\n  box-shadow:\n    0 0 0 1px color-mix(in srgb, var(--forme-key), #000 55%),\n    0 6px 10px -2px rgb(0 0 0 / 0.35);\n  color: var(--forme-key-ink);\n  font: inherit;\n  font-weight: 550;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n}\n.forme-key-cap {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 8px;\n  box-sizing: border-box;\n  min-width: 56px;\n  min-height: 56px;\n  padding: 9px 14px 11px;\n  border-radius: 10px;\n  background: linear-gradient(180deg, color-mix(in srgb, var(--forme-key), #000 5%), var(--forme-key) 40%, color-mix(in srgb, var(--forme-key), #fff 22%));\n  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--forme-key), #fff 60%);\n  text-align: left;\n  transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);\n}\n.forme-key-cap:not(:has(kbd)) {\n  justify-content: center;\n  text-align: center;\n}\n.forme-key kbd {\n  font: inherit;\n  font-size: 12px;\n  opacity: 0.6;\n}\n.forme-key:active:not(:disabled) .forme-key-cap,\n.forme-key[aria-pressed=\"true\"] .forme-key-cap {\n  transform: translateY(calc(var(--forme-key-travel) - 2px));\n  transition-duration: 0.04s;\n}\n.forme-key:focus-visible {\n  outline: 3px solid color-mix(in srgb, currentColor 70%, #fff);\n  outline-offset: 3px;\n}\n.forme-key:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-key-cap {\n    transition: none;\n  }\n}\n"
+    }
+  ]
+}

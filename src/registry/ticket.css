@@ -1,0 +1,107 @@
+.forme-ticket {
+  --forme-ticket-notch: 11px;
+  display: flex;
+  align-self: center;
+  width: 100%;
+  max-width: 440px;
+  min-height: 176px;
+  color: var(--forme-ticket-ink);
+  filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.28));
+}
+.forme-ticket-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px 22px 18px;
+  border-radius: 12px 0 0 12px;
+  background: var(--forme-ticket);
+  -webkit-mask:
+    radial-gradient(circle var(--forme-ticket-notch) at 100% 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat,
+    radial-gradient(circle var(--forme-ticket-notch) at 100% 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--forme-ticket-notch) at 100% 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat,
+    radial-gradient(circle var(--forme-ticket-notch) at 100% 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat;
+}
+.forme-ticket h3 {
+  margin: 0;
+  font: inherit;
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.forme-ticket p {
+  margin: 6px 0 14px;
+  font-size: 15px;
+}
+.forme-ticket dl {
+  display: flex;
+  gap: 24px;
+  margin: auto 0 0;
+}
+.forme-ticket dt {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.forme-ticket dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.forme-ticket-stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 92px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-left: 2.5px dashed color-mix(in srgb, var(--forme-ticket-ink) 65%, transparent);
+  border-radius: 0 12px 12px 0;
+  background: var(--forme-ticket);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: grab;
+  touch-action: pan-y;
+  transform: translateX(calc(var(--forme-ticket-pull) * 10px)) rotate(calc(var(--forme-ticket-pull) * 9deg));
+  transform-origin: 0 100%;
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+  -webkit-mask:
+    radial-gradient(circle var(--forme-ticket-notch) at 0 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat,
+    radial-gradient(circle var(--forme-ticket-notch) at 0 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--forme-ticket-notch) at 0 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat,
+    radial-gradient(circle var(--forme-ticket-notch) at 0 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat;
+}
+.forme-ticket-stub span {
+  font-size: 17px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.forme-ticket-stub i {
+  width: 22px;
+  height: 116px;
+  background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 5px, currentColor 5px 6px, transparent 6px 10px, currentColor 10px 14px, transparent 14px 17px);
+}
+.forme-ticket-stub:hover:not(:disabled) {
+  transform: translateX(calc(2px + var(--forme-ticket-pull) * 10px)) rotate(calc(2deg + var(--forme-ticket-pull) * 9deg));
+}
+.forme-ticket[data-torn] .forme-ticket-stub {
+  cursor: default;
+  transform: translate(16px, 10px) rotate(13deg);
+}
+.forme-ticket-stub:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: -9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-ticket-stub {
+    transition: none;
+  }
+}

@@ -1,0 +1,81 @@
+.forme-pour {
+  display: inline-grid;
+  justify-items: center;
+  align-self: center;
+  gap: 4px;
+  font-size: 20px;
+}
+.forme-pour svg {
+  width: 132px;
+}
+.forme-pour b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.forme-pour-cup {
+  fill: #ffffff;
+}
+.forme-pour-handle {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 7;
+}
+.forme-pour-fill {
+  fill: var(--forme-pour);
+  transform: translateY(calc((1 - var(--forme-pour-level)) * 52px));
+  transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.forme-pour-fill path {
+  animation: forme-pour-wave 1.8s linear infinite;
+}
+.forme-pour[data-busy] .forme-pour-fill {
+  animation: forme-pour-busy 3.4s ease-in-out infinite;
+}
+.forme-pour-steam {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: calc(var(--forme-pour-level) * 0.55);
+}
+.forme-pour-steam path {
+  animation: forme-pour-steam 2.4s ease-in-out infinite;
+}
+.forme-pour-steam path:nth-child(2) {
+  animation-delay: -0.8s;
+}
+.forme-pour-steam path:nth-child(3) {
+  animation-delay: -1.6s;
+}
+@keyframes forme-pour-wave {
+  to {
+    transform: translateX(60px);
+  }
+}
+@keyframes forme-pour-busy {
+  0%,
+  100% {
+    transform: translateY(50px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+@keyframes forme-pour-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-pour * {
+    animation: none !important;
+  }
+}

@@ -1,14 +1,14 @@
 .forme-otp-label {
   display: block;
   margin-bottom: 10px;
-  font-size: 14px;
-  opacity: 0.7;
+  font-size: 15px;
+  font-weight: 550;
 }
 .forme-otp-cells {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--forme-otp-length), 48px);
-  gap: 8px;
+  grid-template-columns: repeat(var(--forme-otp-length), minmax(0, 48px));
+  gap: clamp(4px, 2%, 8px);
 }
 /* The real input covers the cells invisibly and receives every keystroke and paste. */
 .forme-otp-cells input {
@@ -30,8 +30,9 @@
   place-items: center;
   height: 56px;
   border-radius: 12px;
-  background: color-mix(in srgb, currentColor 5%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent);
+  background: var(--forme-otp-cell, #fff);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+  color: var(--forme-otp-ink, #17181b);
   font-size: 22px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -44,7 +45,7 @@
 }
 .forme-otp-cell[data-active] {
   box-shadow:
-    inset 0 0 0 1.5px currentColor,
+    inset 0 0 0 2px currentColor,
     0 0 0 4px color-mix(in srgb, currentColor 12%, transparent);
 }
 .forme-otp-cell[data-active]:empty::after {

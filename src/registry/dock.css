@@ -2,12 +2,16 @@
    and never pushes the page around. */
 .forme-dock {
   display: flex;
+  max-width: 100%;
   align-items: flex-end;
   justify-content: center;
   min-height: calc(44px * 1.62 + 20px);
 }
 .forme-dock ul {
   display: inline-flex;
+  min-width: 0;
+  box-sizing: border-box;
+  max-width: 100%;
   align-items: flex-end;
   gap: 8px;
   margin: 0;
@@ -25,10 +29,9 @@
   --forme-dock-scale: 1;
   position: relative;
   width: calc(44px * var(--forme-dock-scale));
-  height: calc(44px * var(--forme-dock-scale));
-  transition:
-    width 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
-    height 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  min-width: 0;
+  aspect-ratio: 1;
+  transition: width 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .forme-dock a,
 .forme-dock button {

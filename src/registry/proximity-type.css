@@ -1,0 +1,30 @@
+.forme-near {
+  position: relative;
+  margin: 0;
+}
+.forme-near-text {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.24em;
+  justify-content: inherit;
+  cursor: default;
+}
+.forme-near-text > span {
+  display: inline-flex;
+}
+.forme-near-text i {
+  font-style: normal;
+  transition: font-variation-settings 0.25s ease-out;
+}
+.forme-near-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-near-text i {
+    transition: none;
+  }
+}

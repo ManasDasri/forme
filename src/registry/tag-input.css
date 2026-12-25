@@ -1,0 +1,117 @@
+.forme-tags {
+  --forme-tags-tag: #17181b;
+  --forme-tags-ink: #ffffff;
+  position: relative;
+  display: grid;
+  align-self: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+}
+.forme-tags label {
+  font-size: 15px;
+  font-weight: 550;
+}
+.forme-tags-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: 9px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.14);
+  color: #17181b;
+  cursor: text;
+  transition: box-shadow 0.15s;
+}
+.forme-tags-box:focus-within {
+  box-shadow: 0 0 0 2.5px var(--forme-tags-tag);
+}
+.forme-tags-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0 4px 0 13px;
+  border-radius: 9px;
+  background: var(--forme-tags-tag);
+  color: var(--forme-tags-ink);
+  font-size: 15px;
+  font-weight: 500;
+  animation: forme-tags-in 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-tags-tag[data-repeat] {
+  animation: forme-tags-nudge 0.4s;
+}
+.forme-tags button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.forme-tags button:hover {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  opacity: 1;
+}
+.forme-tags button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  opacity: 1;
+}
+.forme-tags svg {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.forme-tags input {
+  flex: 1;
+  min-width: 90px;
+  height: 36px;
+  padding: 0 6px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.forme-tags-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@keyframes forme-tags-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes forme-tags-nudge {
+  25%,
+  75% {
+    transform: translateX(-4px) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(4px) rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-tags-tag,
+  .forme-tags-tag[data-repeat] {
+    animation-duration: 0.01s;
+  }
+}

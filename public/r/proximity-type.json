@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "proximity-type",
+  "type": "registry:component",
+  "title": "Proximity type",
+  "description": "Letters that grow heavier as your pointer comes close.",
+  "files": [
+    {
+      "path": "src/registry/proximity-type.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/proximity-type.tsx",
+      "content": "\"use client\";\nimport type { ElementType } from \"react\";\nimport { useRef } from \"react\";\nimport \"./proximity-type.css\";\n\n/** Letters that swell as the pointer comes close. Needs a variable font; others simply stay still. */\nexport function ProximityType({\n  text,\n  as: Tag = \"p\",\n  from = { wght: 400, wdth: 75 },\n  to = { wght: 700, wdth: 100 },\n  radius = 150,\n  className = \"\",\n}: {\n  text: string;\n  as?: ElementType;\n  /** Font axes at rest, and right under the pointer. Use the axes your font has. */\n  from?: Record<string, number>;\n  to?: Record<string, number>;\n  radius?: number;\n  className?: string;\n}) {\n  const root = useRef<HTMLSpanElement>(null);\n  const settings = (near: number) =>\n    Object.keys(from)\n      .map((axis) => `\"${axis}\" ${(from[axis] + ((to[axis] ?? from[axis]) - from[axis]) * near).toFixed(1)}`)\n      .join(\", \");\n  const spread = (x: number | null, y = 0) => {\n    const letters = [...root.current!.querySelectorAll<HTMLElement>(\"i\")];\n    // Read every position before writing any style, so the browser lays out once.\n    const boxes = x === null ? [] : letters.map((l) => l.getBoundingClientRect());\n    letters.forEach((letter, i) => {\n      const b = boxes[i];\n      const far = b && x !== null ? Math.hypot(b.left + b.width / 2 - x, (b.top + b.height / 2 - y) * 0.8) / radius : 9;\n      letter.style.fontVariationSettings = settings(Math.exp(-far * far * 1.6));\n    });\n  };\n  return (\n    <Tag className={`forme-near ${className}`}>\n      <span className=\"forme-near-sr\">{text}</span>\n      <span ref={root} className=\"forme-near-text\" aria-hidden=\"true\" onPointerMove={(e) => spread(e.clientX, e.clientY)} onPointerLeave={() => spread(null)}>\n        {text.split(\" \").map((word, w) => (\n          <span key={w}>\n            {[...word].map((letter, i) => (\n              <i key={i} style={{ fontVariationSettings: settings(0) }}>\n                {letter}\n              </i>\n            ))}\n          </span>\n        ))}\n      </span>\n    </Tag>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/proximity-type.css",
+      "type": "registry:file",
+      "target": "@components/forme/proximity-type.css",
+      "content": ".forme-near {\n  position: relative;\n  margin: 0;\n}\n.forme-near-text {\n  display: flex;\n  flex-wrap: wrap;\n  column-gap: 0.24em;\n  justify-content: inherit;\n  cursor: default;\n}\n.forme-near-text > span {\n  display: inline-flex;\n}\n.forme-near-text i {\n  font-style: normal;\n  transition: font-variation-settings 0.25s ease-out;\n}\n.forme-near-sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-near-text i {\n    transition: none;\n  }\n}\n"
+    }
+  ]
+}

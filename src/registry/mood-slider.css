@@ -1,0 +1,172 @@
+.forme-mood {
+  --forme-mood-low: #5f7df2;
+  --forme-mood-high: #ffcd2e;
+  --forme-mood-color: color-mix(in oklch increasing hue, var(--forme-mood-low), var(--forme-mood-high) calc(var(--forme-mood) * 100%));
+  display: grid;
+  justify-items: center;
+  align-self: center;
+  width: 100%;
+  max-width: 270px;
+}
+.forme-mood svg {
+  width: 184px;
+  overflow: visible;
+}
+.forme-mood-ground {
+  fill: rgb(0 0 0 / 0.16);
+}
+.forme-mood-bob {
+  animation: forme-mood-bob calc(3.4s - var(--forme-mood) * 1.6s) ease-in-out infinite alternate;
+}
+/* It winds itself up as the mood lifts, and overshoots a little each time. */
+.forme-mood-body {
+  fill: var(--forme-mood-color);
+  transform: rotate(calc(var(--forme-mood-joy) * 80deg));
+  transform-origin: 80px 80px;
+  transition: transform 0.5s cubic-bezier(0.25, 1.7, 0.4, 1);
+}
+.forme-mood-face {
+  transition: transform 0.35s cubic-bezier(0.25, 1.5, 0.4, 1);
+}
+.forme-mood-eye {
+  fill: #17181b;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: forme-mood-blink 4.6s infinite;
+}
+.forme-mood-eye circle {
+  fill: #fff;
+}
+.forme-mood-line {
+  fill: none;
+  stroke: #17181b;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-mood-line.is-brow {
+  stroke-width: 4;
+}
+.forme-mood-mouth {
+  fill: #17181b;
+  stroke-width: 4.5;
+}
+.forme-mood-tongue {
+  fill: #ff6f61;
+}
+.forme-mood-cheek {
+  fill: #ff4f5e;
+  opacity: calc(var(--forme-mood-joy) * 0.42);
+}
+.forme-mood-tear {
+  fill: #d9f1ff;
+  stroke: rgb(23 24 27 / 0.25);
+  animation: forme-mood-tear 1.7s ease-in infinite;
+}
+.forme-mood label {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.forme-mood strong {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  animation: forme-mood-word 0.35s cubic-bezier(0.25, 1.6, 0.4, 1);
+}
+.forme-mood input {
+  --forme-mood-track: linear-gradient(90deg, var(--forme-mood-color) calc(18px + (100% - 36px) * var(--forme-mood)), color-mix(in srgb, currentColor 16%, transparent) 0);
+  width: 100%;
+  height: 44px;
+  margin: 6px 0 0;
+  background: none;
+  cursor: grab;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.forme-mood input:active {
+  cursor: grabbing;
+}
+.forme-mood input::-webkit-slider-runnable-track {
+  height: 16px;
+  border-radius: 99px;
+  background: var(--forme-mood-track);
+}
+.forme-mood input::-moz-range-track {
+  height: 16px;
+  border-radius: 99px;
+  background: var(--forme-mood-track);
+}
+.forme-mood input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  margin-top: -10px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--forme-mood-color);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+  transition: scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.forme-mood input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--forme-mood-color);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+}
+.forme-mood input:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+.forme-mood input:focus-visible {
+  border-radius: 12px;
+  outline: 2px solid currentColor;
+}
+@keyframes forme-mood-bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes forme-mood-blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes forme-mood-tear {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+@keyframes forme-mood-word {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-mood *,
+  .forme-mood input::-webkit-slider-thumb {
+    transition: none;
+    animation: none;
+  }
+}

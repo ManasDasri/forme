@@ -2,6 +2,10 @@
   position: relative;
   isolation: isolate;
   display: inline-flex;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 2px;
   padding: 4px;
   border-radius: 12px;
@@ -28,6 +32,7 @@
     width 0.4s cubic-bezier(0.3, 1.25, 0.5, 1);
 }
 .forme-tabs-list button {
+  flex: none;
   height: 34px;
   padding: 0 14px;
   border: 0;
@@ -37,6 +42,7 @@
   font: inherit;
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
   opacity: 0.6;
   cursor: pointer;
   transition: opacity 0.2s;

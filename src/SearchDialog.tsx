@@ -58,7 +58,7 @@ export function SearchDialog({ close }: { close: () => void }) {
             </span>
           </a>
         ))}
-        {!items.length && <div className="search-empty">Nothing matches that. Try “shader”, “ASCII”, or “button”.</div>}
+        {!items.length && <div className="search-empty">Nothing matches that. Try “shader”, “card”, or “button”.</div>}
       </div>
       <div className="search-footer">
         <span>Use ↑ and ↓ to move, Enter to open</span>

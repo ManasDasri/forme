@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confetti",
+  "type": "registry:component",
+  "title": "Confetti",
+  "description": "Paper that bursts, flutters, and falls. Wrap a button or call it from code.",
+  "files": [
+    {
+      "path": "src/registry/confetti.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/confetti.tsx",
+      "content": "\"use client\";\nimport type { ReactNode } from \"react\";\nimport \"./confetti.css\";\n\nconst paper = [\"#e9492b\", \"#2b3fd0\", \"#f2be3e\", \"#2e9a57\", \"#f2a0b5\", \"#ffffff\"];\n/** Throws paper from a point on the screen. Call it from anywhere. Does nothing under reduced motion. */\nexport function throwConfetti({ x, y, count = 90, colors = paper }: { x: number; y: number; count?: number; colors?: string[] }) {\n  if (matchMedia(\"(prefers-reduced-motion:reduce)\").matches) return;\n  const canvas = document.createElement(\"canvas\");\n  canvas.className = \"forme-confetti-canvas\";\n  canvas.setAttribute(\"aria-hidden\", \"true\");\n  const ratio = Math.min(devicePixelRatio || 1, 2);\n  canvas.width = innerWidth * ratio;\n  canvas.height = innerHeight * ratio;\n  const c = canvas.getContext(\"2d\");\n  if (!c) return;\n  document.body.append(canvas);\n  const bits = Array.from({ length: count }, (_, i) => {\n    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;\n    const speed = 420 + Math.random() * 620;\n    return {\n      x,\n      y,\n      vx: Math.cos(angle) * speed,\n      vy: Math.sin(angle) * speed,\n      w: 6 + Math.random() * 6,\n      h: 8 + Math.random() * 9,\n      turn: Math.random() * 6,\n      spin: (Math.random() - 0.5) * 14,\n      flip: Math.random() * 6,\n      flutter: 5 + Math.random() * 8,\n      color: colors[i % colors.length],\n    };\n  });\n  const began = performance.now();\n  let last = began;\n  const draw = (now: number) => {\n    const dt = Math.min(0.033, (now - last) / 1000);\n    const age = (now - began) / 1000;\n    last = now;\n    c.setTransform(ratio, 0, 0, ratio, 0, 0);\n    c.clearRect(0, 0, innerWidth, innerHeight);\n    let alive = false;\n    for (const b of bits) {\n      // Air drag slows the burst, then each piece falls at its own flutter.\n      b.vx *= 1 - 1.9 * dt;\n      b.vy = b.vy * (1 - 1.9 * dt) + 900 * dt;\n      b.x += (b.vx + Math.sin(age * b.flutter + b.flip) * 40) * dt;\n      b.y += b.vy * dt;\n      if (b.y > innerHeight + 30) continue;\n      alive = true;\n      c.save();\n      c.translate(b.x, b.y);\n      c.rotate(b.turn + b.spin * age);\n      c.scale(1, Math.cos(age * b.flutter + b.flip));\n      c.fillStyle = b.color;\n      c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);\n      c.restore();\n    }\n    if (alive && age < 6) requestAnimationFrame(draw);\n    else canvas.remove();\n  };\n  requestAnimationFrame(draw);\n}\n/** Wraps a button or link and throws confetti from it on click. */\nexport function Confetti({ children, count, colors, className = \"\" }: { children: ReactNode; count?: number; colors?: string[]; className?: string }) {\n  return (\n    <span\n      className={`forme-confetti ${className}`}\n      onClick={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        throwConfetti({ x: r.left + r.width / 2, y: r.top + r.height / 2, count, colors });\n      }}\n    >\n      {children}\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/confetti.css",
+      "type": "registry:file",
+      "target": "@components/forme/confetti.css",
+      "content": "/* Honors prefers-reduced-motion in confetti.tsx, where the burst starts. */\n.forme-confetti {\n  display: inline-flex;\n  align-self: center;\n}\n.forme-confetti-canvas {\n  position: fixed;\n  inset: 0;\n  z-index: 9999;\n  width: 100vw;\n  height: 100vh;\n  pointer-events: none;\n}\n"
+    }
+  ]
+}

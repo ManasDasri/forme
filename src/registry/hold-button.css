@@ -1,13 +1,13 @@
 .forme-hold {
   box-sizing: border-box;
   align-self: center;
-  --forme-hold-bg: #151517;
+  --forme-hold-bg: #2a2c31;
   --forme-hold-ink: #ededf0;
   --forme-hold-fill: #f4f4f5;
   --forme-hold-fill-ink: #09090b;
   position: relative;
   display: inline-grid;
-  height: 48px;
+  height: 54px;
   padding: 0 26px;
   border: 1px solid #ffffff1a;
   border-radius: 999px;
@@ -17,7 +17,7 @@
     0 1px 2px #0006;
   color: var(--forme-hold-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
   user-select: none;

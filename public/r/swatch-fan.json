@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swatch-fan",
+  "type": "registry:component",
+  "title": "Swatch fan",
+  "description": "A paint deck fanned in your hand. Pick a card and it slides up.",
+  "files": [
+    {
+      "path": "src/registry/swatch-fan.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/swatch-fan.tsx",
+      "content": "\"use client\";\nimport type { CSSProperties } from \"react\";\nimport { useId, useState } from \"react\";\nimport \"./swatch-fan.css\";\n\nexport interface Swatch {\n  name: string;\n  color: string;\n}\n/** A paint deck fanned in your hand. Pick a card and it slides up out of the deck. */\nexport function SwatchFan({\n  label,\n  swatches,\n  defaultValue,\n  onChange,\n  className = \"\",\n}: {\n  label: string;\n  swatches: Swatch[];\n  defaultValue?: string;\n  onChange?: (swatch: Swatch) => void;\n  className?: string;\n}) {\n  const group = useId();\n  const [picked, setPicked] = useState(defaultValue ?? swatches[0]?.name);\n  const middle = (swatches.length - 1) / 2;\n  const spread = Math.min(15, 96 / Math.max(1, swatches.length - 1));\n  return (\n    <fieldset className={`forme-fan ${className}`}>\n      <legend>{label}</legend>\n      <div>\n        {swatches.map((swatch, i) => (\n          <label\n            key={swatch.name}\n            data-on={swatch.name === picked || undefined}\n            style={{ \"--forme-fan-color\": swatch.color, \"--forme-fan-turn\": `${(i - middle) * spread}deg` } as CSSProperties}\n          >\n            <input\n              type=\"radio\"\n              name={group}\n              checked={swatch.name === picked}\n              onChange={() => {\n                setPicked(swatch.name);\n                onChange?.(swatch);\n              }}\n            />\n            <span>{swatch.name}</span>\n          </label>\n        ))}\n      </div>\n    </fieldset>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/swatch-fan.css",
+      "type": "registry:file",
+      "target": "@components/forme/swatch-fan.css",
+      "content": ".forme-fan {\n  align-self: center;\n  container-type: inline-size;\n  width: 100%;\n  max-width: 330px;\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.forme-fan legend {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n}\n.forme-fan > div {\n  position: relative;\n  height: 240px;\n}\n@container (max-width: 310px) {\n  .forme-fan > div {\n    height: 205px;\n    scale: 0.84;\n    transform-origin: bottom;\n  }\n}\n.forme-fan label {\n  position: absolute;\n  bottom: 0;\n  left: calc(50% - 36px);\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-start;\n  box-sizing: border-box;\n  width: 72px;\n  height: 188px;\n  padding-top: 132px;\n  overflow: hidden;\n  border-radius: 9px;\n  background: linear-gradient(var(--forme-fan-color) 124px, #fbfbfa 124px);\n  box-shadow:\n    0 0 0 0.5px rgb(0 0 0 / 0.2),\n    0 6px 12px -4px rgb(0 0 0 / 0.35);\n  color: #17181b;\n  font-size: 11.5px;\n  font-weight: 550;\n  line-height: 1.2;\n  text-align: center;\n  cursor: pointer;\n  transform: rotate(var(--forme-fan-turn));\n  transform-origin: 50% calc(100% - 12px);\n  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);\n}\n.forme-fan label:hover {\n  transform: rotate(var(--forme-fan-turn)) translateY(-12px);\n}\n.forme-fan label[data-on] {\n  transform: rotate(var(--forme-fan-turn)) translateY(-34px);\n}\n.forme-fan label::after {\n  content: \"\";\n  position: absolute;\n  bottom: 8px;\n  left: calc(50% - 4px);\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: #8d9196;\n  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.5);\n}\n.forme-fan input {\n  position: absolute;\n  inset: 0;\n  margin: 0;\n  opacity: 0;\n  cursor: inherit;\n}\n.forme-fan span {\n  padding: 0 4px;\n}\n.forme-fan label:has(:focus-visible) {\n  outline: 2.5px solid currentColor;\n  outline-offset: 2px;\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-fan label {\n    transition: none;\n  }\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+.forme-gauge {
+  --forme-gauge-face: #fbfbf8;
+  --forme-gauge-ink: #1b1c1f;
+  --forme-gauge-needle: #e5402a;
+  align-self: center;
+  width: 100%;
+  max-width: 240px;
+}
+.forme-gauge svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.3));
+}
+.forme-gauge .is-face {
+  fill: var(--forme-gauge-face);
+  stroke: #2a2c30;
+  stroke-width: 7;
+}
+.forme-gauge line {
+  stroke: var(--forme-gauge-ink);
+  stroke-width: 1.2;
+}
+.forme-gauge .is-major {
+  stroke-width: 2.6;
+}
+.forme-gauge .is-red {
+  fill: none;
+  stroke: var(--forme-gauge-needle);
+  stroke-width: 8;
+}
+.forme-gauge text {
+  fill: var(--forme-gauge-ink);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.forme-gauge .is-label {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.forme-gauge .is-value {
+  font-size: 17px;
+}
+.forme-gauge .is-needle {
+  fill: var(--forme-gauge-needle);
+  transform: rotate(var(--forme-gauge-turn));
+  transform-origin: 100px 100px;
+  transition: transform 1s cubic-bezier(0.3, 1.7, 0.4, 1);
+}
+.forme-gauge .is-needle circle {
+  fill: #2a2c30;
+}
+.forme-gauge .is-needle .is-pin {
+  fill: #a9adb2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-gauge .is-needle {
+    transition: none;
+  }
+}

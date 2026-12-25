@@ -1,0 +1,114 @@
+.forme-book {
+  align-self: center;
+  width: 190px;
+  aspect-ratio: 0.7;
+  perspective: 1300px;
+}
+.forme-book-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotateY(-20deg) rotateX(4deg);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.3, 1, 0.4, 1);
+}
+.forme-book:hover .forme-book-body {
+  transform: rotateY(-28deg) rotateX(4deg);
+}
+.forme-book[data-open] .forme-book-body {
+  transform: translateX(42%) rotateX(4deg);
+}
+.forme-book-back,
+.forme-book-page,
+.forme-book-cover {
+  position: absolute;
+  inset: 0;
+}
+.forme-book-back {
+  border-radius: 3px 8px 8px 3px;
+  background: color-mix(in srgb, var(--forme-book), #000 25%);
+  box-shadow: 14px 20px 30px -8px rgb(0 0 0 / 0.5);
+  transform: translateZ(-26px);
+}
+/* The page block: paper edges along the open side. */
+.forme-book-back::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  bottom: 5px;
+  width: 25px;
+  background: repeating-linear-gradient(90deg, #f7f4ea 0 1.5px, #d8d3c3 1.5px 2.5px);
+  transform: rotateY(90deg);
+  transform-origin: right;
+}
+.forme-book-page {
+  inset: 5px 6px 5px 0;
+  box-sizing: border-box;
+  padding: 24px 18px;
+  overflow: auto;
+  background: linear-gradient(90deg, #d9d5c8, #f9f7f0 14%);
+  color: #26241d;
+  font-size: 14.5px;
+  line-height: 1.5;
+  transform: translateZ(-2px);
+}
+.forme-book-cover {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--forme-book-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.35, 0.9, 0.3, 1);
+}
+.forme-book[data-open] .forme-book-cover {
+  transform: rotateY(-164deg);
+}
+.forme-book-front,
+.forme-book-lining {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 8px 8px 3px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.forme-book-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 24px 18px 20px 28px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.25) 0 2%, rgb(255 255 255 / 0.16) 5%, rgb(0 0 0 / 0.22) 8%, transparent 12%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
+    var(--forme-book);
+}
+.forme-book-front strong {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+.forme-book-front > span {
+  font-size: 14.5px;
+}
+.forme-book-lining {
+  background: linear-gradient(270deg, #cfcaba, #ece8dc 12%);
+  transform: rotateY(180deg);
+}
+.forme-book-cover:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-book-body,
+  .forme-book-cover {
+    transition: none;
+  }
+}

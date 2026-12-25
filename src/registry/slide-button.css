@@ -1,0 +1,110 @@
+.forme-slide {
+  --forme-slide-bg: #17181b;
+  --forme-slide-fill: #2f9e6b;
+  --forme-slide-ink: #f4f5f3;
+  --forme-slide-handle: #ffffff;
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  height: 64px;
+  padding: 4px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--forme-slide-bg);
+  color: var(--forme-slide-ink);
+  font-size: 16px;
+  font-weight: 550;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.forme-slide-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: calc(64px + var(--forme-slide) * (100% - 64px));
+  background: var(--forme-slide-fill);
+  opacity: calc(var(--forme-slide) * 6);
+}
+.forme-slide-label {
+  position: absolute;
+  inset: 0 0 0 56px;
+  display: grid;
+  place-items: center;
+  opacity: calc(1 - var(--forme-slide) * 1.8);
+  pointer-events: none;
+}
+.forme-slide[data-done] .forme-slide-label {
+  inset: 0 56px 0 0;
+  opacity: 1;
+  animation: forme-slide-done 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.forme-slide-handle {
+  position: absolute;
+  top: 4px;
+  left: calc(4px + var(--forme-slide) * (100% - 64px));
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--forme-slide-handle);
+  color: #17181b;
+  cursor: grab;
+  touch-action: none;
+}
+.forme-slide:not([data-dragging]) .forme-slide-handle,
+.forme-slide:not([data-dragging]) .forme-slide-fill {
+  transition:
+    left 0.45s cubic-bezier(0.3, 1.35, 0.5, 1),
+    width 0.45s cubic-bezier(0.3, 1.35, 0.5, 1),
+    opacity 0.45s;
+}
+.forme-slide[data-dragging] .forme-slide-handle {
+  cursor: grabbing;
+}
+.forme-slide[data-done] .forme-slide-handle {
+  cursor: default;
+}
+.forme-slide-handle:focus-visible {
+  outline: 3px solid var(--forme-slide-fill);
+  outline-offset: -6px;
+}
+.forme-slide svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-slide .is-arrow {
+  transition: opacity 0.15s;
+}
+.forme-slide .is-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.forme-slide[data-done] .is-arrow {
+  opacity: 0;
+}
+.forme-slide[data-done] .is-check {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.35s 0.1s;
+}
+@keyframes forme-slide-done {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-slide * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

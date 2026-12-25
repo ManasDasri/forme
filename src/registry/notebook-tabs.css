@@ -1,0 +1,78 @@
+.forme-notebook {
+  align-self: center;
+  width: 100%;
+  max-width: 460px;
+  color: #17181b;
+  filter: drop-shadow(0 16px 18px rgb(0 0 0 / 0.22));
+}
+.forme-notebook [role="tablist"] {
+  display: flex;
+  padding: 0 12px;
+}
+.forme-notebook button {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 40px;
+  margin: 0 -5px -1px 0;
+  padding: 0 20px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px 12px 0 0;
+  background: color-mix(in srgb, var(--forme-notebook-tab), #000 9%);
+  box-shadow: 3px 0 5px -2px rgb(0 0 0 / 0.28);
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateY(6px);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-notebook button:hover {
+  transform: translateY(2px);
+}
+.forme-notebook button[aria-selected="true"] {
+  background: var(--forme-notebook-tab);
+  transform: none;
+}
+.forme-notebook button:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: -5px;
+}
+.forme-notebook [role="tabpanel"] {
+  position: relative;
+  z-index: 20;
+  box-sizing: border-box;
+  min-height: 150px;
+  padding: 22px 24px;
+  border-top: 9px solid var(--forme-notebook);
+  border-radius: 12px;
+  background: #fffefb;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.forme-notebook [role="tabpanel"]:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 3px;
+}
+.forme-notebook [role="tabpanel"] > * {
+  margin-top: 0;
+  animation: forme-notebook-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes forme-notebook-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-notebook button {
+    transition: none;
+  }
+  .forme-notebook [role="tabpanel"] > * {
+    animation: none;
+  }
+}

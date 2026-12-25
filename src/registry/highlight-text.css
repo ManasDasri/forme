@@ -1,0 +1,18 @@
+.forme-highlight {
+  margin: 0 -0.12em;
+  padding: 0.02em 0.12em;
+  border-radius: 0.3em 0.12em 0.36em 0.1em;
+  background: linear-gradient(178.5deg, transparent 12%, var(--forme-highlight) 15% 88%, transparent 91%) 0 0 / 0% 100% no-repeat;
+  color: inherit;
+  box-decoration-break: slice;
+  transition: background-size 0.9s var(--forme-highlight-delay) cubic-bezier(0.5, 0, 0.2, 1);
+}
+.forme-highlight[data-marked] {
+  background-size: 100% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-highlight {
+    background-size: 100% 100%;
+    transition: none;
+  }
+}

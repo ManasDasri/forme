@@ -1,0 +1,91 @@
+.forme-fan {
+  align-self: center;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 330px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.forme-fan legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.forme-fan > div {
+  position: relative;
+  height: 240px;
+}
+@container (max-width: 310px) {
+  .forme-fan > div {
+    height: 205px;
+    scale: 0.84;
+    transform-origin: bottom;
+  }
+}
+.forme-fan label {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 72px;
+  height: 188px;
+  padding-top: 132px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: linear-gradient(var(--forme-fan-color) 124px, #fbfbfa 124px);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.2),
+    0 6px 12px -4px rgb(0 0 0 / 0.35);
+  color: #17181b;
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transform: rotate(var(--forme-fan-turn));
+  transform-origin: 50% calc(100% - 12px);
+  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-fan label:hover {
+  transform: rotate(var(--forme-fan-turn)) translateY(-12px);
+}
+.forme-fan label[data-on] {
+  transform: rotate(var(--forme-fan-turn)) translateY(-34px);
+}
+.forme-fan label::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8d9196;
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.5);
+}
+.forme-fan input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.forme-fan span {
+  padding: 0 4px;
+}
+.forme-fan label:has(:focus-visible) {
+  outline: 2.5px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-fan label {
+    transition: none;
+  }
+}

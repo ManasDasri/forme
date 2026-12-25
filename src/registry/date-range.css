@@ -1,0 +1,141 @@
+.forme-dates {
+  --forme-dates-color: #2b3fd0;
+  box-sizing: border-box;
+  align-self: center;
+  width: 100%;
+  max-width: 330px;
+  padding: 18px;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 24px 44px -26px rgb(0 0 0 / 0.55);
+  color: #17181b;
+  font-size: 15px;
+}
+.forme-dates[data-waiting] {
+  visibility: hidden;
+}
+.forme-dates header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.forme-dates strong {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.forme-dates button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.forme-dates header button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.forme-dates header button:hover {
+  background: #eceeef;
+}
+.forme-dates svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-dates-week,
+.forme-dates-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.forme-dates-week {
+  margin: 10px 0 4px;
+  color: #74787e;
+  font-size: 13px;
+  text-align: center;
+}
+.forme-dates-grid {
+  row-gap: 3px;
+  min-height: 231px;
+  align-content: start;
+  animation: forme-dates-in 0.25s;
+}
+.forme-dates-grid button {
+  position: relative;
+  height: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.forme-dates-grid span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: 12px;
+}
+.forme-dates-grid button:hover span {
+  box-shadow: inset 0 0 0 1.5px var(--forme-dates-color);
+}
+.forme-dates-grid [aria-current] span {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.forme-dates-grid [data-inside]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--forme-dates-color) 15%, transparent);
+}
+.forme-dates-grid [data-low]::before {
+  left: 2px;
+  border-radius: 12px 0 0 12px;
+}
+.forme-dates-grid [data-high]::before {
+  right: 2px;
+  border-radius: 0 12px 12px 0;
+}
+.forme-dates-grid [data-low][data-high]::before {
+  border-radius: 12px;
+}
+.forme-dates-grid [aria-pressed="true"] span {
+  background: var(--forme-dates-color);
+  color: #fff;
+  font-weight: 600;
+  animation: forme-dates-pop 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-dates button:focus-visible {
+  outline: 0;
+}
+.forme-dates header button:focus-visible,
+.forme-dates-grid button:focus-visible span {
+  outline: 2.5px solid #17181b;
+  outline-offset: 1px;
+}
+.forme-dates p {
+  margin: 8px 0 0;
+  color: #5c6066;
+  text-align: center;
+}
+@keyframes forme-dates-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes forme-dates-pop {
+  from {
+    transform: scale(0.7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-dates * {
+    animation: none !important;
+  }
+}

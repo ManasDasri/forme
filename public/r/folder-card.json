@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "folder-card",
+  "type": "registry:component",
+  "title": "Folder card",
+  "description": "A project folder whose papers slide out when you reach for it.",
+  "files": [
+    {
+      "path": "src/registry/folder-card.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/folder-card.tsx",
+      "content": "\"use client\";\nimport type { AnchorHTMLAttributes, CSSProperties, ReactNode } from \"react\";\nimport \"./folder-card.css\";\n\n/** A project folder with its papers showing. They slide out further when you reach for it. */\nexport function FolderCard({\n  title,\n  detail,\n  papers = [],\n  color = \"#e9b949\",\n  className = \"\",\n  style,\n  ...props\n}: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, \"title\"> & {\n  title: ReactNode;\n  detail?: ReactNode;\n  /** Up to three sheets: images, or anything that fills its box. */\n  papers?: ReactNode[];\n  color?: string;\n}) {\n  return (\n    <a {...props} className={`forme-folder ${className}`} style={{ \"--forme-folder\": color, ...style } as CSSProperties}>\n      <span className=\"forme-folder-back\" aria-hidden=\"true\" />\n      {papers.slice(0, 3).map((paper, i) => (\n        <span key={i} className=\"forme-folder-paper\" data-at={i} aria-hidden=\"true\">\n          {paper}\n        </span>\n      ))}\n      <span className=\"forme-folder-front\">\n        <strong>{title}</strong>\n        {detail && <span>{detail}</span>}\n      </span>\n    </a>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/folder-card.css",
+      "type": "registry:file",
+      "target": "@components/forme/folder-card.css",
+      "content": ".forme-folder {\n  position: relative;\n  display: block;\n  align-self: center;\n  width: 100%;\n  max-width: 290px;\n  aspect-ratio: 1.22;\n  color: #17181b;\n  text-decoration: none;\n  perspective: 900px;\n}\n.forme-folder-back {\n  position: absolute;\n  inset: 12% 0 0;\n  border-radius: 6px 18px 18px 18px;\n  background: color-mix(in srgb, var(--forme-folder), #000 20%);\n}\n.forme-folder-back::before {\n  content: \"\";\n  position: absolute;\n  bottom: calc(100% - 1px);\n  left: 0;\n  width: 42%;\n  height: 22px;\n  border-radius: 14px 0 0;\n  background: inherit;\n  clip-path: polygon(0 0, 84% 0, 100% 100%, 0 100%);\n}\n.forme-folder-paper {\n  position: absolute;\n  top: 10%;\n  left: 9%;\n  width: 82%;\n  height: 66%;\n  overflow: hidden;\n  border-radius: 7px;\n  background: #fff;\n  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22);\n  transition: transform 0.5s cubic-bezier(0.3, 1.35, 0.5, 1);\n}\n.forme-folder-paper > * {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n.forme-folder-paper[data-at=\"0\"] {\n  transform: rotate(-3deg);\n}\n.forme-folder-paper[data-at=\"1\"] {\n  transform: translateY(5%) rotate(2deg);\n}\n.forme-folder-paper[data-at=\"2\"] {\n  transform: translateY(11%) rotate(-1deg);\n}\n.forme-folder-front {\n  position: absolute;\n  inset: 40% 0 0;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  padding: 0 18px 15px;\n  border-radius: 14px 14px 18px 18px;\n  background: linear-gradient(180deg, color-mix(in srgb, var(--forme-folder), #fff 20%), var(--forme-folder));\n  box-shadow: 0 -2px 10px rgb(0 0 0 / 0.14);\n  transform-origin: bottom;\n  transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.5, 1);\n}\n.forme-folder strong {\n  font-size: 20px;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n  line-height: 1.2;\n}\n.forme-folder-front > span {\n  font-size: 14px;\n  opacity: 0.75;\n}\n.forme-folder:hover .forme-folder-front,\n.forme-folder:focus-visible .forme-folder-front {\n  transform: rotateX(-22deg);\n}\n.forme-folder:is(:hover, :focus-visible) [data-at=\"0\"] {\n  transform: translate(-7%, -19%) rotate(-8deg);\n}\n.forme-folder:is(:hover, :focus-visible) [data-at=\"1\"] {\n  transform: translate(7%, -13%) rotate(7deg);\n}\n.forme-folder:is(:hover, :focus-visible) [data-at=\"2\"] {\n  transform: translateY(-5%) rotate(-1deg);\n}\n.forme-folder:focus-visible {\n  border-radius: 18px;\n  outline: 3px solid currentColor;\n  outline-offset: 4px;\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-folder * {\n    transition: none;\n  }\n}\n"
+    }
+  ]
+}

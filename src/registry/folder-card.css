@@ -1,0 +1,101 @@
+.forme-folder {
+  position: relative;
+  display: block;
+  align-self: center;
+  width: 100%;
+  max-width: 290px;
+  aspect-ratio: 1.22;
+  color: #17181b;
+  text-decoration: none;
+  perspective: 900px;
+}
+.forme-folder-back {
+  position: absolute;
+  inset: 12% 0 0;
+  border-radius: 6px 18px 18px 18px;
+  background: color-mix(in srgb, var(--forme-folder), #000 20%);
+}
+.forme-folder-back::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 42%;
+  height: 22px;
+  border-radius: 14px 0 0;
+  background: inherit;
+  clip-path: polygon(0 0, 84% 0, 100% 100%, 0 100%);
+}
+.forme-folder-paper {
+  position: absolute;
+  top: 10%;
+  left: 9%;
+  width: 82%;
+  height: 66%;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22);
+  transition: transform 0.5s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.forme-folder-paper > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.forme-folder-paper[data-at="0"] {
+  transform: rotate(-3deg);
+}
+.forme-folder-paper[data-at="1"] {
+  transform: translateY(5%) rotate(2deg);
+}
+.forme-folder-paper[data-at="2"] {
+  transform: translateY(11%) rotate(-1deg);
+}
+.forme-folder-front {
+  position: absolute;
+  inset: 40% 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 18px 15px;
+  border-radius: 14px 14px 18px 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--forme-folder), #fff 20%), var(--forme-folder));
+  box-shadow: 0 -2px 10px rgb(0 0 0 / 0.14);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.forme-folder strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.forme-folder-front > span {
+  font-size: 14px;
+  opacity: 0.75;
+}
+.forme-folder:hover .forme-folder-front,
+.forme-folder:focus-visible .forme-folder-front {
+  transform: rotateX(-22deg);
+}
+.forme-folder:is(:hover, :focus-visible) [data-at="0"] {
+  transform: translate(-7%, -19%) rotate(-8deg);
+}
+.forme-folder:is(:hover, :focus-visible) [data-at="1"] {
+  transform: translate(7%, -13%) rotate(7deg);
+}
+.forme-folder:is(:hover, :focus-visible) [data-at="2"] {
+  transform: translateY(-5%) rotate(-1deg);
+}
+.forme-folder:focus-visible {
+  border-radius: 18px;
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-folder * {
+    transition: none;
+  }
+}

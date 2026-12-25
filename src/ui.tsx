@@ -1,6 +1,7 @@
-import { PlanetShader } from "./registry/planet-shader";
-import { useEffect, useRef, useState } from "react";
-import type { ReactNode, SVGProps } from "react";
+import { TypeBed } from "./registry/type-bed";
+import { ThemeToggle } from "./registry/theme-toggle";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 import type React from "react";
 import { catalog, traitInfo, type Trait } from "./catalog";
 import sizes from "./sizes.json";
@@ -16,29 +17,6 @@ export const medianSize = () => {
   return `${(values[Math.floor(values.length / 2)] / 1024).toFixed(1)} kB`;
 };
 
-export function Arrow({
-  diagonal = false,
-  ...props
-}: SVGProps<SVGSVGElement> & { diagonal?: boolean }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      aria-hidden="true"
-      {...props}
-    >
-      {diagonal ? (
-        <path d="M6 18 18 6M8 6h10v10" />
-      ) : (
-        <path d="M4 12h15m-6-6 6 6-6 6" />
-      )}
-    </svg>
-  );
-}
 export const REPO = "https://github.com/ManasDasri/forme";
 /** Where each claim on the site can be checked. */
 export const proof = {
@@ -47,7 +25,7 @@ export const proof = {
   installRuns: `${REPO}/actions/workflows/install-smoke.yml`,
   installRunner: `${REPO}/blob/main/scripts/smoke/run.mjs`,
 };
-export function Icon({ name }: { name: "search" | "bookmark" | "bookmark-filled" | "copy" | "check" | "sun" | "moon" | "github" }) {
+export function Icon({ name }: { name: "search" | "bookmark" | "bookmark-filled" | "copy" | "check" | "github" | "menu" | "close" }) {
   const paths = {
     github: (
       <path
@@ -71,13 +49,8 @@ export function Icon({ name }: { name: "search" | "bookmark" | "bookmark-filled"
       </>
     ),
     check: <path d="m5 12 5 5L20 7" />,
-    sun: (
-      <>
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-      </>
-    ),
-    moon: <path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z" />,
+    menu: <path d="M4 8h16M4 16h16" />,
+    close: <path d="m6 6 12 12M18 6 6 18" />,
   };
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -85,11 +58,14 @@ export function Icon({ name }: { name: "search" | "bookmark" | "bookmark-filled"
     </svg>
   );
 }
+/** A locked-up forme: three blocks in a frame. */
 export function Mark() {
   return (
-    <svg className="brand-mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="13" cy="7" r="3" fill="currentColor" />
+    <svg className="brand-mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <rect width="22" height="22" rx="3" fill="currentColor" />
+      <rect x="3" y="3" width="7" height="16" rx="1" fill="#e9492b" />
+      <rect x="12" y="3" width="7" height="7" rx="1" fill="#f2be3e" />
+      <rect x="12" y="12" width="7" height="7" rx="1" fill="#a9cbe6" />
     </svg>
   );
 }
@@ -123,9 +99,8 @@ export function Traits({ traits, compact = false }: { traits: Trait[]; compact?:
   );
 }
 /** Card behavior shared by the library and the home showcase:
- * clicking the card opens its docs unless the click lands on one of the component's own controls,
- * and a soft edge light follows the pointer. */
-const interactive = "button, a, input, select, textarea, label, [role=tab], [role=slider], [role=combobox], [tabindex]";
+ * clicking the card opens its docs unless the click lands on one of the component's own controls. */
+const interactive = "button, a, input, select, textarea, label, dialog, [role=slider], [role=combobox], [tabindex], .forme-stack-card, .forme-flow li, .forme-sign-paper";
 export function cardHandlers(href: string) {
   return {
     onClick: (e: React.MouseEvent<HTMLElement>) => {
@@ -137,11 +112,6 @@ export function cardHandlers(href: string) {
       e.currentTarget.appendChild(link);
       link.click(); // Routed by the app, so no page reload.
       link.remove();
-    },
-    onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
-      const r = e.currentTarget.getBoundingClientRect();
-      e.currentTarget.style.setProperty("--edge-x", `${e.clientX - r.left}px`);
-      e.currentTarget.style.setProperty("--edge-y", `${e.clientY - r.top}px`);
     },
   };
 }
@@ -162,9 +132,9 @@ export function useCopy() {
   return [copied, copy] as const;
 }
 
-export function Header({ onSearch }: { onSearch: () => void }) {
+export function Header({ onSearch, over }: { onSearch: () => void; over?: boolean }) {
   const [menu, setMenu] = useState(false);
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme || "dark");
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme || "light");
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenu(false);
@@ -178,7 +148,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
     setTheme(next);
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", next === "dark" ? "#000000" : "#fafafa");
+      ?.setAttribute("content", next === "dark" ? "#121316" : "#e6e9eb");
     try {
       localStorage.setItem("forme-theme", next);
     } catch {}
@@ -194,8 +164,8 @@ export function Header({ onSearch }: { onSearch: () => void }) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header">
-        <div className="header shell">
+      <header className={`site-header${over ? " is-over" : ""}`}>
+        <div className="header frame">
           <a className="wordmark" href="/" aria-label="Forme home">
             <Mark />
             forme
@@ -219,12 +189,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
             <a className="icon-button" href="/bookmarks/" aria-label="Bookmarks">
               <Icon name="bookmark" />
             </a>
-            <button className="icon-button" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
-              <Icon name={theme === "dark" ? "sun" : "moon"} />
-            </button>
-            <a className="btn btn-small header-cta" href="/docs/">
-              Get started
-            </a>
+            <ThemeToggle className="header-sky" dark={theme === "dark"} onChange={toggle} />
             <button
               className="icon-button mobile-toggle"
               onClick={() => setMenu(!menu)}
@@ -232,7 +197,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
               aria-controls="main-nav"
               aria-label="Toggle navigation"
             >
-              {menu ? "×" : "≡"}
+              <Icon name={menu ? "close" : "menu"} />
             </button>
           </div>
         </div>
@@ -246,80 +211,71 @@ const footerGuides = [
   ["/docs/accessibility/", "Motion & accessibility"],
   ["/docs/registry/", "Using the registry"],
 ];
-// The Forme components this site's own interface is made of, in the order a visitor meets them.
-const siteComponents = ["eclipse-hero", "word-rotator", "number-ticker", "text-reveal", "toast", "signal-slider", "planet-shader"];
 export function Footer() {
-  const recent = catalog.slice(-4).reverse();
+  // The page opens in one light and closes in the other.
+  const night = useTheme() === "light";
   return (
-    <footer className="footer">
-      <div className="shell">
-        <div className="footer-cta">
-          {/* Saturn rises behind the closing line, its sea ending at the divider. */}
-          <div className="footer-art">
-            <PlanetShader />
-          </div>
+    <footer className="footer frame">
+      <div className="footer-block" data-scene={night ? "night" : "day"}>
+        <Scene night={night} />
+        <div className="scene-text">
           <h2>Make something people remember.</h2>
-          <div className="footer-cta-actions">
-            <a className="btn" href="/components/">
-              Browse components
-            </a>
-            <a className="btn btn-secondary" href="/docs/">
-              Read the docs
-            </a>
-          </div>
-          <p className="footer-made">
-            This site is built from its own library:{" "}
-            {siteComponents.map((slug, i) => (
-              <span key={slug}>
-                {i > 0 && (i === siteComponents.length - 1 ? ", and the " : ", ")}
-                <a href={`/docs/${slug}/`}>{catalog.find((c) => c.slug === slug)?.name}</a>
-              </span>
-            ))}{" "}
-            in this footer. Every preview on the site is the real component, running live.
-          </p>
+          <a className="btn" href="/components/">
+            Browse all {catalog.length}
+          </a>
         </div>
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <a className="wordmark" href="/">
-              <Mark />
-              forme
+      </div>
+      <div className="footer-row">
+        <p>
+          Free and MIT licensed. The painted blocks, the theme switch, and the messages on this site are{" "}
+          <a href="/components/">Forme components</a> too.
+        </p>
+        <nav aria-label="Guides">
+          {footerGuides.map(([href, label]) => (
+            <a key={href} href={href}>
+              {label}
             </a>
-            <p>
-              {catalog.length} components for React. Free, MIT licensed, and{" "}
-              <a href={proof.installRuns}>installed into real Next.js and Vite apps</a> on every change.
-            </p>
-          </div>
-          <nav aria-label="Library">
-            <h3>Library</h3>
-            <a href="/components/">All components</a>
-            <a href="/docs/quality/">How we verify</a>
-          </nav>
-          <nav aria-label="Guides">
-            <h3>Guides</h3>
-            {footerGuides.map(([href, label]) => (
-              <a key={href} href={href}>
-                {label}
-              </a>
-            ))}
-          </nav>
-          <nav aria-label="Recently added">
-            <h3>Recently added</h3>
-            {recent.map((c) => (
-              <a key={c.slug} href={`/docs/${c.slug}/`}>
-                {c.name}
-              </a>
-            ))}
-          </nav>
-          <nav aria-label="Project">
-            <h3>Project</h3>
-            <a href={REPO}>GitHub</a>
-            <a href={`${REPO}/blob/main/LICENSE`}>MIT license</a>
-            <a href={proof.checkRuns}>Test runs</a>
-          </nav>
-        </div>
-        <p className="footer-legal">© {new Date().getFullYear()} Forme</p>
+          ))}
+        </nav>
+        <nav aria-label="Project">
+          <a href={REPO}>GitHub</a>
+          <a href={`${REPO}/blob/main/LICENSE`}>MIT license</a>
+          <a href="/docs/quality/">How we verify</a>
+          <a href={proof.checkRuns}>Test runs</a>
+        </nav>
       </div>
     </footer>
+  );
+}
+/** The theme on <html>, followed live so pictures can change with it. */
+export function useTheme() {
+  return useSyncExternalStore(
+    (changed) => {
+      const watcher = new MutationObserver(changed);
+      watcher.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+      return () => watcher.disconnect();
+    },
+    () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light"),
+  );
+}
+/** The painting the site opens and closes on, in day or night. */
+export function Scene({ night, cell }: { night: boolean; cell?: number }) {
+  return <TypeBed src={`/images/art/${night ? "night" : "day"}.webp`} relief="/images/art/relief.webp" focus={0.86} rise={0.54} cell={cell} />;
+}
+/** The install command with a copy button, as shown on the home page and in the docs. */
+export function CopyInstall({ slug }: { slug: string }) {
+  const [copied, copy] = useCopy();
+  const command = installCommand(slug);
+  return (
+    <div className="install-command">
+      <Code text={command} />
+      <button onClick={() => copy(command, "Copied")} aria-label="Copy install command">
+        <Icon name={copied ? "check" : "copy"} />
+      </button>
+      <span className="sr-only" role="status">
+        {copied}
+      </span>
+    </div>
   );
 }
 export function Code({ text }: { text: string }) {

@@ -1,0 +1,102 @@
+.forme-dial {
+  --forme-dial-bg: #17181b;
+  --forme-dial-ink: #ffffff;
+  position: relative;
+  align-self: center;
+  width: 68px;
+  height: 68px;
+}
+.forme-dial ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.forme-dial li {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  opacity: 0;
+  transform: scale(0.3) rotate(-60deg);
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.2s;
+}
+.forme-dial[data-open] li {
+  opacity: 1;
+  transform: translate(var(--forme-dial-x), var(--forme-dial-y));
+  transition-delay: calc(var(--forme-dial-i) * 35ms);
+}
+.forme-dial li button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.45);
+  color: #17181b;
+  font: inherit;
+  cursor: pointer;
+  transition: scale 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-dial li button:hover,
+.forme-dial li button:focus-visible {
+  scale: 1.12;
+}
+.forme-dial li svg {
+  width: 21px;
+  height: 21px;
+}
+.forme-dial li span {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--forme-dial-bg);
+  color: var(--forme-dial-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.forme-dial li button:hover span,
+.forme-dial li button:focus-visible span {
+  opacity: 1;
+}
+.forme-dial-trigger {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--forme-dial-bg);
+  color: var(--forme-dial-ink);
+  cursor: pointer;
+}
+.forme-dial-trigger svg {
+  width: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-dial[data-open] .forme-dial-trigger svg {
+  transform: rotate(135deg);
+}
+.forme-dial button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-dial *,
+  .forme-dial li {
+    transition: none !important;
+  }
+}

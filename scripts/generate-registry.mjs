@@ -2,14 +2,10 @@
 import { writeFileSync } from "node:fs";
 import { catalog } from "../src/catalog.ts";
 
-const shared = {
-  "scramble-button": ["ascii-decode.tsx", "ascii-decode.css"],
-  "eclipse-hero": ["horizon-shader.tsx", "shader-canvas.tsx", "shader-canvas.css"],
-};
 const items = catalog.map((c) => {
   const own = c.slug.endsWith("-shader")
     ? [`${c.slug}.tsx`, "shader-canvas.tsx", "shader-canvas.css"]
-    : [`${c.slug}.tsx`, `${c.slug}.css`, ...(shared[c.slug] || [])];
+    : [`${c.slug}.tsx`, `${c.slug}.css`];
   const files = own.map((name) => ({
     path: `src/registry/${name}`,
     type: name.endsWith(".css") ? "registry:file" : "registry:component",
@@ -21,7 +17,6 @@ const items = catalog.map((c) => {
     title: c.name,
     description: c.description,
     files,
-    ...(c.slug === "magnetic-button" ? { dependencies: ["motion"] } : {}),
   };
 });
 writeFileSync(

@@ -1,0 +1,95 @@
+"use client";
+import type { CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
+import "./wheel-picker.css";
+
+const ROW = 40;
+function Wheel({ label, options, start, onChange }: { label: string; options: string[]; start: number; onChange: (index: number) => void }) {
+  const list = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(start);
+  const [top, setTop] = useState(start * ROW);
+  useEffect(() => {
+    list.current!.scrollTop = start * ROW;
+  }, [start]);
+  const go = (i: number) => {
+    const smooth = !matchMedia("(prefers-reduced-motion:reduce)").matches;
+    list.current!.scrollTo({ top: Math.max(0, Math.min(options.length - 1, i)) * ROW, behavior: smooth ? "smooth" : "auto" });
+  };
+  return (
+    <div
+      ref={list}
+      className="forme-wheel"
+      role="spinbutton"
+      tabIndex={0}
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={options.length - 1}
+      aria-valuenow={index}
+      aria-valuetext={options[index]}
+      onScroll={(e) => {
+        setTop(e.currentTarget.scrollTop);
+        const next = Math.max(0, Math.min(options.length - 1, Math.round(e.currentTarget.scrollTop / ROW)));
+        if (next === index) return;
+        setIndex(next);
+        onChange(next);
+      }}
+      onKeyDown={(e) => {
+        const by = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5, Home: -options.length, End: options.length }[e.key];
+        if (by === undefined) return;
+        e.preventDefault();
+        go(index + by);
+      }}
+    >
+      {options.map((option, i) => {
+        // Position on the drum, in rows away from the middle.
+        const away = Math.max(-3, Math.min(3, i - top / ROW));
+        return (
+          <div
+            key={option}
+            aria-hidden="true"
+            onClick={() => go(i)}
+            style={{ transform: `rotateX(${away * -24}deg) scale(${1 - Math.abs(away) * 0.05})`, opacity: 1 - Math.abs(away) * 0.3 } as CSSProperties}
+          >
+            {option}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export interface WheelColumn {
+  label: string;
+  options: string[];
+  defaultIndex?: number;
+}
+/** Drum pickers that spin and settle on a value. One column or several side by side. */
+export function WheelPicker({
+  label,
+  columns,
+  onChange,
+  className = "",
+}: {
+  label: string;
+  columns: WheelColumn[];
+  onChange?: (values: string[]) => void;
+  className?: string;
+}) {
+  const chosen = useRef(columns.map((c) => c.defaultIndex ?? 0));
+  return (
+    <div role="group" aria-label={label} className={`forme-wheels ${className}`}>
+      {columns.map((column, i) => (
+        <Wheel
+          key={column.label}
+          label={column.label}
+          options={column.options}
+          start={column.defaultIndex ?? 0}
+          onChange={(index) => {
+            chosen.current[i] = index;
+            onChange?.(columns.map((c, n) => c.options[chosen.current[n]]));
+          }}
+        />
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,95 @@
+.forme-sign {
+  align-self: center;
+  width: 100%;
+  max-width: 380px;
+}
+.forme-sign-paper {
+  position: relative;
+  height: 180px;
+  border-radius: 14px;
+  background: #fdfdfb;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.12),
+    0 20px 34px -24px rgb(0 0 0 / 0.6);
+  color: #17181b;
+}
+.forme-sign canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.forme-sign input {
+  position: absolute;
+  inset: auto 24px 40px 48px;
+  z-index: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 40px/1.2 "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+}
+.forme-sign input::placeholder {
+  color: #17181b;
+  opacity: 0.22;
+}
+.forme-sign-line {
+  position: absolute;
+  right: 24px;
+  bottom: 38px;
+  left: 24px;
+  border-bottom: 1.5px solid #c3c7cb;
+  pointer-events: none;
+}
+.forme-sign-line b {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #8b9096;
+}
+.forme-sign-line i {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  color: #74787e;
+  font-size: 13px;
+  font-style: normal;
+}
+.forme-sign-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.forme-sign button {
+  padding: 7px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.forme-sign button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.forme-sign button:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forme-sign-line b {
+    transition: opacity 0.3s;
+  }
+  .forme-sign[data-signed] .forme-sign-line b {
+    opacity: 0.3;
+  }
+}

@@ -1,0 +1,143 @@
+.forme-envelope {
+  --forme-envelope: #f1ede3;
+  --forme-envelope-lining: #2b3fd0;
+  --forme-envelope-wax: #b3261e;
+  align-self: center;
+  width: 100%;
+  max-width: 290px;
+  aspect-ratio: 1.5;
+}
+.forme-envelope-body {
+  position: relative;
+  height: 100%;
+  perspective: 900px;
+}
+.forme-envelope-body > span {
+  position: absolute;
+  inset: 0;
+}
+.forme-envelope-back {
+  border-radius: 8px;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.28), transparent 55%),
+    repeating-linear-gradient(135deg, transparent 0 7px, rgb(255 255 255 / 0.2) 7px 8.5px),
+    var(--forme-envelope-lining);
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 0.16),
+    0 22px 30px -14px rgb(0 0 0 / 0.45);
+}
+/* The pocket: two side folds tucked under the bottom one. */
+.forme-envelope-front {
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(to top left, color-mix(in srgb, var(--forme-envelope), #000 9%) 49.8%, transparent 50%),
+    linear-gradient(to top right, color-mix(in srgb, var(--forme-envelope), #000 5%) 49.8%, transparent 50%);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+.forme-envelope-front i {
+  position: absolute;
+  inset: 42% 0 0;
+  background: linear-gradient(color-mix(in srgb, var(--forme-envelope), #fff 30%), var(--forme-envelope));
+  clip-path: polygon(0 100%, 47% 4%, 50% 1%, 53% 4%, 100% 100%);
+}
+.forme-envelope-flap {
+  z-index: 3;
+  transform-origin: top;
+  transform-style: preserve-3d;
+}
+.forme-envelope-flap > * {
+  position: absolute;
+  inset: 0 0 34%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(color-mix(in srgb, var(--forme-envelope), #000 3%), color-mix(in srgb, var(--forme-envelope), #fff 45%));
+  clip-path: polygon(0 0, 100% 0, 53% 97%, 50% 100%, 47% 97%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.forme-envelope-flap > i {
+  background:
+    linear-gradient(transparent 40%, rgb(0 0 0 / 0.12)),
+    repeating-linear-gradient(45deg, transparent 0 7px, rgb(255 255 255 / 0.2) 7px 8.5px),
+    var(--forme-envelope-lining);
+  transform: rotateX(180deg);
+}
+.forme-envelope-letter {
+  position: absolute;
+  inset: 5% 6% 9%;
+  z-index: 1;
+}
+.forme-envelope-letter > div {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 18px 20px;
+  overflow: auto;
+  border-radius: 3px;
+  background:
+    linear-gradient(transparent calc(50% - 5px), rgb(0 0 0 / 0.035) 50%, transparent calc(50% + 6px)),
+    #fffefa;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12);
+  color: #26241d;
+  font-size: 14px;
+  line-height: 1.45;
+  scrollbar-width: none;
+}
+.forme-envelope-lift {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  box-shadow: 0 18px 28px -8px rgb(0 0 0 / 0.42);
+  opacity: 0;
+}
+.forme-envelope button {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+.forme-envelope button:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 5px;
+}
+/* The seal is drawn twice, each copy cut along the same crack. */
+.forme-envelope svg {
+  position: absolute;
+  top: 64%;
+  left: 50%;
+  width: 58px;
+  margin: -29px 0 0 -29px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.38));
+  transition: scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-envelope [data-part="left"] {
+  clip-path: polygon(-20% -20%, 56% -20%, 45% 22%, 57% 42%, 43% 63%, 53% 120%, -20% 120%);
+}
+.forme-envelope [data-part="right"] {
+  clip-path: polygon(56% -20%, 45% 22%, 57% 42%, 43% 63%, 53% 120%, 120% 120%, 120% -20%);
+}
+.forme-envelope .is-wax {
+  fill: var(--forme-envelope-wax);
+}
+.forme-envelope .is-rim {
+  fill: color-mix(in srgb, var(--forme-envelope-wax), #000 10%);
+  stroke: color-mix(in srgb, var(--forme-envelope-wax), #fff 26%);
+  stroke-width: 0.7;
+}
+.forme-envelope .is-mark {
+  fill: color-mix(in srgb, var(--forme-envelope-wax), #fff 20%);
+}
+.forme-envelope button:hover svg {
+  scale: 1.09;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-envelope svg {
+    transition: none;
+  }
+}

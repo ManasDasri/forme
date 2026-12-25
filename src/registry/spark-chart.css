@@ -1,0 +1,82 @@
+.forme-spark {
+  align-self: center;
+  width: 100%;
+  max-width: 420px;
+}
+.forme-spark-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-bottom: 14px;
+}
+.forme-spark-head span {
+  flex-basis: 100%;
+  font-size: 15px;
+  opacity: 0.75;
+}
+.forme-spark strong {
+  font-size: 40px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.forme-spark b {
+  color: var(--forme-spark);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.forme-spark-plot {
+  position: relative;
+  height: 150px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.forme-spark-plot:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+.forme-spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.forme-spark path {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.forme-spark .is-line {
+  stroke: var(--forme-spark);
+  transition: stroke 0.2s;
+}
+.forme-spark .is-rest {
+  stroke: currentColor;
+  opacity: 0.2;
+}
+.forme-spark .is-area {
+  fill: var(--forme-spark);
+  opacity: 0.13;
+}
+.forme-spark i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 4px solid var(--forme-spark);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-spark .is-line {
+    transition: none;
+  }
+}
