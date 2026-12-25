@@ -1,34 +1,16 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { catalog } from "./catalog";
-import { SilkShader } from "./registry/silk-shader";
+import type { ReactNode } from "react";
+import { catalog, type Ink } from "./catalog";
+import { fields, glyph, objects, type DemoProps } from "./demos";
 import { DitherShader } from "./registry/dither-shader";
 import { HorizonShader } from "./registry/horizon-shader";
 import { AuroraShader } from "./registry/aurora-shader";
-import { PrismButton } from "./registry/prism-button";
-import { MagneticButton } from "./registry/magnetic-button";
-import { LensButton } from "./registry/lens-button";
-import { PlasmaButton } from "./registry/plasma-button";
 import { HoldButton } from "./registry/hold-button";
-import { ScrambleButton } from "./registry/scramble-button";
-import { AsciiBanner } from "./registry/ascii-banner";
 import { WordRotator } from "./registry/word-rotator";
-import { AsciiImage } from "./registry/ascii-image";
-import { AsciiTide } from "./registry/ascii-tide";
-import { PlanetShader } from "./registry/planet-shader";
-import { EclipseHero } from "./registry/eclipse-hero";
-import { SpotlightCard } from "./registry/spotlight-card";
-import { BeamCard } from "./registry/beam-card";
 import { CommandPalette } from "./registry/command-palette";
-import { GlowInput } from "./registry/glow-input";
 import { SegmentedSwitch } from "./registry/segmented-switch";
 import { SignalSlider } from "./registry/signal-slider";
-import { OrbitLoader } from "./registry/orbit-loader";
 import { ShimmerText } from "./registry/shimmer-text";
-import { ProgressBeam } from "./registry/progress-beam";
-import { AsciiBlackHole } from "./registry/ascii-black-hole";
 import { ContoursShader } from "./registry/contours-shader";
-import { CausticShader } from "./registry/caustic-shader";
-import { ShutterButton } from "./registry/shutter-button";
 import { Dock } from "./registry/dock";
 import { GlassNav } from "./registry/glass-nav";
 import { AnimatedTabs } from "./registry/animated-tabs";
@@ -43,28 +25,10 @@ import { Marquee } from "./registry/marquee";
 import { ImageCompare } from "./registry/image-compare";
 import { MeshGradientShader } from "./registry/mesh-gradient-shader";
 import { LightRaysShader } from "./registry/light-rays-shader";
-import { DotGrid } from "./registry/dot-grid";
-import { GradientText } from "./registry/gradient-text";
-import { TypingDots } from "./registry/typing-dots";
-import { Spinner } from "./registry/spinner";
 import { Skeleton, SkeletonGroup } from "./registry/skeleton";
-import { InfinityLoader } from "./registry/infinity-loader";
-import { Equalizer } from "./registry/equalizer";
-import { TelemetryCard } from "./registry/telemetry-card";
 import { RadarSweep } from "./registry/radar-sweep";
 import { Oscilloscope } from "./registry/oscilloscope";
 
-type Props = { color?: string; speed: number; title?: string; image?: string };
-const images: Record<string, string> = {
-  "/images/architecture.jpg": "A stepped glass building viewed from below",
-  "/images/interior.jpg": "A bright living room with sculptural furniture",
-  "/images/landscape.jpg": "Mountains reflected in a lake",
-};
-const glyph = (d: string) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-    <path d={d} />
-  </svg>
-);
 const dockIcons = {
   Home: glyph("M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"),
   Search: glyph("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"),
@@ -73,40 +37,9 @@ const dockIcons = {
   Calendar: glyph("M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm-1 5h16M8 3v4m8-4v4"),
   Settings: glyph("M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7-3 2-1-1-3-2 .5-1.5-1.5L17 5l-3-1-1 2h-2L10 4 7 5l.5 2L6 8.5 4 8l-1 3 2 1v0l-2 1 1 3 2-.5 1.5 1.5L7 19l3 1 1-2h2l1 2 3-1-.5-2 1.5-1.5 2 .5 1-3z"),
 };
-const live: Record<string, (p: Props) => ReactNode> = {
+const live: Record<string, (p: DemoProps) => ReactNode> = {
   "mesh-gradient-shader": (p) => <MeshGradientShader speed={p.speed} />,
   "light-rays-shader": (p) => <LightRaysShader color={p.color} speed={p.speed} />,
-  "dot-grid": () => (
-    <div className="specimen dot-specimen">
-      <DotGrid />
-      <p className="dot-specimen-copy">Move across the grid</p>
-    </div>
-  ),
-  "gradient-text": (p) => (
-    <div className="specimen">
-      <GradientText as="h3" className="gradient-specimen" text={p.title || "Build something unforgettable."} />
-    </div>
-  ),
-  "typing-dots": () => (
-    <div className="specimen">
-      <div className="chat-specimen">
-        <p className="chat-bubble">Can you summarize the launch notes?</p>
-        <TypingDots label="Assistant is typing" />
-      </div>
-    </div>
-  ),
-  spinner: () => (
-    <div className="specimen">
-      <div className="row loader-row">
-        <Spinner size={18} />
-        <Spinner size={28} />
-        <Spinner size={44} />
-        <button className="btn btn-secondary" disabled>
-          <Spinner size={14} label="Saving" /> Saving
-        </button>
-      </div>
-    </div>
-  ),
   skeleton: () => (
     <div className="specimen">
       <div className="specimen-card skeleton-card">
@@ -122,22 +55,6 @@ const live: Record<string, (p: Props) => ReactNode> = {
           <Skeleton width="92%" />
           <Skeleton width="78%" />
         </SkeletonGroup>
-      </div>
-    </div>
-  ),
-  "infinity-loader": (p) => (
-    <div className="specimen">
-      <InfinityLoader size={96} color={p.color} />
-    </div>
-  ),
-  equalizer: () => (
-    <div className="specimen">
-      <div className="row loader-row">
-        <Equalizer />
-        <Equalizer bars={7} height={40} />
-        <span className="now-playing">
-          <Equalizer bars={3} height={14} label="Now playing" /> Now playing
-        </span>
       </div>
     </div>
   ),
@@ -195,7 +112,7 @@ const live: Record<string, (p: Props) => ReactNode> = {
           tabs={[
             { id: "overview", label: "Overview", content: <p>Everything you need to ship a polished interface, in one place.</p> },
             { id: "pricing", label: "Pricing", content: <p>Free for every component. Keep the source, change anything.</p> },
-            { id: "changelog", label: "Changelog", content: <p>Eleven new components this week, from Dock to Toast.</p> },
+            { id: "keys", label: "Keyboard", content: <p>Home jumps to the first tab and End to the last.</p> },
             { id: "faq", label: "FAQ", content: <p>Use the arrow keys, Home, and End to move between tabs.</p> },
           ]}
         />
@@ -295,8 +212,8 @@ const live: Record<string, (p: Props) => ReactNode> = {
   "copy-button": () => (
     <div className="specimen">
       <div className="code-line">
-        <code>npx shadcn@latest add forme/copy-button</code>
-        <CopyButton value="npx shadcn@latest add https://forme.vercel.app/r/copy-button.json" label="Copy install command" />
+        <code>npm create vite@latest</code>
+        <CopyButton value="npm create vite@latest" label="Copy command" />
       </div>
     </div>
   ),
@@ -342,43 +259,20 @@ const live: Record<string, (p: Props) => ReactNode> = {
       </div>
     </div>
   ),
-  "silk-shader": (p) => <SilkShader color={p.color} speed={p.speed} />,
   "dither-shader": (p) => <DitherShader color={p.color} speed={p.speed} />,
   "horizon-shader": (p) => <HorizonShader color={p.color} speed={p.speed} />,
   "aurora-shader": (p) => <AuroraShader color={p.color} speed={p.speed} />,
-  "planet-shader": (p) => <PlanetShader color={p.color} speed={p.speed} />,
-  "caustic-shader": (p) => <CausticShader color={p.color} speed={p.speed} />,
-  "ascii-black-hole": (p) => <AsciiBlackHole speed={p.speed} />,
   "contours-shader": (p) => <ContoursShader color={p.color} speed={p.speed} />,
-  "ascii-banner": (p) => <AsciiBanner text={p.title || "FORME"} color={p.color} speed={p.speed} reflect />,
+  "hold-button": (p) => (
+    <div className="specimen">
+      <HoldButton onConfirm={() => toast("Confirmed", { description: "Wire onConfirm to your action." })}>{p.title || "Hold to deploy"}</HoldButton>
+    </div>
+  ),
   "word-rotator": () => (
     <div className="specimen">
       <h3 className="rotator-specimen">
-        Build interfaces <WordRotator words={["faster", "together", "that feel alive the moment they load", "people remember"]} from="#a5b4fc" to="#f0abfc" />
+        Build interfaces <WordRotator words={["faster", "together", "that feel alive the moment they load", "people remember"]} />
       </h3>
-    </div>
-  ),
-  "ascii-tide": (p) => <AsciiTide color={p.color} speed={p.speed} />,
-  "eclipse-hero": (p) => (
-    <EclipseHero
-      color={p.color}
-      title={p.title || "Ship something worth looking at."}
-      subtitle="Your one-line pitch goes here."
-      actions={<LensButton>Get started</LensButton>}
-    />
-  ),
-  "spotlight-card": () => (
-    <div className="specimen">
-      <SpotlightCard className="specimen-card">
-        <CardBody title="Edge light" text="Move across this surface. The border and interior follow you." />
-      </SpotlightCard>
-    </div>
-  ),
-  "beam-card": () => (
-    <div className="specimen">
-      <BeamCard className="specimen-card">
-        <CardBody title="Always on" text="A slow comet of light keeps circling, without demanding attention." />
-      </BeamCard>
     </div>
   ),
   "command-palette": () => (
@@ -395,11 +289,6 @@ const live: Record<string, (p: Props) => ReactNode> = {
       />
     </div>
   ),
-  "glow-input": (p) => (
-    <div className="specimen">
-      <GlowInput label={p.title || "Work email"} type="email" hint="We only use this to reply." />
-    </div>
-  ),
   "segmented-switch": () => (
     <div className="specimen">
       <SegmentedSwitch label="Billing period" options={["Monthly", "Yearly", "Lifetime"]} />
@@ -410,82 +299,25 @@ const live: Record<string, (p: Props) => ReactNode> = {
       <SignalSlider label="Output level" defaultValue={62} color={p.color} format={(v) => `${v}%`} />
     </div>
   ),
-  "orbit-loader": (p) => (
-    <div className="specimen">
-      <OrbitLoader size={72} color={p.color} label="Loading preview" />
-    </div>
-  ),
   "shimmer-text": (p) => (
     <div className="specimen specimen-large">
       <ShimmerText>{p.title || "Generating your report"}</ShimmerText>
     </div>
   ),
-  "progress-beam": (p) => <ProgressDemo color={p.color} />,
   "radar-sweep": (p) => <RadarSweep color={p.color} speed={p.speed} />,
   oscilloscope: (p) => <Oscilloscope color={p.color} speed={p.speed} />,
-  "ascii-image": (p) => {
-    const src = p.image || "/images/architecture.jpg";
-    return <AsciiImage src={src} alt={images[src]} color={p.color} />;
-  },
 
-  "telemetry-card": (p) => <TelemetryDemo color={p.color} />,
-};
-const buttons: Record<
-  string,
-  (label: ReactNode, select: () => void) => ReactNode
-> = {
-  "prism-button": (l, s) => <PrismButton onClick={s}>{l}</PrismButton>,
-  "magnetic-button": (l, s) => <MagneticButton onClick={s}>{l}</MagneticButton>,
-  "shutter-button": (l, s) => <ShutterButton onClick={s}>{l}</ShutterButton>,
-  "lens-button": (l, s) => <LensButton onClick={s}>{l}</LensButton>,
-  "plasma-button": (l, s) => <PlasmaButton onClick={s}>{l}</PlasmaButton>,
-  "scramble-button": (l, s) => <ScrambleButton onClick={s}>{String(l)}</ScrambleButton>,
-  "hold-button": (l, s) => <HoldButton onConfirm={s}>{l}</HoldButton>,
 };
 
-function CardBody({ title, text }: { title: string; text: string }) {
-  return (
-    <>
-      <h3>{title}</h3>
-      <p>{text}</p>
-    </>
-  );
-}
-function ProgressDemo({ color }: { color?: string }) {
-  const [value, setValue] = useState(18);
-  useEffect(() => {
-    const id = setInterval(() => setValue((v) => (v >= 100 ? 8 : Math.min(100, v + 9))), 900);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <div className="specimen">
-      <div className="specimen-stack">
-        <ProgressBeam value={value} label="Uploading" color={color} />
-        <ProgressBeam label="Preparing" color={color} />
-      </div>
-    </div>
-  );
-}
-/** Feeds the card a gentle random walk so the preview shows real updates. */
-function TelemetryDemo({ color }: { color?: string }) {
-  const [history, setHistory] = useState(() => {
-    let v = 820;
-    return Array.from({ length: 28 }, () => (v = Math.max(600, Math.min(999, v + (Math.random() - 0.45) * 40))));
-  });
-  useEffect(() => {
-    const id = setInterval(
-      () => setHistory((h) => [...h.slice(-39), Math.max(600, Math.min(999, h[h.length - 1] + (Math.random() - 0.45) * 40))]),
-      1800,
-    );
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <div className="telemetry-specimen">
-      <TelemetryCard label="Throughput" value={history[history.length - 1]} history={history} unit="MB/s" color={color} />
-    </div>
-  );
-}
+// None of these read the pointer position, so scaling them up is safe.
+const small = new Set(
+  "key-button ink-button like-button async-button undo-button hold-button copy-button speed-dial segmented-switch number-stepper star-rating reaction-bar live-island bottom-sheet tooltip confetti pour-loader cradle-loader toc-rail checklist rocker-switch shimmer-text".split(" "),
+);
 
+// Solid objects can sit straight on the blocks. Anything with loose text gets smooth ink around it.
+const solid = new Set(
+  "key-button slide-button async-button undo-button speed-dial theme-toggle rocker-switch wheel-picker date-range number-stepper swatch-fan sortable-list command-palette holo-card book envelope folder-card ticket photo-fan loupe image-compare notebook-tabs dock live-island confetti reaction-bar bottom-sheet toast split-flap fridge-magnets gauge skeleton".split(" "),
+);
 
 export function Demo({
   slug,
@@ -493,33 +325,21 @@ export function Demo({
   image,
   color,
   speed = 1,
-  hint = false,
+  ink,
 }: {
   slug: string;
   title?: string;
   image?: string;
   color?: string;
   speed?: number;
-  hint?: boolean;
+  ink?: Ink;
 }) {
-  const [selected, setSelected] = useState(false);
-  const item = catalog.find((c) => c.slug === slug);
-  if (live[slug]) return live[slug]({ color, speed, title, image });
-  const label = title || item?.text || "Activate";
+  const item = catalog.find((c) => c.slug === slug)!;
+  const render = live[slug] ?? fields[slug] ?? objects[slug];
+  const surface = ink ?? item.ink;
   return (
-    <div className={`button-specimen specimen-${slug}`}>
-      {buttons[slug]?.(label, () => setSelected((s) => !s))}
-      {hint && (
-        <span className="specimen-hint" role="status">
-          {selected
-            ? slug === "hold-button"
-              ? "Confirmed. Wire onConfirm to your action."
-              : "Clicked. Wire onClick to your action."
-            : slug === "hold-button"
-              ? "Press and hold, or hold Space."
-              : "Hover, focus, or click."}
-        </span>
-      )}
+    <div className="stage" data-ink={surface} data-small={small.has(slug) || undefined} data-smooth={!solid.has(slug) || undefined}>
+      {surface && !live[slug] ? <div className="specimen">{render({ color, speed, title, image })}</div> : render({ color, speed, title, image })}
     </div>
   );
 }

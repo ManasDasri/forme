@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "photo-fan",
+  "type": "registry:component",
+  "title": "Photo fan",
+  "description": "A pile of prints that spreads across the table.",
+  "files": [
+    {
+      "path": "src/registry/photo-fan.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/photo-fan.tsx",
+      "content": "\"use client\";\nimport type { CSSProperties } from \"react\";\nimport { useState } from \"react\";\nimport \"./photo-fan.css\";\n\nexport interface FanPhoto {\n  src: string;\n  alt: string;\n  caption?: string;\n}\n/** A pile of prints that spreads across the table when you reach for it. */\nexport function PhotoFan({ photos, label = \"Spread photos\", className = \"\" }: { photos: FanPhoto[]; label?: string; className?: string }) {\n  const [open, setOpen] = useState(false);\n  const middle = (photos.length - 1) / 2;\n  return (\n    <div className={`forme-photos ${className}`} data-open={open || undefined}>\n      {photos.map((photo, i) => (\n        <figure\n          key={photo.src}\n          style={\n            {\n              \"--forme-photos-at\": i - middle,\n              // A small fixed scatter, so a closed pile looks handled rather than stacked by a machine.\n              \"--forme-photos-mess\": `${((i * 47) % 13) - 6}deg`,\n              zIndex: i,\n            } as CSSProperties\n          }\n        >\n          <img src={photo.src} alt={photo.alt} draggable={false} />\n          {photo.caption && <figcaption>{photo.caption}</figcaption>}\n        </figure>\n      ))}\n      <button type=\"button\" aria-pressed={open} aria-label={label} onClick={() => setOpen(!open)} />\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/photo-fan.css",
+      "type": "registry:file",
+      "target": "@components/forme/photo-fan.css",
+      "content": ".forme-photos {\n  position: relative;\n  align-self: center;\n  width: 100%;\n  max-width: 460px;\n  height: 250px;\n}\n.forme-photos figure {\n  position: absolute;\n  top: 20px;\n  left: calc(50% - 80px);\n  box-sizing: border-box;\n  width: 160px;\n  margin: 0;\n  padding: 9px 9px 0;\n  background: #fbfbf9;\n  box-shadow:\n    0 1px 2px rgb(0 0 0 / 0.3),\n    0 12px 20px -10px rgb(0 0 0 / 0.5);\n  color: #2b2d31;\n  transform: rotate(var(--forme-photos-mess));\n  transition: transform 0.55s cubic-bezier(0.3, 1.3, 0.45, 1);\n}\n.forme-photos img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n.forme-photos figcaption {\n  height: 38px;\n  overflow: hidden;\n  font-size: 13.5px;\n  line-height: 38px;\n  text-align: center;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.forme-photos button {\n  position: absolute;\n  inset: 0;\n  z-index: 20;\n  padding: 0;\n  border: 0;\n  border-radius: 16px;\n  background: none;\n  cursor: pointer;\n}\n.forme-photos:hover figure,\n.forme-photos[data-open] figure,\n.forme-photos:has(button:focus-visible) figure {\n  transform: translate(calc(var(--forme-photos-at) * 62%), calc(var(--forme-photos-at) * var(--forme-photos-at) * 7px)) rotate(calc(var(--forme-photos-at) * 8deg));\n}\n.forme-photos button:focus-visible {\n  outline: 2.5px solid currentColor;\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-photos figure {\n    transition: none;\n  }\n}\n"
+    }
+  ]
+}

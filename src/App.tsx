@@ -1,263 +1,143 @@
 import { useEffect, useState } from "react";
-import { catalog, traitInfo, type Trait } from "./catalog";
+import { catalog, categories, type Category } from "./catalog";
 import { Demo } from "./Demo";
 import { Toaster } from "./registry/toast";
-import { EclipseHero } from "./registry/eclipse-hero";
-import { WordRotator } from "./registry/word-rotator";
-import { NumberTicker } from "./registry/number-ticker";
-import { TextReveal } from "./registry/text-reveal";
 import { LibraryBrowser } from "./Library";
 import { SearchDialog } from "./SearchDialog";
 import { DocsPage } from "./Docs";
-import { Code, Footer, Header, proof, Icon, Lazy, cardHandlers, installCommand, medianSize, sizeOf, useCopy } from "./ui";
+import { CopyInstall, Footer, Header, Lazy, Scene, cardHandlers, medianSize, proof, useTheme } from "./ui";
 
-const groups = [
-  { name: "Buttons", slug: "buttons" },
-  { name: "Shaders", slug: "shaders" },
-  { name: "ASCII", slug: "ascii" },
-  { name: "HUD", slug: "hud" },
-  { name: "Surfaces", slug: "surfaces" },
-  { name: "Inputs", slug: "inputs" },
-  { name: "Loaders", slug: "loaders" },
-  { name: "Navigation", slug: "navigation" },
-  { name: "Feedback", slug: "feedback" },
-  { name: "Text", slug: "text" },
-];
-const proofRows = ["hold-button", "animated-tabs", "mesh-gradient-shader", "radar-sweep", "otp-input", "toast"];
-const proofTraits: Trait[] = ["reduced-motion", "keyboard", "offscreen-pause", "zero-deps"];
+export const groups = categories.slice(1).map((name) => ({ name, slug: name.toLowerCase() }));
+const groupInks = ["vermilion", "sky", "maize", "spruce", "blush", "ultramarine", "paper", "plum", "metal", "maize"];
 
-// Curated, not exhaustive: size follows how much each piece has to show.
-const showcase = [
-  { slug: "mesh-gradient-shader", area: "chrome" },
-  { slug: "command-palette", area: "command" },
-  { slug: "telemetry-card", area: "telemetry" },
-  { slug: "ascii-black-hole", area: "hole" },
-  { slug: "hold-button", area: "hold" },
-  { slug: "segmented-switch", area: "segment" },
-  { slug: "infinity-loader", area: "orbit" },
-  { slug: "lens-button", area: "lens" },
-];
-function Showcase() {
+/** One live component locked into the frame. */
+function Block({ slug, area, title, color }: { slug: string; area: string; title?: string; color?: string }) {
+  const name = catalog.find((c) => c.slug === slug)!.name;
   return (
-    <div className="bento">
-      {showcase.map(({ slug, area }) => (
-        <figure className="bento-tile" key={slug} style={{ gridArea: area }} {...cardHandlers(`/docs/${slug}/`)}>
-          <Lazy className="bento-live">
-            <Demo slug={slug} />
-          </Lazy>
-          <figcaption>
-            <a href={`/docs/${slug}/`}>{catalog.find((c) => c.slug === slug)!.name}</a>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+    <figure className="block" style={{ gridArea: area }} {...cardHandlers(`/docs/${slug}/`)}>
+      <Lazy className="block-live">
+        <Demo slug={slug} title={title} color={color} />
+      </Lazy>
+      <figcaption>
+        <a href={`/docs/${slug}/`}>{name}</a>
+      </figcaption>
+    </figure>
   );
 }
 
 function HomePage() {
-  const [copied, copy] = useCopy();
-  const command = installCommand("hold-button");
+  const night = useTheme() === "dark";
   return (
     <main id="main" tabIndex={-1}>
-      <div className="hero">
-        <EclipseHero
-          title={
-            <>
-              Components for interfaces that <WordRotator words={["feel alive.", "glow.", "move.", "stick in your head."]} interval={2800} from="#c7d2fe" to="#fde68a" />
-            </>
-          }
-          subtitle="Shaders, ASCII, navigation, inputs, and feedback for React. Install the source with one command, then make it yours."
-          actions={
-            <>
-              <a className="btn" href="/components/">
-                Browse components
-              </a>
-              <a className="btn btn-secondary" href="/docs/">
-                Read the docs
-              </a>
-            </>
-          }
-        />
-      </div>
-
-      <section className="stats-strip shell" aria-label="Forme in numbers">
-        <div>
-          <strong>
-            <NumberTicker value={catalog.length} />
-          </strong>
-          <span>components, all free</span>
-        </div>
-        <div>
-          <strong>
-            <NumberTicker value={catalog.filter((c) => c.traits.includes("zero-deps")).length} />
-          </strong>
-          <span>with zero dependencies</span>
-        </div>
-        <div>
-          <strong>2</strong>
-          <span>
-            frameworks every component is installed into on each change. <a href={proof.installRuns}>See the runs</a>
-          </span>
-        </div>
-        <div>
-          <strong>{medianSize()}</strong>
-          <span>median install, gzipped</span>
+      <section className="hero" data-scene={night ? "night" : "day"} aria-label="Introduction">
+        <Scene night={night} />
+        <div className="scene-text frame">
+          <h1>
+            Interface parts <br />
+            that feel good <br />
+            to touch.
+          </h1>
+          <p>
+            {catalog.length} React components with some life in them. Copy the source in with one command, then change whatever
+            you like.
+          </p>
+          <div className="actions">
+            <a className="btn" href="/components/">
+              Browse all {catalog.length}
+            </a>
+            <a className="btn btn-secondary" href="/docs/">
+              Get started
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="section shell" aria-labelledby="library-title">
+      <section className="frame section" aria-labelledby="play-title">
         <header className="section-head">
-          <h2 id="library-title">Touch them. They're running.</h2>
-          <p>
-            A few of the {catalog.length}, all running live in your browser. Every one installs with a single command.
-          </p>
+          <h2 id="play-title">Go on, play with them</h2>
+          <p>They all work. Open the letter, tear the ticket, cheer up the sun.</p>
         </header>
-        <Showcase />
-        <nav className="category-links" aria-label="Browse by category">
-          {groups.map((g) => (
-            <a key={g.slug} href={`/collections/${g.slug}/`}>
-              {g.name}
-              <span>{catalog.filter((c) => c.category === g.name).length}</span>
-            </a>
-          ))}
-          <a className="category-all" href="/components/">
-            View all {catalog.length}
+        <div className="forme">
+          <Block slug="envelope" area="letter" />
+          <Block slug="holo-card" area="holo" />
+          <Block slug="vinyl-player" area="vinyl" color="#e9492b" />
+          <Block slug="fluted-glass-shader" area="glass" />
+          <Block slug="mood-slider" area="mood" />
+          <Block slug="ticket" area="ticket" color="#e9492b" />
+          <Block slug="split-flap" area="flap" />
+          <Block slug="knob" area="knob" color="#ff6a3d" />
+          <Block slug="spark-chart" area="chart" />
+          <Block slug="rocker-switch" area="rocker" />
+          <Block slug="fridge-magnets" area="magnets" title="play" />
+          <Block slug="like-button" area="like" />
+          <Block slug="reaction-bar" area="react" />
+        </div>
+      </section>
+
+      <section className="frame section" aria-labelledby="kinds-title">
+        <header className="section-head">
+          <h2 id="kinds-title">Find the part you need</h2>
+        </header>
+        <nav className="kinds" aria-label="Browse by category">
+          {groups.map((g, i) => {
+            const items = catalog.filter((c) => c.category === g.name);
+            return (
+              <a key={g.slug} href={`/collections/${g.slug}/`} data-ink={groupInks[i]}>
+                <strong>{g.name}</strong>
+                <span>
+                  {items
+                    .slice(0, 3)
+                    .map((c) => c.name)
+                    .join(", ")}
+                  {items.length > 3 && ` and ${items.length - 3} more`}
+                </span>
+              </a>
+            );
+          })}
+          <a href="/components/" className="kinds-all">
+            <strong>Everything</strong>
+            <span>All {catalog.length} on one wall</span>
           </a>
         </nav>
       </section>
 
-      <section className="manifesto shell" aria-label="Why Forme">
-        <TextReveal
-          as="p"
-          text="Most libraries hand you rectangles. These glow, bend, count, and listen, and every one still works from a keyboard."
-        />
-      </section>
-
-      <section className="section shell proof" aria-labelledby="proof-title">
-        <header className="section-head">
-          <h2 id="proof-title">Every badge is a test</h2>
+      <section className="frame section pair" aria-label="How Forme works">
+        <div className="panel" data-ink="coal">
+          <h2>The code becomes yours</h2>
           <p>
-            When a component says it respects reduced motion or works from the keyboard, a test reads its source on
-            every push and fails the build if that handling is missing. Sizes are measured from the files you install.
+            The shadcn CLI copies TypeScript and scoped CSS into your project. There is no Forme package to update, no Tailwind
+            needed, and nothing else to install. The median component is {medianSize()} gzipped.
           </p>
-        </header>
-        <div className="proof-table" tabIndex={0}>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Component</th>
-                {proofTraits.map((t) => (
-                  <th scope="col" key={t}>
-                    {traitInfo[t].label}
-                  </th>
-                ))}
-                <th scope="col">Size</th>
-              </tr>
-            </thead>
-            <tbody>
-              {proofRows.map((slug) => {
-                const c = catalog.find((item) => item.slug === slug)!;
-                return (
-                  <tr key={slug}>
-                    <th scope="row">
-                      <a href={`/docs/${slug}/`}>{c.name}</a>
-                    </th>
-                    {proofTraits.map((t) => (
-                      <td key={t}>
-                        {c.traits.includes(t) ? (
-                          <span className="yes" aria-label="Yes">
-                            <Icon name="check" />
-                          </span>
-                        ) : (
-                          <span className="no" aria-label="Not applicable">
-                            –
-                          </span>
-                        )}
-                      </td>
-                    ))}
-                    <td>{sizeOf(slug)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <CopyInstall slug="ticket" />
         </div>
-        <div className="proof-links">
-          <a className="link" href="/docs/quality/">
-            See the checks for all {catalog.length} components
-          </a>
-          <a className="link" href={proof.traitTest}>
-            Read the test
-          </a>
-          <a className="link" href={proof.checkRuns}>
-            Latest test runs
-          </a>
-        </div>
-      </section>
-
-      <section className="section shell split" aria-labelledby="free-title">
-        <Lazy className="split-media">
-          <Demo slug="light-rays-shader" />
-        </Lazy>
-        <div className="split-text">
-          <h2 id="free-title">All of it is free</h2>
+        <div className="panel" data-ink="paper">
+          <h2>Every badge is a test</h2>
           <p>
-            Every component, from the buttons to the black hole, with full source under the MIT license. No account and no package to depend on.
+            When a component says it respects reduced motion or works from the keyboard, a test reads its source and fails the
+            build if that handling is missing. A second job installs all {catalog.length} into new Next.js and Vite apps and
+            renders them.
           </p>
-          <a className="btn btn-secondary" href="/components/">
-            Browse components
-          </a>
-        </div>
-      </section>
-
-      <section className="section shell split" aria-labelledby="install-title">
-        <div className="split-text">
-          <h2 id="install-title">Install the source, not a package</h2>
-          <p>
-            The shadcn CLI copies TypeScript and scoped CSS into your project. Nothing to keep up to date, nothing to
-            fight when you customize.
+          <p className="panel-links">
+            <a href="/docs/quality/">See every check</a>
+            <a href={proof.traitTest}>Read the test</a>
+            <a href={proof.installRuns}>Install runs</a>
           </p>
-        </div>
-        <div className="install-command">
-          <Code text={command} />
-          <button className="icon-button" onClick={() => copy(command, "Copied install command")} aria-label="Copy install command">
-            <Icon name={copied ? "check" : "copy"} />
-          </button>
-          <span className="sr-only" role="status">
-            {copied}
-          </span>
         </div>
       </section>
     </main>
   );
 }
 
-function PageIntro({ title, text }: { title: string; text: string }) {
+function LibraryPage({ saved = false, category }: { saved?: boolean; category?: Category }) {
   return (
-    <header className="page-intro">
-      <h1>{title}</h1>
-      <p className="lede">{text}</p>
-    </header>
-  );
-}
-function LibraryPage({ saved = false, category }: { saved?: boolean; category?: string }) {
-  return (
-    <main id="main" tabIndex={-1} className="page shell">
-      <PageIntro
-        title={saved ? "Bookmarks" : category || "Components"}
-        text={
-          saved
-            ? "Components you saved, kept in this browser."
-            : `${catalog.length} components for React, all free. Each one installs with a single command.`
-        }
-      />
-      <LibraryBrowser savedOnly={saved} initialCategory={category} />
+    <main id="main" tabIndex={-1} className="page frame">
+      <LibraryBrowser savedOnly={saved} initialCategory={category} title={saved ? "Bookmarks" : category || "Components"} />
     </main>
   );
 }
 function MessagePage({ title, text }: { title: string; text: string }) {
   return (
-    <main id="main" tabIndex={-1} className="page shell message-page">
+    <main id="main" tabIndex={-1} className="page frame message-page">
       <h1>{title}</h1>
       <p className="lede">{text}</p>
       <a className="btn" href="/components/">
@@ -331,11 +211,11 @@ export default function App() {
       [!!group, group?.name || ""],
       [path === "/components", "Components"],
     ];
-    document.title = `${titles.find(([match]) => match)?.[1] || "Components for interfaces that feel alive"} – Forme`;
+    document.title = `${titles.find(([match]) => match)?.[1] || "Interface parts that feel good to touch"} – Forme`;
   }, [path, group]);
   return (
     <>
-      <Header onSearch={() => setSearch(true)} />
+      <Header over={path === "/"} onSearch={() => setSearch(true)} />
       {page}
       <Footer />
       {search && <SearchDialog close={() => setSearch(false)} />}

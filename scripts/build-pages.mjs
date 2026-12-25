@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { categories } from "../src/catalog.ts";
 
 // Real entry documents make every page refreshable on a plain static host.
 const registry = JSON.parse(
@@ -12,16 +13,7 @@ const pages = [
   "components",
   "bookmarks",
   "collections/experimental",
-  "collections/buttons",
-  "collections/shaders",
-  "collections/ascii",
-  "collections/hud",
-  "collections/surfaces",
-  "collections/inputs",
-  "collections/loaders",
-  "collections/navigation",
-  "collections/feedback",
-  "collections/text",
+  ...categories.slice(1).map((c) => `collections/${c.toLowerCase()}`),
   "collections/next",
   "collections",
   "collections/editorial",

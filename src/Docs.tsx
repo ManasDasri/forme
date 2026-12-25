@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { catalog, exportName, traitInfo, type Trait } from "./catalog";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { catalog, categories, exportName, inks, traitInfo, type Ink, type Trait } from "./catalog";
 import { Demo } from "./Demo";
 import { SignalSlider } from "./registry/signal-slider";
 import { Code, Icon, Traits, installCommand, proof, sizeOf, useCopy } from "./ui";
@@ -18,7 +18,7 @@ const agentPrompt = (slug: string) => {
 
 1. Install the source (TypeScript and scoped CSS, no Forme package):
    ${installCommand(slug)}
-   If components.json is missing, create one first: https://forme.vercel.app/docs/registry/
+   If components.json is missing, create one first: https://forme-amber.vercel.app/docs/registry/
 
 2. Import and use it:
    import { ${exportName(slug)} } from "@/components/forme/${slug}"
@@ -30,11 +30,11 @@ Behavior: ${c.props}
 Keep the installed files together, since they import each other. Connect any placeholder handlers to real actions.`;
 };
 const guides = [
-  { slug: "", title: "Getting started" },
-  { slug: "quality", title: "How we verify" },
-  { slug: "theming", title: "Theming" },
-  { slug: "accessibility", title: "Motion & accessibility" },
-  { slug: "registry", title: "Using the registry" },
+  { slug: "", title: "Getting started", intro: "Install a component and put it on a page." },
+  { slug: "quality", title: "How we verify", intro: "What the badges mean, and the tests behind them." },
+  { slug: "theming", title: "Theming", intro: "Change colors, sizes, and speed without fighting the styles." },
+  { slug: "accessibility", title: "Motion & accessibility", intro: "How components behave for people who prefer less motion or don't use a pointer." },
+  { slug: "registry", title: "Using the registry", intro: "What the CLI installs, and how to set it up." },
 ];
 
 function Source({ slug, copy }: { slug: string; copy: (text: string, label: string) => void }) {
@@ -77,7 +77,7 @@ export function Workbench({ slug }: { slug: string }) {
   const [color, setColor] = useState(component.color);
   const [speed, setSpeed] = useState(1);
   const [mobile, setMobile] = useState(false);
-  const [light, setLight] = useState(false);
+  const [ink, setInk] = useState<Ink | undefined>(component.ink);
   const [replay, setReplay] = useState(0);
   const [copied, copy] = useCopy();
   const tabs = ["preview", "usage", "source"];
@@ -109,11 +109,6 @@ export function Workbench({ slug }: { slug: string }) {
           </button>
         {tab === "preview" && (
           <div className="segmented">
-            {component.adaptive && (
-              <button onClick={() => setLight(!light)} aria-pressed={light}>
-                Light page
-              </button>
-            )}
             <button onClick={() => setMobile(!mobile)} aria-pressed={mobile}>
               Narrow
             </button>
@@ -125,8 +120,8 @@ export function Workbench({ slug }: { slug: string }) {
       {tab === "preview" && (
         <>
           <div className="workbench-canvas">
-            <div className={`workbench-stage${mobile ? " is-narrow" : ""}${light ? " is-light" : ""}`} key={replay}>
-              <Demo slug={slug} title={title} image={image || undefined} color={color} speed={speed} hint />
+            <div className={`workbench-stage${mobile ? " is-narrow" : ""}`} key={replay}>
+              <Demo slug={slug} title={title} image={image || undefined} color={color} speed={speed} ink={ink} />
             </div>
           </div>
           <div className="workbench-controls">
@@ -135,6 +130,16 @@ export function Workbench({ slug }: { slug: string }) {
                   {component.category === "Buttons" ? "Label" : "Text"}
                   <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={component.text} maxLength={40} />
                 </label>
+              )}
+              {component.ink && (
+                <fieldset className="ink-picker">
+                  <legend>Background</legend>
+                  {inks.map((name) => (
+                    <label key={name} data-ink={name} title={name}>
+                      <input type="radio" name="ink" aria-label={name} checked={ink === name} onChange={() => setInk(name)} />
+                    </label>
+                  ))}
+                </fieldset>
               )}
               {component.color && (
                 <label className="control-color">
@@ -156,16 +161,18 @@ export function Workbench({ slug }: { slug: string }) {
                   value={speed}
                   onChange={setSpeed}
                   format={(v) => `${v.toFixed(1)}×`}
-                  color={color || "#8ab4ff"}
+                  color="#2b3fd0"
                 />
               )}
-              {slug === "ascii-image" && (
+              {slug === "type-bed" && (
                 <label>
-                  Image
+                  Picture
                   <select value={image} onChange={(e) => setImage(e.target.value)}>
-                    <option value="">Architecture</option>
-                    <option value="/images/interior.jpg">Interior</option>
-                    <option value="/images/landscape.jpg">Landscape</option>
+                    <option value="">Swimmer</option>
+                    <option value="/images/art/day.webp">Day</option>
+                    <option value="/images/art/night.webp">Night</option>
+                    <option value="/images/art/cactus.webp">Cactus</option>
+                    <option value="/images/art/orchard.webp">Pear</option>
                   </select>
                 </label>
               )}
@@ -175,7 +182,7 @@ export function Workbench({ slug }: { slug: string }) {
                   setTitle("");
                   setImage("");
                   setMobile(false);
-                  setLight(false);
+                  setInk(component.ink);
                   setColor(component.color);
                   setSpeed(1);
                   setReplay((n) => n + 1);
@@ -227,21 +234,34 @@ export function Workbench({ slug }: { slug: string }) {
 export function DocsPage({ slug }: { slug: string }) {
   const component = catalog.find((c) => c.slug === slug);
   const guide = guides.find((g) => g.slug === slug);
+  const sidebar = useRef<HTMLElement>(null);
+  // With this many entries, the current page can start out of sight in the sidebar.
+  useEffect(() => {
+    const nav = sidebar.current;
+    const here = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (nav && here && (here.offsetTop < nav.scrollTop || here.offsetTop > nav.scrollTop + nav.clientHeight - 40)) nav.scrollTop = here.offsetTop - nav.clientHeight / 3;
+  }, [slug]);
   return (
-    <main id="main" className="docs-layout shell">
+    <main id="main" className="docs-layout frame">
       <aside className="docs-sidebar">
-        <nav aria-label="Documentation">
+        <nav ref={sidebar} aria-label="Documentation">
           <p className="docs-group">Guides</p>
           {guides.map((g) => (
             <a key={g.slug} href={`/docs/${g.slug ? g.slug + "/" : ""}`} aria-current={slug === g.slug ? "page" : undefined}>
               {g.title}
             </a>
           ))}
-          <p className="docs-group">Components</p>
-          {catalog.map((c) => (
-            <a key={c.slug} href={`/docs/${c.slug}/`} aria-current={slug === c.slug ? "page" : undefined}>
-              {c.name}
-            </a>
+          {categories.slice(1).map((group) => (
+            <Fragment key={group}>
+              <p className="docs-group">{group}</p>
+              {catalog
+                .filter((c) => c.category === group)
+                .map((c) => (
+                  <a key={c.slug} href={`/docs/${c.slug}/`} aria-current={slug === c.slug ? "page" : undefined}>
+                    {c.name}
+                  </a>
+                ))}
+            </Fragment>
           ))}
         </nav>
       </aside>
@@ -255,7 +275,7 @@ export function DocsPage({ slug }: { slug: string }) {
           <h1>{component?.name || guide?.title || "Page not found"}</h1>
           <p>
             {component?.description ||
-              (guide ? "A considered starting point." : "This page is not part of the docs. Pick a guide from the navigation.")}
+              (guide ? guide.intro : "This page is not part of the docs. Pick a guide from the navigation.")}
           </p>
           {component && (
             <div className="docs-facts">
@@ -350,26 +370,28 @@ function Quality() {
 }
 
 function Guide({ slug }: { slug: string }) {
-  const command = installCommand("lens-button");
+  const command = installCommand("ticket");
   if (slug === "quality") return <Quality />;
   if (slug === "theming")
     return (
       <div className="prose">
         <h2>Color and speed</h2>
         <p>
-          Shaders, ASCII pieces, and HUD instruments accept a six-digit hex color and, where animated, a speed from 0 to 3.
+          Components with a color prop take a hex value. Most shaders also take a speed from 0 to 3.
           Their container controls the size. Shader color and speed update a uniform without recompiling the program.
         </p>
         <Code text={'<div style={{ height: 480 }}>\n  <LightRaysShader color="#ffd7a8" speed={0.6} />\n</div>'} />
-        <h2>Buttons</h2>
-        <p>Buttons inherit your font. Most expose CSS variables for their accents; everything else lives in the scoped CSS file.</p>
-        <Code
-          text={
-            '.launch {\n  --forme-plasma-a: #6ee7ff;\n  --forme-plasma-b: #8b7bff;\n  --forme-plasma-c: #ff7ad9;\n}\n.danger {\n  --forme-hold-fill: #f87171;\n}\n.cta {\n  --forme-lens-tint: #ff9b5c;\n}'
-          }
-        />
-        <h2>The site theme</h2>
-        <p>The Forme site opens in dark mode and remembers your toggle. Installed components carry their own styles.</p>
+        <h2>CSS variables</h2>
+        <p>
+          Each component exposes the colors worth changing as CSS variables, listed on its page. Set them on the component or
+          any parent. Everything else lives in the scoped CSS file, which is yours to edit.
+        </p>
+        <Code text={".checkout {\n  --forme-slide-fill: #2f9e6b;\n}\n.guestbook {\n  --forme-envelope: #e8dcc8;\n  --forme-envelope-wax: #17493b;\n}\n.settings {\n  --forme-rocker-light: #ffb020;\n}"} />
+        <h2>Type and backgrounds</h2>
+        <p>
+          Components inherit your font. Labels and outlines use your text color, while physical objects such as cards,
+          tickets, and keycaps bring their own. Use the background picker on any component page to see it on ten colors.
+        </p>
       </div>
     );
   if (slug === "accessibility")
@@ -377,15 +399,16 @@ function Guide({ slug }: { slug: string }) {
       <div className="prose">
         <h2>Reduced motion</h2>
         <p>
-          Every component handles the reduced-motion preference. Shaders render one still frame. ASCII pieces and HUD
-          instruments freeze. Plasma, lens, and scramble effects hold still. Hold to confirm keeps its progress bar,
-          because the bar carries information.
+          Every component handles the reduced-motion preference. Shaders render one still frame. Folders,
+          books, and envelopes open without the swing. Hold to confirm and Delete with undo keep their progress, because it
+          carries information.
         </p>
         <h2>Pause, keyboard, and touch</h2>
         <p>
-          Canvas pieces include a visible pause control. Radar sweep responds to Enter and Space; the oscilloscope, command palette, segmented switch, and animated tabs
-          respond to arrow keys. Buttons are native button elements with focus and disabled states.
-          Hold to confirm works by holding Space or Enter and announces the confirmation.
+          Buttons, checkboxes, radios, and dialogs are the native elements. Custom controls such as the knob, ruler, and
+          wheel are sliders that answer to arrow keys, Page Up, Page Down, Home, and End. Anything you can drag also has a
+          way to do it without dragging: sortable rows and fridge magnets move with arrow keys, and signatures can be typed.
+          The radar and oscilloscope include a visible pause control.
         </p>
         <h2>Rendering budget</h2>
         <p>
@@ -425,17 +448,17 @@ function Guide({ slug }: { slug: string }) {
         </p>
         <Code text={'{\n  "compilerOptions": { "paths": { "@/*": ["./src/*"] } }\n}'} />
         <p className="note">
-          Last tested on 4 November 2026: all 35 components installed from this registry into new Next.js 16.4.5 (App Router,
-          production build) and Vite 8.3.5 projects with React 19.3. Both type-checked in strict mode and rendered on one
-          page with no hydration or runtime errors in Chromium. Safari and Firefox have not been tested.
+          A job installs all {catalog.length} components from this registry into new Next.js and Vite projects, type-checks
+          both in strict mode, and renders them in Chromium. <a href={proof.installRuns}>See its latest runs</a>. Safari and
+          Firefox are not part of that job.
         </p>
         <h2>What goes into your project</h2>
         <Code
           text={
-            "components/forme/\n  lens-button.tsx\n  lens-button.css\n\n# Shaders also include the shared runtime:\n  shader-canvas.tsx\n  shader-canvas.css\n\n# Scramble button also includes:\n  ascii-decode.tsx\n  ascii-decode.css"
+            "components/forme/\n  ticket.tsx\n  ticket.css\n\n# Shaders also include the shared runtime:\n  shader-canvas.tsx\n  shader-canvas.css"
           }
         />
-        <p>Magnetic button installs Motion. Every other component uses React and browser APIs only.</p>
+        <p>Every component uses React and browser APIs only.</p>
         <h2>License</h2>
         <p>
           Every component is MIT licensed. Use it in personal and commercial projects, change it however you like, and
@@ -449,20 +472,20 @@ function Guide({ slug }: { slug: string }) {
     <div className="prose">
       <h2>Install your first component</h2>
       <p>
-        Forme has {catalog.length} components, from shaders and ASCII to navigation, inputs, and feedback. All of them are free, MIT licensed, and include installable source.
+        Forme has {catalog.length} components, from buttons and inputs to cards, charts, and shaders. All of them are free, MIT licensed, and include installable source.
       </p>
       <Code text={command} />
       <Code
         text={
-          'import { LensButton } from "@/components/forme/lens-button"\n\nexport function Launch() {\n  return <LensButton onClick={() => start()}>Request access</LensButton>\n}'
+          'import { Ticket } from "@/components/forme/ticket"\n\nexport function Pass() {\n  return <Ticket title="Night Garden" detail="Doors open at 19:00" />\n}'
         }
       />
       <p>
         Components that use browser APIs include a use client directive for frameworks with server components. Styles are
         imported by the component.
       </p>
-      <a className="btn" href="/docs/lens-button/">
-        Try Lens button
+      <a className="btn" href="/docs/ticket/">
+        Try the ticket
       </a>
     </div>
   );

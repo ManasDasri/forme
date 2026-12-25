@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "countdown",
+  "type": "registry:component",
+  "title": "Countdown",
+  "description": "Time left until a date, on cards that turn over.",
+  "files": [
+    {
+      "path": "src/registry/countdown.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/countdown.tsx",
+      "content": "\"use client\";\nimport { useEffect, useState } from \"react\";\nimport \"./countdown.css\";\n\nconst parts = [\n  [\"Days\", 864e5, Infinity],\n  [\"Hours\", 36e5, 24],\n  [\"Minutes\", 6e4, 60],\n  [\"Seconds\", 1e3, 60],\n] as const;\n/** Time left until a date, on cards that turn over. */\nexport function Countdown({\n  to,\n  label = \"Time left\",\n  doneLabel = \"It's here\",\n  onDone,\n  className = \"\",\n}: {\n  /** A Date, a timestamp, or an ISO string. */\n  to: Date | number | string;\n  label?: string;\n  doneLabel?: string;\n  onDone?: () => void;\n  className?: string;\n}) {\n  const goal = new Date(to).getTime();\n  // Null until mounted: the server can't know the visitor's clock.\n  const [now, setNow] = useState<number | null>(null);\n  useEffect(() => {\n    let id: ReturnType<typeof setTimeout>;\n    const tick = () => {\n      const time = Date.now();\n      setNow(time);\n      if (time >= goal) return onDone?.();\n      // Wake on the next whole second left, so the display never skips one.\n      id = setTimeout(tick, ((goal - time) % 1000) + 5);\n    };\n    tick();\n    return () => clearTimeout(id);\n    // onDone is read when it fires; a new function each render shouldn't restart the clock.\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [goal]);\n  const left = now === null ? null : Math.max(0, goal - now);\n  if (left === 0) return <p className={`forme-count is-done ${className}`}>{doneLabel}</p>;\n  return (\n    <div role=\"timer\" aria-label={label} className={`forme-count ${className}`}>\n      {parts.map(([name, unit, wrap]) => {\n        const text = left === null ? \"--\" : String(Math.floor(left / unit) % wrap).padStart(2, \"0\");\n        return (\n          <div key={name}>\n            <span className=\"forme-count-card\">\n              <span key={text}>{text}</span>\n            </span>\n            <small>{name}</small>\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/countdown.css",
+      "type": "registry:file",
+      "target": "@components/forme/countdown.css",
+      "content": ".forme-count {\n  --forme-count-bg: #ffffff;\n  --forme-count-ink: #17181b;\n  display: flex;\n  justify-content: center;\n  align-self: center;\n  width: 100%;\n  gap: clamp(4px, 3%, 10px);\n  margin: 0;\n}\n.forme-count.is-done {\n  font-size: 40px;\n  font-weight: 600;\n  letter-spacing: -0.03em;\n}\n.forme-count > div {\n  flex: 0 1 74px;\n  min-width: 0;\n  display: grid;\n  justify-items: center;\n  gap: 8px;\n}\n.forme-count-card {\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 100%;\n  height: 88px;\n  padding: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n  border-radius: 14px;\n  background: var(--forme-count-bg);\n  box-shadow: 0 12px 20px -12px rgb(0 0 0 / 0.5);\n  color: var(--forme-count-ink);\n  font-size: 46px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: -0.03em;\n  perspective: 300px;\n}\n.forme-count-card > span {\n  animation: forme-count-turn 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);\n}\n.forme-count-card::after {\n  content: \"\";\n  position: absolute;\n  top: calc(50% - 0.5px);\n  right: 0;\n  left: 0;\n  height: 1px;\n  background: rgb(0 0 0 / 0.14);\n}\n.forme-count small {\n  font-size: 13.5px;\n  opacity: 0.8;\n}\n@keyframes forme-count-turn {\n  from {\n    opacity: 0;\n    transform: translateY(-55%) rotateX(80deg);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-count-card > span {\n    animation: none;\n  }\n}\n"
+    }
+  ]
+}

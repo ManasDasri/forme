@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlight-text",
+  "type": "registry:component",
+  "title": "Marker highlight",
+  "description": "A felt marker pulled across a phrase as you scroll to it.",
+  "files": [
+    {
+      "path": "src/registry/highlight-text.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/highlight-text.tsx",
+      "content": "\"use client\";\nimport type { CSSProperties, ReactNode } from \"react\";\nimport { useEffect, useRef, useState } from \"react\";\nimport \"./highlight-text.css\";\n\n/** A felt marker dragged under a phrase when it scrolls into view. Wraps across lines. */\nexport function HighlightText({\n  children,\n  color = \"#ffd84a\",\n  delay = 0,\n  className = \"\",\n}: {\n  children: ReactNode;\n  color?: string;\n  /** Seconds to wait, for marking several phrases in turn. */\n  delay?: number;\n  className?: string;\n}) {\n  const ref = useRef<HTMLElement>(null);\n  const [marked, setMarked] = useState(false);\n  useEffect(() => {\n    const observer = new IntersectionObserver(\n      ([entry]) => {\n        if (!entry.isIntersecting) return;\n        setMarked(true);\n        observer.disconnect();\n      },\n      { threshold: 0.6 },\n    );\n    observer.observe(ref.current!);\n    return () => observer.disconnect();\n  }, []);\n  return (\n    <mark\n      ref={ref}\n      className={`forme-highlight ${className}`}\n      data-marked={marked || undefined}\n      style={{ \"--forme-highlight\": color, \"--forme-highlight-delay\": `${delay}s` } as CSSProperties}\n    >\n      {children}\n    </mark>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/highlight-text.css",
+      "type": "registry:file",
+      "target": "@components/forme/highlight-text.css",
+      "content": ".forme-highlight {\n  margin: 0 -0.12em;\n  padding: 0.02em 0.12em;\n  border-radius: 0.3em 0.12em 0.36em 0.1em;\n  background: linear-gradient(178.5deg, transparent 12%, var(--forme-highlight) 15% 88%, transparent 91%) 0 0 / 0% 100% no-repeat;\n  color: inherit;\n  box-decoration-break: slice;\n  transition: background-size 0.9s var(--forme-highlight-delay) cubic-bezier(0.5, 0, 0.2, 1);\n}\n.forme-highlight[data-marked] {\n  background-size: 100% 100%;\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-highlight {\n    background-size: 100% 100%;\n    transition: none;\n  }\n}\n"
+    }
+  ]
+}

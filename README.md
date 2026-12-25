@@ -1,6 +1,6 @@
 # Forme
 
-Components for interfaces that feel alive: shaders, ASCII, live instruments, and buttons for React. Source you install and own, with accessibility behavior that is checked against the code in CI.
+Tactile React components: buttons, inputs, cards, charts, type, and shaders. Source you install and own, with accessibility behavior that is checked against the code in CI.
 
 Live preview: https://forme-amber.vercel.app
 
@@ -17,22 +17,22 @@ npm run build
 
 `npm test` runs the registry, library, and trait tests. `npm run build` generates the public registry and measured sizes, type-checks, builds, writes refreshable static entries.
 
-## Signal, the first drop
+## Components
 
-53 components across ten categories, all free.
+81 components in 10 categories, all free.
 
 | Category | Components |
 | -------- | ---------- |
-| Buttons | Lens, Plasma, Hold to confirm, Scramble, Prism, Magnetic, Shutter |
-| Shaders | Horizon, Mesh gradient, Light rays, Aurora, Silk field, Dither terrain, Caustic glass, Contours |
-| ASCII | ASCII banner, ASCII tide, ASCII reveal, ASCII black hole, ASCII planet |
-| HUD | Telemetry card, Radar sweep, Oscilloscope |
-| Surfaces | Eclipse hero, Spotlight card, Beam card, Dot grid, Accordion, Marquee, Image compare |
-| Inputs | Command palette, Glow input, Segmented switch, Signal slider, OTP input, Copy button |
-| Loaders | Orbit loader, Infinity loader, Spinner, Typing dots, Equalizer, Skeleton, Shimmer text, Progress beam |
-| Navigation | Dock, Glass nav, Animated tabs |
-| Feedback | Toast, Tooltip |
-| Text | Word rotator, Text reveal, Number ticker, Gradient text |
+| Buttons | Key button, Slide to confirm, Hold to confirm, Like button, Async button, Delete with undo, Ink button, Speed dial, Copy button |
+| Inputs | Knob, Mood slider, Sky toggle, Date range, Swatch fan, Rocker switch, Wheel picker, Ruler picker, File drop, Payment card, Number stepper, Signature pad, Checklist, Sortable list, Star rating, Tag input, Password input, Command palette, Segmented switch, Signal slider, OTP input |
+| Cards | Ticket, Holo card, Envelope, Vinyl player, Folder card, Book, Card stack |
+| Media | Cover flow, Photo fan, Loupe, Image compare, Marquee |
+| Navigation | Notebook tabs, Dock, Outline rail, Glass nav, Animated tabs, Accordion |
+| Feedback | Live island, Confetti, Reaction bar, Bottom sheet, Toast, Tooltip |
+| Text | Split-flap board, Fridge magnets, Marker highlight, Proximity type, Countdown, Word rotator, Number ticker, Text reveal |
+| Data | Spark chart, Gauge, Activity grid, Radar sweep, Oscilloscope |
+| Loaders | Pour loader, Newton's cradle, Skeleton, Shimmer text |
+| Shaders | Type bed, Fluted glass, Marbled ink, Halftone print, Mesh gradient, Contours, Light rays, Aurora, Dither terrain, Horizon |
 
 Run `node scripts/generate-registry.mjs` after adding or removing a component, and add a sample render for it in `scripts/smoke/fixtures.tsx` (a test fails until you do).
 
@@ -57,11 +57,11 @@ node scripts/smoke/run.mjs http://127.0.0.1:4173
 In a React project with shadcn and import aliases configured:
 
 ```sh
-npx shadcn@latest add https://forme.vercel.app/r/lens-button.json
+npx shadcn@latest add https://forme-amber.vercel.app/r/ticket.json
 npx shadcn@latest add https://forme.vercel.app/r/horizon-shader.json
 ```
 
-Shaders share `shader-canvas.tsx` and `.css`; Scramble button includes its shared `ascii-decode` helper. Magnetic button installs Motion. Everything else uses React and browser APIs only.
+Most shaders share `shader-canvas.tsx` and `.css`. Every component uses React and browser APIs only.
 
 ## Layout
 

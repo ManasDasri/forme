@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#e6e9eb" />
     <script>
       (() => {
         let saved;
@@ -11,29 +11,29 @@
           saved = localStorage.getItem("forme-theme");
         } catch {}
         document.documentElement.dataset.theme =
-          saved === "dark" || saved === "light" ? saved : "dark";
+          saved === "dark" ? "dark" : "light";
       })();
     </script>
     <meta
       name="description"
-      content="Shaders, ASCII, live instruments, and buttons for React. Install the source with one command."
+      content="Tactile React components: buttons, inputs, cards, charts, type, and shaders. Install the source with one command."
     />
-    <meta property="og:title" content="Forme – Components for interfaces that feel alive" />
+    <meta property="og:title" content="Forme – Interface parts that feel good to touch" />
     <meta
       property="og:description"
-      content="React components for interfaces that feel alive, with accessibility checks you can audit."
+      content="Tactile React components you install as source, with accessibility checks you can audit."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://forme.vercel.app/" />
-    <meta property="og:image" content="https://forme.vercel.app/og.png" />
+    <meta property="og:url" content="https://forme-amber.vercel.app/" />
+    <meta property="og:image" content="https://forme-amber.vercel.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Forme: components for interfaces that feel alive, over an ASCII ringed planet rising from the sea" />
+    <meta property="og:image:alt" content="The words Interface parts that feel good to touch, over a sunset made of glossy blocks" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://forme.vercel.app/og.png" />
+    <meta name="twitter:image" content="https://forme-amber.vercel.app/og.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Forme – Components for interfaces that feel alive</title>
+    <title>Forme – Interface parts that feel good to touch</title>
   </head>
   <body>
     <div id="root"></div>

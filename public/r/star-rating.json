@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "star-rating",
+  "type": "registry:component",
+  "title": "Star rating",
+  "description": "Five stars that fill in a wave, with a word for each score.",
+  "files": [
+    {
+      "path": "src/registry/star-rating.tsx",
+      "type": "registry:component",
+      "target": "@components/forme/star-rating.tsx",
+      "content": "\"use client\";\nimport type { CSSProperties } from \"react\";\nimport { useId, useState } from \"react\";\nimport \"./star-rating.css\";\n\n/** Five radios drawn as stars. They fill in a wave up to the one you pick. */\nexport function StarRating({\n  label,\n  count = 5,\n  value,\n  defaultValue = 0,\n  onChange,\n  names = [\"Poor\", \"Fair\", \"Good\", \"Great\", \"Outstanding\"],\n  className = \"\",\n}: {\n  label: string;\n  count?: number;\n  value?: number;\n  defaultValue?: number;\n  onChange?: (value: number) => void;\n  names?: string[];\n  className?: string;\n}) {\n  const name = useId();\n  const [own, setOwn] = useState(defaultValue);\n  const [hover, setHover] = useState(0);\n  const chosen = value ?? own;\n  const shown = hover || chosen;\n  return (\n    <fieldset className={`forme-stars ${className}`} onPointerLeave={() => setHover(0)}>\n      <legend>{label}</legend>\n      <div>\n        {Array.from({ length: count }, (_, i) => i + 1).map((n) => (\n          <label\n            key={n}\n            data-on={n <= shown || undefined}\n            onPointerEnter={(e) => e.pointerType === \"mouse\" && setHover(n)}\n            style={{ \"--forme-stars-i\": n } as CSSProperties}\n          >\n            <input\n              type=\"radio\"\n              name={name}\n              value={n}\n              checked={n === chosen}\n              aria-label={`${n} of ${count}${names[n - 1] ? `, ${names[n - 1]}` : \"\"}`}\n              onChange={() => {\n                setOwn(n);\n                onChange?.(n);\n              }}\n            />\n            <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n              <path d=\"M12 2.8c.5 0 .9.3 1.1.7l2.3 4.8 5.2.7c1 .1 1.4 1.4.7 2.1l-3.8 3.6 1 5.2c.1 1-.9 1.8-1.8 1.3L12 18.7l-4.7 2.5c-.9.5-1.9-.3-1.8-1.3l1-5.2-3.8-3.6c-.7-.7-.3-2 .7-2.1l5.2-.7 2.3-4.8c.2-.4.6-.7 1.1-.7Z\" />\n            </svg>\n          </label>\n        ))}\n      </div>\n      <p aria-hidden=\"true\">{names[shown - 1] || \"\\u00a0\"}</p>\n    </fieldset>\n  );\n}\n"
+    },
+    {
+      "path": "src/registry/star-rating.css",
+      "type": "registry:file",
+      "target": "@components/forme/star-rating.css",
+      "content": ".forme-stars {\n  --forme-stars-color: #f2a516;\n  display: grid;\n  justify-items: center;\n  align-self: center;\n  gap: 8px;\n  min-width: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.forme-stars legend {\n  padding: 0;\n  margin: 0 auto 8px;\n  font-size: 17px;\n  font-weight: 550;\n}\n.forme-stars > div {\n  display: flex;\n}\n.forme-stars label {\n  position: relative;\n  padding: 3px;\n  cursor: pointer;\n}\n.forme-stars input {\n  position: absolute;\n  inset: 0;\n  margin: 0;\n  opacity: 0;\n  cursor: inherit;\n}\n.forme-stars svg {\n  display: block;\n  width: 44px;\n  fill: color-mix(in srgb, currentColor 14%, transparent);\n  transition:\n    transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1),\n    fill 0.15s;\n  transition-delay: calc((var(--forme-stars-i) - 1) * 28ms);\n}\n.forme-stars [data-on] svg {\n  fill: var(--forme-stars-color);\n  transform: scale(1.06) rotate(-4deg);\n}\n.forme-stars label:active svg {\n  transform: scale(0.85);\n}\n.forme-stars label:has(:focus-visible) {\n  border-radius: 10px;\n  outline: 2px solid currentColor;\n}\n.forme-stars p {\n  margin: 0;\n  font-size: 15px;\n  opacity: 0.75;\n}\n@media (prefers-reduced-motion: reduce) {\n  .forme-stars svg {\n    transition: none;\n  }\n}\n"
+    }
+  ]
+}
