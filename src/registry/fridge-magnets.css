@@ -1,0 +1,51 @@
+.forme-magnets {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  padding: 20px;
+  font-size: 84px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.forme-magnets-space {
+  width: 0.3em;
+}
+.forme-magnets button {
+  position: relative;
+  padding: 0 0.02em;
+  border: 0;
+  background: none;
+  color: var(--forme-magnets-color);
+  font: inherit;
+  font-weight: 800;
+  line-height: 0.95;
+  cursor: grab;
+  rotate: var(--forme-magnets-turn);
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--forme-magnets-color), #fff 45%),
+    0 -1px 0 color-mix(in srgb, var(--forme-magnets-color), #000 12%),
+    1px 2px 0 color-mix(in srgb, var(--forme-magnets-color), #000 22%),
+    2px 4px 0 color-mix(in srgb, var(--forme-magnets-color), #000 32%),
+    4px 9px 7px rgb(0 0 0 / 0.35);
+  touch-action: none;
+  transition: scale 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-magnets button:active {
+  cursor: grabbing;
+  scale: 1.1;
+}
+.forme-magnets button:focus-visible {
+  border-radius: 10px;
+  outline: 2.5px solid currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-magnets button {
+    transition: none;
+  }
+}

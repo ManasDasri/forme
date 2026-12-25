@@ -1,0 +1,13 @@
+/* Honors prefers-reduced-motion in confetti.tsx, where the burst starts. */
+.forme-confetti {
+  display: inline-flex;
+  align-self: center;
+}
+.forme-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}

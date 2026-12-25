@@ -1,0 +1,96 @@
+.forme-undo {
+  --forme-undo-bg: #c5341f;
+  --forme-undo-wait: #17181b;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 142px;
+  height: 52px;
+  padding: 0 22px 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--forme-undo-bg);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.forme-undo[data-phase="waiting"] {
+  background: var(--forme-undo-wait);
+}
+.forme-undo:disabled {
+  background: color-mix(in srgb, var(--forme-undo-wait), transparent 55%);
+  cursor: default;
+}
+.forme-undo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+.forme-undo-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+}
+.forme-undo svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-undo-bin {
+  margin: 4px;
+  stroke-width: 1.8 !important;
+}
+.forme-undo circle {
+  opacity: 0.22;
+}
+.forme-undo .is-ring {
+  opacity: 1;
+  stroke-dasharray: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: forme-undo-ring var(--forme-undo-time) linear forwards;
+}
+.forme-undo b {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  animation: forme-undo-tick 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-undo .is-lid {
+  transform-origin: 20px 6px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-undo:hover:not(:disabled) .is-lid {
+  transform: rotate(16deg) translateY(-1px);
+}
+@keyframes forme-undo-ring {
+  to {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes forme-undo-tick {
+  from {
+    transform: scale(1.5);
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The ring keeps running down: it shows how long is left. */
+  .forme-undo,
+  .forme-undo .is-lid {
+    transition: none;
+  }
+  .forme-undo b {
+    animation: none;
+  }
+}

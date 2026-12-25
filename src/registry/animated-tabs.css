@@ -2,6 +2,10 @@
   position: relative;
   isolation: isolate;
   display: inline-flex;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 2px;
   padding: 4px;
   border-radius: 12px;

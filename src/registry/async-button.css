@@ -1,0 +1,115 @@
+.forme-async {
+  --forme-async-bg: #17181b;
+  --forme-async-ink: #ffffff;
+  --forme-async-done: #1f7a50;
+  --forme-async-failed: #c5341f;
+  align-self: center;
+  height: 52px;
+  padding: 0 26px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--forme-async-bg);
+  color: var(--forme-async-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    transform 0.2s;
+}
+.forme-async:active {
+  transform: scale(0.98);
+}
+.forme-async[data-phase="pending"] {
+  cursor: progress;
+}
+.forme-async[data-phase="done"] {
+  background: var(--forme-async-done);
+}
+.forme-async[data-phase="failed"] {
+  background: var(--forme-async-failed);
+  animation: forme-async-shake 0.4s;
+}
+.forme-async:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+.forme-async-rows {
+  display: grid;
+}
+.forme-async-rows > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.2s;
+}
+.forme-async-rows > [data-current] {
+  opacity: 1;
+  transform: none;
+}
+.forme-async-rows > [data-current] ~ span {
+  transform: translateY(18px);
+}
+.forme-async-rows > span:has(~ [data-current]) {
+  transform: translateY(-18px);
+}
+.forme-async svg {
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-async path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.forme-async [data-current] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.4s 0.12s;
+}
+.forme-async-spin {
+  width: 15px;
+  height: 15px;
+  border: 2.2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: forme-async-spin 0.7s linear infinite;
+}
+@keyframes forme-async-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes forme-async-shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-async,
+  .forme-async * {
+    transition: none !important;
+  }
+  .forme-async[data-phase="failed"] {
+    animation: none;
+  }
+  .forme-async-spin {
+    animation-duration: 3s;
+  }
+}

@@ -1,0 +1,85 @@
+.forme-flap {
+  --forme-flap-bg: #1c1d20;
+  --forme-flap-ink: #f6f3e8;
+  position: relative;
+  display: inline-flex;
+  align-self: center;
+  gap: 0.08em;
+  color: var(--forme-flap-ink);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+}
+.forme-flap-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.forme-flap-cell {
+  position: relative;
+  width: 0.84em;
+  height: 1.3em;
+  perspective: 5em;
+}
+.forme-flap-cell .is-top,
+.forme-flap-cell .is-bottom {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: calc(50% - 0.5px);
+  overflow: hidden;
+  background: var(--forme-flap-bg);
+  line-height: 1.3em;
+  text-align: center;
+  white-space: pre;
+}
+.forme-flap-cell .is-top {
+  top: 0;
+  border-radius: 0.1em 0.1em 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+.forme-flap-cell .is-bottom {
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 0 0 0.1em 0.1em;
+  background: color-mix(in srgb, var(--forme-flap-bg), #fff 7%);
+}
+.forme-flap-leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.forme-flap-leaf .is-top,
+.forme-flap-leaf .is-bottom {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.forme-flap-leaf .is-top {
+  transform-origin: bottom;
+  animation: forme-flap-top 0.07s ease-in forwards;
+}
+.forme-flap-leaf .is-bottom {
+  transform: rotateX(90deg);
+  transform-origin: top;
+  animation: forme-flap-bottom 0.09s 0.06s cubic-bezier(0.3, 1.6, 0.6, 1) forwards;
+}
+@keyframes forme-flap-top {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes forme-flap-bottom {
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-flap-leaf * {
+    animation-duration: 0.001s;
+    animation-delay: 0s;
+  }
+}

@@ -1,0 +1,81 @@
+.forme-knob {
+  display: inline-grid;
+  justify-items: center;
+  align-self: center;
+  gap: 2px;
+  color: inherit;
+}
+.forme-knob-dial {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.forme-knob-dial:active {
+  cursor: grabbing;
+}
+.forme-knob-dial:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.forme-knob i {
+  position: absolute;
+  top: 2px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.25;
+  transform-origin: 1px 72px;
+  transition:
+    background 0.12s,
+    opacity 0.12s;
+}
+.forme-knob i[data-lit] {
+  background: var(--forme-knob-color);
+  opacity: 1;
+}
+.forme-knob-cap {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, #55585e, #22242a 12%, #4b4e55 25%, #202227 38%, #5a5d64 50%, #22242a 62%, #4b4e55 75%, #202227 88%, #55585e);
+  box-shadow:
+    inset 0 0 0 5px #2a2c32,
+    inset 0 2px 1px 5px #ffffff30,
+    0 14px 20px -6px rgb(0 0 0 / 0.55),
+    0 2px 3px rgb(0 0 0 / 0.4);
+}
+.forme-knob-mark {
+  position: absolute;
+  inset: 22px;
+  transform: rotate(var(--forme-knob-turn));
+}
+.forme-knob-mark::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--forme-knob-color);
+}
+.forme-knob output {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.forme-knob-label {
+  font-size: 14px;
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-knob i {
+    transition: none;
+  }
+}

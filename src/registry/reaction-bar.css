@@ -1,0 +1,90 @@
+.forme-react {
+  --forme-react-on: #2b3fd0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-self: center;
+  gap: 8px;
+}
+.forme-react button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 15px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  color: #17181b;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.forme-react button[aria-pressed="true"] {
+  background: var(--forme-react-on);
+  color: #fff;
+}
+.forme-react button:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 3px;
+}
+.forme-react-emoji {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.forme-react button:hover .forme-react-emoji {
+  transform: scale(1.25) rotate(-9deg);
+}
+.forme-react button:active .forme-react-emoji {
+  transform: scale(0.8);
+}
+.forme-react-count {
+  animation: forme-react-count 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.forme-react i {
+  position: absolute;
+  bottom: 60%;
+  left: 10px;
+  font-size: 22px;
+  font-style: normal;
+  opacity: 0;
+  pointer-events: none;
+  animation: forme-react-fly 1s cubic-bezier(0.2, 0.7, 0.4, 1);
+}
+@keyframes forme-react-count {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes forme-react-fly {
+  0% {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--forme-react-drift), -90px) scale(1.3) rotate(calc(var(--forme-react-drift) / 1px * 1deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-react *,
+  .forme-react button {
+    transition: none !important;
+    animation-duration: 0.01s !important;
+  }
+  .forme-react i {
+    display: none;
+  }
+}

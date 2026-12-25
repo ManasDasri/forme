@@ -1,0 +1,68 @@
+.forme-count {
+  --forme-count-bg: #ffffff;
+  --forme-count-ink: #17181b;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  width: 100%;
+  gap: clamp(4px, 3%, 10px);
+  margin: 0;
+}
+.forme-count.is-done {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.forme-count > div {
+  flex: 0 1 74px;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.forme-count-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 88px;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: var(--forme-count-bg);
+  box-shadow: 0 12px 20px -12px rgb(0 0 0 / 0.5);
+  color: var(--forme-count-ink);
+  font-size: 46px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  perspective: 300px;
+}
+.forme-count-card > span {
+  animation: forme-count-turn 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-count-card::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.5px);
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(0 0 0 / 0.14);
+}
+.forme-count small {
+  font-size: 13.5px;
+  opacity: 0.8;
+}
+@keyframes forme-count-turn {
+  from {
+    opacity: 0;
+    transform: translateY(-55%) rotateX(80deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-count-card > span {
+    animation: none;
+  }
+}

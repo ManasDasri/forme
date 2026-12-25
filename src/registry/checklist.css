@@ -1,0 +1,97 @@
+.forme-checklist {
+  --forme-checklist-pen: #e5402a;
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 330px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.forme-checklist legend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 0 8px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.forme-checklist legend span {
+  font-size: 14px;
+  font-weight: 450;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+.forme-checklist label {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 17px;
+  line-height: 26px;
+  cursor: pointer;
+}
+.forme-checklist input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.forme-checklist svg {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-checklist .is-box {
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.forme-checklist .is-tick,
+.forme-checklist-stroke path {
+  stroke: var(--forme-checklist-pen);
+  stroke-width: 3;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+  transition: stroke-dashoffset 0.28s ease-out;
+}
+.forme-checklist label > span {
+  position: relative;
+  transition: opacity 0.3s;
+}
+.forme-checklist .forme-checklist-stroke {
+  position: absolute;
+  top: 8px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: 12px;
+}
+.forme-checklist-stroke path {
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+}
+.forme-checklist :checked ~ svg .is-tick,
+.forme-checklist :checked ~ span path {
+  stroke-dashoffset: 0;
+}
+.forme-checklist :checked ~ span path {
+  transition: stroke-dashoffset 0.4s 0.18s ease-in-out;
+}
+.forme-checklist label:has(:focus-visible) {
+  border-radius: 8px;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-checklist * {
+    transition: none !important;
+  }
+}

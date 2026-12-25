@@ -1,0 +1,62 @@
+.forme-stars {
+  --forme-stars-color: #f2a516;
+  display: grid;
+  justify-items: center;
+  align-self: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.forme-stars legend {
+  padding: 0;
+  margin: 0 auto 8px;
+  font-size: 17px;
+  font-weight: 550;
+}
+.forme-stars > div {
+  display: flex;
+}
+.forme-stars label {
+  position: relative;
+  padding: 3px;
+  cursor: pointer;
+}
+.forme-stars input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.forme-stars svg {
+  display: block;
+  width: 44px;
+  fill: color-mix(in srgb, currentColor 14%, transparent);
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1),
+    fill 0.15s;
+  transition-delay: calc((var(--forme-stars-i) - 1) * 28ms);
+}
+.forme-stars [data-on] svg {
+  fill: var(--forme-stars-color);
+  transform: scale(1.06) rotate(-4deg);
+}
+.forme-stars label:active svg {
+  transform: scale(0.85);
+}
+.forme-stars label:has(:focus-visible) {
+  border-radius: 10px;
+  outline: 2px solid currentColor;
+}
+.forme-stars p {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-stars svg {
+    transition: none;
+  }
+}

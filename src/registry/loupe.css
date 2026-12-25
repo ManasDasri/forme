@@ -1,0 +1,79 @@
+.forme-loupe {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
+  container-type: size;
+  cursor: none;
+  touch-action: none;
+}
+.forme-loupe > img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.forme-loupe:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 4px;
+}
+.forme-loupe-glass {
+  position: absolute;
+  top: calc(var(--forme-loupe-y) * 100%);
+  left: calc(var(--forme-loupe-x) * 100%);
+  width: var(--forme-loupe-size);
+  height: var(--forme-loupe-size);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.forme-loupe-glass > span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.forme-loupe-glass img {
+  position: absolute;
+  top: calc(var(--forme-loupe-size) / 2 - var(--forme-loupe-y) * var(--forme-loupe-zoom) * 100cqh);
+  left: calc(var(--forme-loupe-size) / 2 - var(--forme-loupe-x) * var(--forme-loupe-zoom) * 100cqw);
+  width: calc(100cqw * var(--forme-loupe-zoom));
+  max-width: none;
+  height: calc(100cqh * var(--forme-loupe-zoom));
+  object-fit: cover;
+}
+.forme-loupe-glass::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 7px solid #26282c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.42), transparent 34%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff50,
+    inset 0 0 22px rgb(0 0 0 / 0.35),
+    0 14px 22px -6px rgb(0 0 0 / 0.55);
+}
+.forme-loupe-glass::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 50%;
+  width: calc(var(--forme-loupe-size) * 1.12);
+  height: 20px;
+  border-radius: 4px 11px 11px 4px;
+  background: linear-gradient(#ef6a4d, #c23a1f);
+  box-shadow: 0 10px 14px -5px rgb(0 0 0 / 0.5);
+  transform: rotate(45deg) translateX(calc(var(--forme-loupe-size) / 2 + 5px));
+  transform-origin: left;
+  clip-path: inset(0 0 -30px 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forme-loupe-glass {
+    transition: scale 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .forme-loupe:active .forme-loupe-glass {
+    scale: 1.12;
+  }
+}

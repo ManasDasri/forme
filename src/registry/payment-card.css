@@ -1,0 +1,163 @@
+.forme-pay {
+  --forme-pay-color: #17493b;
+  display: grid;
+  align-self: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 320px;
+  perspective: 1100px;
+}
+.forme-pay-card {
+  position: relative;
+  aspect-ratio: 1.586;
+  color: #fff;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 1.2, 0.5, 1);
+}
+.forme-pay-card[data-back] {
+  transform: rotateY(180deg);
+}
+.forme-pay-card[data-brand="Visa"] {
+  --forme-pay-color: #25379f;
+}
+.forme-pay-card[data-brand="Mastercard"] {
+  --forme-pay-color: #a5321c;
+}
+.forme-pay-card[data-brand="Amex"] {
+  --forme-pay-color: #22606b;
+}
+.forme-pay-face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 20px 22px;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgb(255 255 255 / 0.22), transparent 45%),
+    radial-gradient(90% 120% at 0% 100%, rgb(0 0 0 / 0.28), transparent 60%),
+    var(--forme-pay-color);
+  box-shadow: 0 24px 34px -20px rgb(0 0 0 / 0.6);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: background-color 0.4s;
+}
+.forme-pay-face.is-back {
+  transform: rotateY(180deg);
+}
+.forme-pay-chip {
+  display: block;
+  width: 42px;
+  height: 31px;
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, transparent 32%, #0004 32% 35%, transparent 35% 65%, #0004 65% 68%, transparent 68%),
+    linear-gradient(transparent 47%, #0004 47% 52%, transparent 52%),
+    linear-gradient(135deg, #f0d48a, #c49a45);
+}
+.forme-pay-card b {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-size: 18px;
+  font-weight: 700;
+  font-style: normal;
+}
+.forme-pay-card p {
+  position: absolute;
+  right: 22px;
+  bottom: 54px;
+  left: 22px;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.forme-pay-card footer {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  left: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.forme-pay-card footer span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.forme-pay-stripe {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  left: 0;
+  height: 40px;
+  background: #111214;
+}
+.forme-pay-cvc {
+  position: absolute;
+  top: 82px;
+  right: 22px;
+  left: 22px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(-45deg, #fff 0 6px, #eceef0 6px 12px);
+  color: #17181b;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.forme-pay-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.forme-pay-fields label {
+  display: grid;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.forme-pay-fields label:first-child,
+.forme-pay-fields p,
+.forme-pay-fields label:has([autocomplete="cc-name"]) {
+  grid-column: 1 / -1;
+}
+.forme-pay-fields input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 11px;
+  outline: 0;
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.14);
+  color: #17181b;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+.forme-pay-fields input:focus {
+  box-shadow: 0 0 0 2.5px #17181b;
+}
+.forme-pay-fields input[aria-invalid="true"] {
+  box-shadow: 0 0 0 2px #d23b22;
+}
+.forme-pay-fields p {
+  margin: -5px 0 0;
+  color: #b52c15;
+  font-size: 13.5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-pay-card,
+  .forme-pay-face {
+    transition: none;
+  }
+}

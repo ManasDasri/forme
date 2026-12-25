@@ -1,0 +1,128 @@
+.forme-vinyl {
+  align-self: center;
+  width: 100%;
+  max-width: 300px;
+}
+.forme-vinyl-set {
+  position: relative;
+  width: 76%;
+  aspect-ratio: 1;
+}
+.forme-vinyl-sleeve,
+.forme-vinyl-record {
+  position: absolute;
+  inset: 0;
+}
+.forme-vinyl-sleeve {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.28), transparent 4%), var(--forme-vinyl);
+  box-shadow: 6px 10px 22px -8px rgb(0 0 0 / 0.55);
+  color: #fff;
+}
+.forme-vinyl-sleeve img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.forme-vinyl-sleeve b {
+  padding: 16px;
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.forme-vinyl-record {
+  inset: 2%;
+  transform: translateX(16%);
+  transition: transform 0.7s cubic-bezier(0.3, 1.1, 0.4, 1);
+}
+.forme-vinyl[data-playing] .forme-vinyl-record {
+  transform: translateX(34%);
+}
+.forme-vinyl-record > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f3f3f0 0 2.2%, transparent 2.4%),
+    radial-gradient(circle, var(--forme-vinyl) 0 17%, #0c0d0f 17.5% 19%, transparent 19.5%),
+    conic-gradient(from 30deg, transparent, rgb(255 255 255 / 0.2) 5%, transparent 12% 48%, rgb(255 255 255 / 0.17) 54%, transparent 62%),
+    repeating-radial-gradient(circle, #16171a 0 1.5px, #24262a 1.5px 3px);
+  animation: forme-vinyl-spin 1.8s linear infinite paused;
+}
+.forme-vinyl[data-playing] .forme-vinyl-record > span {
+  animation-play-state: running;
+}
+/* An off-center mark on the label makes the turning visible. */
+.forme-vinyl-record > span::after {
+  content: "";
+  position: absolute;
+  top: 37%;
+  left: 46%;
+  width: 8%;
+  height: 1.8%;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.85);
+}
+.forme-vinyl-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.forme-vinyl-info > div {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+.forme-vinyl strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+.forme-vinyl-info span {
+  font-size: 15px;
+  opacity: 0.75;
+}
+.forme-vinyl button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #17181b;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-vinyl button:active {
+  transform: scale(0.9);
+}
+.forme-vinyl button:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: -6px;
+}
+.forme-vinyl svg {
+  width: 23px;
+  fill: currentColor;
+}
+@keyframes forme-vinyl-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-vinyl-record,
+  .forme-vinyl button {
+    transition: none;
+  }
+  .forme-vinyl-record > span {
+    animation: none;
+  }
+}
