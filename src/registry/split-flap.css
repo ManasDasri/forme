@@ -6,7 +6,8 @@
   align-self: center;
   gap: 0.08em;
   color: var(--forme-flap-ink);
-  font-size: 48px;
+  /* Shrinks to fit the nearest size container, or the window when there is none. */
+  font-size: min(48px, calc(92cqi / var(--forme-flap-cells) / 1.04));
   font-weight: 600;
   line-height: 1;
 }
@@ -21,6 +22,8 @@
   position: relative;
   width: 0.96em;
   height: 1.3em;
+  border-radius: 0.1em;
+  background: #050506; /* Shows through the seam. */
   perspective: 5em;
 }
 .forme-flap-cell .is-top,

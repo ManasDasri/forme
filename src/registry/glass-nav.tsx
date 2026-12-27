@@ -114,7 +114,8 @@ export function GlassNav({
     };
   }, [liquid, id]);
 
-  // Close the narrow-screen menu on Escape and return focus to its button.
+  // Close the narrow-screen menu on Escape, handing focus back to its button, or on a press elsewhere.
+  const nav = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -123,15 +124,20 @@ export function GlassNav({
       setOpen(false);
       menuButton.current?.focus();
     };
+    const away = (e: PointerEvent) => !nav.current!.contains(e.target as Node) && setOpen(false);
     document.addEventListener("keydown", key);
-    return () => document.removeEventListener("keydown", key);
+    document.addEventListener("pointerdown", away);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", away);
+    };
   }, [open]);
 
   const menuId = `${id}-menu`;
   return (
     // The landmark wraps the bar and the narrow-screen menu. The menu sits outside the bar,
     // because a glass panel nested in the glass bar would lose its own blur.
-    <nav aria-label={label} className={`forme-glass-nav ${className}`}>
+    <nav ref={nav} aria-label={label} className={`forme-glass-nav ${className}`}>
       <div ref={bar} className={`forme-glass-bar${refracting ? " is-liquid" : ""}`}>
         <div className="forme-glass-brand">{brand}</div>
         <ul className="forme-glass-links">
@@ -173,7 +179,7 @@ export function GlassNav({
           </filter>
         </svg>
       </div>
-      <ul id={menuId} className="forme-glass-menu" hidden={!open}>
+      <ul id={menuId} className="forme-glass-menu" data-open={open || undefined}>
         {links.map((link) => (
           <li key={link.href}>
             <a href={link.href} aria-current={link.active ? "page" : undefined} onClick={() => setOpen(false)}>

@@ -25,6 +25,9 @@
   letter-spacing: -0.01em;
 }
 .forme-dates button {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -94,6 +97,16 @@
   inset: 0;
   background: color-mix(in srgb, var(--forme-dates-color) 15%, transparent);
 }
+.forme-dates-grid [data-edge="left"]::before {
+  border-radius: 12px 0 0 12px;
+}
+.forme-dates-grid [data-edge="right"]::before {
+  border-radius: 0 12px 12px 0;
+}
+.forme-dates-grid [data-low][data-edge="right"]::before,
+.forme-dates-grid [data-high][data-edge="left"]::before {
+  border-radius: 12px !important;
+}
 .forme-dates-grid [data-low]::before {
   left: 2px;
   border-radius: 12px 0 0 12px;
@@ -123,6 +136,18 @@
   margin: 8px 0 0;
   color: #5c6066;
   text-align: center;
+}
+@media (pointer: coarse) {
+  .forme-dates header button {
+    width: 44px;
+    height: 44px;
+  }
+  .forme-dates-grid :is(button, span) {
+    height: 42px;
+  }
+  .forme-dates-grid {
+    min-height: 267px;
+  }
 }
 @keyframes forme-dates-in {
   from {

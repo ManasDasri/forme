@@ -1,0 +1,54 @@
+/* Demo-only styles for src/parts/forms.tsx */
+.demo-kiln {
+  display: grid;
+  gap: 6px;
+  width: min(360px, 100%);
+}
+.demo-kiln-note {
+  display: none;
+}
+@container (min-height: 480px) {
+  .demo-kiln-note {
+    display: block;
+  }
+}
+.demo-kiln > button {
+  position: relative;
+  height: 54px;
+  margin-top: 2px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 17px;
+  background: #17181b;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.demo-kiln > button[data-done] {
+  background: #1f8a56;
+}
+.demo-kiln > button span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+.demo-kiln > button:not([data-done]) span:last-child {
+  transform: translateY(100%);
+}
+.demo-kiln > button[data-done] span:first-child {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-kiln * {
+    transition: none !important;
+  }
+}
+.demo-delivery {
+  width: min(640px, 100%);
+}
+.demo-own {
+  display: contents;
+}

@@ -47,9 +47,20 @@
   scroll-snap-align: center;
   cursor: pointer;
 }
+.forme-wheel[data-drag] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
 .forme-wheel:focus-visible {
   outline: 0;
   color: #2b3fd0;
+}
+.forme-wheel:focus-visible > [data-on] {
+  border-radius: 11px;
+  background: #2b3fd0;
+  color: #ffffff;
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-wheel > div {

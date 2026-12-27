@@ -1,0 +1,24 @@
+.forme-wall {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.forme-wall > .forme-bed {
+  position: absolute;
+  inset: 0;
+}
+/* The blocks spell it for the eye; this says it to a screen reader. */
+.forme-wall > p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-wall * {
+    transition: none;
+  }
+}

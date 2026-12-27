@@ -1,0 +1,500 @@
+.forme-prompt {
+  --forme-prompt-ink: var(--forme-prompt-color, #17181b);
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 640px;
+  color: inherit;
+  font-size: 17px;
+  line-height: 25px;
+}
+.forme-prompt *,
+.forme-prompt {
+  box-sizing: border-box;
+}
+.forme-prompt p {
+  margin: 0;
+}
+.forme-prompt button {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.forme-prompt button:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 2px;
+}
+.forme-prompt svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-prompt-box {
+  position: relative;
+  margin: 0;
+  padding: 8px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.14),
+    0 24px 40px -24px rgb(0 0 0 / 0.6);
+  color: #17181b;
+}
+
+/* The box is as tall as this copy of the text, which also paints the blanks behind the real one. */
+.forme-prompt-scroll {
+  max-height: var(--forme-prompt-max-height, 190px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cfd3d6 transparent;
+  cursor: text;
+}
+.forme-prompt-paper {
+  display: grid;
+  padding: 10px 12px 8px;
+}
+.forme-prompt-paper > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+  white-space: pre-wrap;
+}
+.forme-prompt-paper > div {
+  color: transparent;
+}
+.forme-prompt mark {
+  border-radius: 6px;
+  background: #fbe5ab;
+  box-shadow: 0 0 0 2px #fbe5ab;
+  color: transparent;
+}
+.forme-prompt textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  resize: none;
+  outline: 0;
+  overflow: hidden;
+}
+.forme-prompt textarea::placeholder {
+  color: #666c73;
+  opacity: 1;
+}
+.forme-prompt textarea::selection {
+  background: #f2be3e;
+  color: #17181b;
+}
+.forme-prompt-box:has(textarea:focus-visible) {
+  outline: 2.5px solid color-mix(in srgb, var(--forme-prompt-ink) 55%, transparent);
+  outline-offset: -2.5px;
+}
+
+.forme-prompt-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.forme-prompt-tool {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 11px;
+  border-radius: 22px;
+  background: #eceeef;
+  transition:
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background 0.15s;
+}
+.forme-prompt .forme-prompt-mode {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0 10px 0 16px;
+  font-size: 16px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.forme-prompt-mode span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.forme-prompt-mode svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.forme-prompt-tool:hover {
+  background: #dfe2e4;
+}
+.forme-prompt-tool:active {
+  transform: scale(0.94);
+}
+.forme-prompt .forme-prompt-send {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border-radius: 22px;
+  background: var(--forme-prompt-ink);
+  color: #fff;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background 0.2s,
+    color 0.2s;
+}
+.forme-prompt .forme-prompt-send:focus-visible {
+  outline-color: var(--forme-prompt-ink);
+}
+.forme-prompt .forme-prompt-send[aria-disabled="true"] {
+  background: #eceeef;
+  color: #7d838a;
+  cursor: default;
+}
+.forme-prompt-send:not([aria-disabled="true"]):active {
+  transform: scale(0.88);
+}
+/* The arrow leaves upwards and the stop square takes its place. */
+.forme-prompt-send svg,
+.forme-prompt-send i {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1),
+    opacity 0.15s;
+}
+.forme-prompt-send i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(0.2);
+}
+.forme-prompt-send[data-busy] svg {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+.forme-prompt-send[data-busy] i {
+  opacity: 1;
+  transform: none;
+}
+.forme-prompt-send[data-busy]::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: forme-prompt-spin 1s linear infinite;
+}
+
+.forme-prompt-box ul {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+.forme-prompt li {
+  position: relative;
+  flex: none;
+  display: flex;
+  height: 58px;
+  margin: 0;
+  border-radius: 18px;
+  background: #eceeef;
+  animation: forme-prompt-pop 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-prompt li img {
+  display: block;
+  width: 76px;
+  height: 58px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+.forme-prompt li > span {
+  display: grid;
+  align-content: center;
+  max-width: 190px;
+  padding: 0 38px 0 15px;
+  line-height: 19px;
+}
+.forme-prompt li b {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forme-prompt li small {
+  color: #5c6167;
+  font-size: 13px;
+}
+.forme-prompt li button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: #17181b;
+  color: #fff;
+}
+.forme-prompt li button::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.forme-prompt li button:focus-visible {
+  outline-color: #2b3fd0;
+}
+.forme-prompt li button svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+.forme-prompt-drop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2.5px dashed #17181b;
+  border-radius: inherit;
+  background: #f2be3e;
+  font-size: 19px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.forme-prompt-box[data-over] .forme-prompt-drop {
+  opacity: 1;
+}
+
+.forme-prompt-modes {
+  position: fixed;
+  inset: auto;
+  position-area: top span-right;
+  position-try-fallbacks: flip-block, flip-inline;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 16px));
+  margin: 8px 8px 8px 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 22px 40px -16px rgb(0 0 0 / 0.55);
+  color: #17181b;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.15s,
+    translate 0.28s cubic-bezier(0.2, 0.9, 0.3, 1),
+    overlay 0.15s allow-discrete,
+    display 0.15s allow-discrete;
+}
+.forme-prompt-modes:popover-open {
+  opacity: 1;
+  translate: 0 0;
+}
+@supports not (position-area: top) {
+  .forme-prompt-modes {
+    inset: auto 0 16px;
+    margin-inline: auto;
+  }
+}
+.forme-prompt-modes label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 12px 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 19px;
+  cursor: pointer;
+}
+.forme-prompt-modes label:hover {
+  background: #f3f4f5;
+}
+.forme-prompt-modes label:has(:focus-visible) {
+  outline: 2.5px solid #2b3fd0;
+  outline-offset: -2px;
+}
+.forme-prompt-modes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.forme-prompt-modes span {
+  flex: 1;
+  min-width: 0;
+  color: #5c6167;
+}
+.forme-prompt-modes b {
+  display: block;
+  color: #17181b;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.forme-prompt-modes svg {
+  opacity: 0;
+}
+.forme-prompt-modes input:checked ~ svg {
+  opacity: 1;
+}
+
+/* One line under the box: suggestions while it is empty, help while it is not. */
+.forme-prompt:has(> .forme-prompt-ideas) {
+  padding-bottom: 54px;
+}
+.forme-prompt-foot {
+  min-height: 25px;
+  padding: 10px 14px 0;
+  font-size: 15px;
+  font-weight: 550;
+}
+.forme-prompt:has(> .forme-prompt-ideas) .forme-prompt-foot,
+.forme-prompt-ideas {
+  position: absolute;
+  inset: auto 0 0;
+}
+.forme-prompt-foot[data-show="ideas"] {
+  pointer-events: none;
+}
+.forme-prompt-foot > * {
+  animation: forme-prompt-rise 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.forme-prompt:has(> .forme-prompt-ideas) .forme-prompt-foot {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 4px;
+}
+.forme-prompt-foot p {
+  padding: 0 10px;
+  line-height: 20px;
+}
+.forme-prompt-foot button,
+.forme-prompt-ideas button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 15px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-prompt-foot button:hover,
+.forme-prompt-ideas button:hover {
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+.forme-prompt-foot button:active,
+.forme-prompt-ideas button:active {
+  transform: scale(0.96);
+}
+.forme-prompt-foot kbd {
+  margin-left: 9px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font: inherit;
+  font-size: 13px;
+}
+.forme-prompt-ideas {
+  display: flex;
+  gap: 8px;
+  height: 44px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-right: 28px;
+  border-radius: 20px;
+  mask: linear-gradient(to left, #0000, #000 28px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.18s,
+    transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.forme-prompt-ideas[data-show] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .forme-prompt-modes:popover-open {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes forme-prompt-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes forme-prompt-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes forme-prompt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (pointer: coarse) {
+  .forme-prompt-foot kbd,
+  .forme-prompt-esc {
+    display: none;
+  }
+  .forme-prompt-foot button,
+  .forme-prompt-ideas button {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-prompt * {
+    transition: none !important;
+  }
+  .forme-prompt *,
+  .forme-prompt-send::after {
+    animation: none !important;
+  }
+}

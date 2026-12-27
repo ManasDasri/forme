@@ -8,12 +8,12 @@ export interface FanPhoto {
   alt: string;
   caption?: string;
 }
-/** A pile of prints that spreads across the table when you reach for it. */
+/** A pile of prints. It loosens when you reach for it and spreads across the table when you press. */
 export function PhotoFan({ photos, label = "Spread photos", className = "" }: { photos: FanPhoto[]; label?: string; className?: string }) {
   const [open, setOpen] = useState(false);
   const middle = (photos.length - 1) / 2;
   return (
-    <div className={`forme-photos ${className}`} data-open={open || undefined}>
+    <div className={`forme-photos ${className}`} data-open={open || undefined} style={{ "--forme-photos-gaps": Math.max(1, photos.length - 1) } as CSSProperties}>
       {photos.map((photo, i) => (
         <figure
           key={photo.src}

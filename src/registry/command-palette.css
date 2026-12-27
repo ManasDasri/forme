@@ -1,79 +1,156 @@
 .forme-command {
+  --forme-command-bg: #ffffff;
+  --forme-command-ink: #17181b;
+  --forme-command-quiet: #62676d;
+  --forme-command-accent: #2b3fd0;
+  --forme-command-row: 46px;
   position: relative;
   align-self: center;
   box-sizing: border-box;
   width: 100%;
   max-width: 460px;
   overflow: hidden;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #17171b, #0e0e11);
-  box-shadow:
-    inset 0 0 0 1px #ffffff17,
-    inset 0 1px 0 #ffffff14,
-    0 30px 70px -24px #000000e6;
-  color: #f4f4f5;
-  font-size: 14px;
+  border-radius: 22px;
+  background: var(--forme-command-bg);
+  box-shadow: 0 24px 44px -24px rgb(0 0 0 / 0.6);
+  color: var(--forme-command-ink);
+  font-size: 16.5px;
+}
+.forme-command-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 58px;
+  padding: 0 20px;
+  border-bottom: 1px solid #e4e7e8;
+}
+.forme-command svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .forme-command input {
   box-sizing: border-box;
+  flex: 1;
   width: 100%;
-  height: 50px;
-  padding: 0 18px;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid #ffffff12;
   outline: 0;
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 15px;
+  font-size: 18px;
 }
 .forme-command input::placeholder {
-  color: #71717a;
+  color: var(--forme-command-quiet);
+  opacity: 1;
 }
 .forme-command:has(input:focus-visible) {
-  box-shadow:
-    inset 0 0 0 1px #ffffff3d,
-    inset 0 1px 0 #ffffff14,
-    0 30px 70px -24px #000000e6;
+  outline: 2.5px solid var(--forme-command-accent);
+  outline-offset: 2px;
+}
+/* As tall as the full list, so the field stays put while results come and go. */
+.forme-command-results {
+  min-height: calc(min(var(--forme-command-rows), 5) * var(--forme-command-row) + 16px);
 }
 .forme-command ul {
-  max-height: 224px;
+  position: relative;
+  box-sizing: border-box;
+  max-height: calc(var(--forme-command-row) * 5 + 16px);
   margin: 0;
-  padding: 6px;
+  padding: 8px;
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   list-style: none;
 }
+.forme-command ul[hidden] {
+  display: none;
+}
+/* One bar that slides to the chosen row. */
+.forme-command ul::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  height: var(--forme-command-row);
+  border-radius: 14px;
+  background: #e9ebec;
+  transform: translateY(calc(var(--forme-command-at) * 100%));
+  transition: transform 0.24s cubic-bezier(0.3, 1.15, 0.4, 1);
+}
 .forme-command li {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 38px;
+  box-sizing: border-box;
+  height: var(--forme-command-row);
+  margin: 0;
   padding: 0 12px;
-  border-radius: 9px;
-  color: #a1a1aa;
+  white-space: nowrap;
   cursor: pointer;
 }
-.forme-command li[aria-selected="true"] {
-  background: #ffffff0f;
-  color: #f4f4f5;
+.forme-command li > span {
+  overflow: hidden;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+}
+.forme-command li[data-marked] > span {
+  color: var(--forme-command-quiet);
+}
+.forme-command b {
+  color: var(--forme-command-ink);
+  font-weight: 700;
 }
 .forme-command small {
-  color: #71717a;
-  font-size: 12px;
+  flex: none;
+  color: var(--forme-command-quiet);
+  font-size: 14px;
 }
 .forme-command kbd {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 26px;
   margin-left: auto;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: #ffffff0f;
-  color: #a1a1aa;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px #d5d9dc,
+    inset 0 -2.5px 0 #d5d9dc;
   font: inherit;
-  font-size: 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+}
+.forme-command .forme-command-tick {
+  margin-left: auto;
+  color: #1f8a56;
+  stroke-width: 2.8;
+}
+.forme-command-tick path {
+  stroke-dasharray: 1;
+  animation: forme-command-draw 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.forme-command li:active > span {
+  opacity: 0.6;
 }
 .forme-command-empty {
   margin: 0;
-  padding: 26px 18px;
-  color: #71717a;
+  padding: 26px 20px;
+  color: var(--forme-command-quiet);
   text-align: center;
 }
 .forme-command-status {
@@ -81,11 +158,19 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
+@keyframes forme-command-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .forme-command li {
+  .forme-command ul::before {
     transition: none;
+  }
+  .forme-command-tick path {
+    animation: none;
   }
 }

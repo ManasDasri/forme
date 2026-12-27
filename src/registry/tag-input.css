@@ -3,6 +3,7 @@
   --forme-tags-ink: #ffffff;
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-self: center;
   gap: 8px;
   width: 100%;
@@ -33,7 +34,10 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  box-sizing: border-box;
+  max-width: 100%;
   height: 36px;
+  overflow: hidden;
   padding: 0 4px 0 13px;
   border-radius: 9px;
   background: var(--forme-tags-tag);
@@ -45,7 +49,16 @@
 .forme-tags-tag[data-repeat] {
   animation: forme-tags-nudge 0.4s;
 }
+.forme-tags-tag > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .forme-tags button {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
   display: grid;
   place-items: center;
   width: 28px;
@@ -58,9 +71,11 @@
   opacity: 0.7;
   cursor: pointer;
 }
-.forme-tags button:hover {
-  background: color-mix(in srgb, currentColor 18%, transparent);
-  opacity: 1;
+@media (hover: hover) {
+  .forme-tags button:hover {
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    opacity: 1;
+  }
 }
 .forme-tags button:focus-visible {
   outline: 2px solid currentColor;
@@ -76,7 +91,10 @@
 }
 .forme-tags input {
   flex: 1;
+  box-sizing: border-box;
+  width: 90px;
   min-width: 90px;
+  margin: 0;
   height: 36px;
   padding: 0 6px;
   border: 0;
@@ -93,6 +111,16 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .forme-tags-tag,
+  .forme-tags input {
+    height: 44px;
+  }
+  .forme-tags button {
+    width: 40px;
+    height: 44px;
+  }
 }
 @keyframes forme-tags-in {
   from {

@@ -13,6 +13,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  box-sizing: border-box;
   width: 100%;
   padding: 0 0 8px;
   font-size: 21px;
@@ -38,6 +39,8 @@
 .forme-checklist input {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
   opacity: 0;
   cursor: inherit;
@@ -56,7 +59,7 @@
   stroke-width: 1.7;
 }
 .forme-checklist .is-tick,
-.forme-checklist-stroke path {
+.forme-checklist-strokes path {
   stroke: var(--forme-checklist-pen);
   stroke-width: 3;
   stroke-dasharray: 1 2;
@@ -65,25 +68,30 @@
 }
 .forme-checklist label > span {
   position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
   transition: opacity 0.3s;
 }
-.forme-checklist .forme-checklist-stroke {
+.forme-checklist .forme-checklist-strokes {
   position: absolute;
-  top: 8px;
-  left: -4px;
-  width: calc(100% + 8px);
-  height: 12px;
+  inset: 0 -5px;
+  overflow: hidden;
+  pointer-events: none;
 }
-.forme-checklist-stroke path {
+.forme-checklist .forme-checklist-strokes svg {
+  display: block;
+  height: 26px;
+}
+.forme-checklist-strokes path {
   stroke-width: 2.4;
-  vector-effect: non-scaling-stroke;
 }
 .forme-checklist :checked ~ svg .is-tick,
 .forme-checklist :checked ~ span path {
   stroke-dashoffset: 0;
 }
 .forme-checklist :checked ~ span path {
-  transition: stroke-dashoffset 0.4s 0.18s ease-in-out;
+  transition: stroke-dashoffset 0.4s ease-in-out;
+  transition-delay: calc(0.18s + var(--forme-checklist-line) * 0.24s);
 }
 .forme-checklist label:has(:focus-visible) {
   border-radius: 8px;

@@ -1,6 +1,6 @@
 "use client";
 import type { CSSProperties } from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./activity-grid.css";
 
 export interface ActivityDay {
@@ -25,6 +25,18 @@ export function ActivityGrid({
   className?: string;
 }) {
   const [at, setAt] = useState<number | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  // Too long to fit? Open on the latest days, and keep the one being read in view.
+  useEffect(() => {
+    grid.current!.scrollLeft = grid.current!.scrollWidth;
+  }, [days.length]);
+  const read = (i: number) => {
+    setAt(i);
+    const box = grid.current!;
+    const day = box.children[i] as HTMLElement;
+    const room = box.clientWidth - day.offsetWidth * 3;
+    box.scrollLeft = Math.max(day.offsetLeft - room, Math.min(day.offsetLeft - day.offsetWidth * 2, box.scrollLeft));
+  };
   const most = Math.max(1, ...days.map((d) => d.count));
   const total = days.reduce((sum, d) => sum + d.count, 0);
   // Read as UTC, so a plain date never slips a day in western time zones.
@@ -35,6 +47,7 @@ export function ActivityGrid({
   return (
     <div className={`forme-activity ${className}`} style={{ "--forme-activity": color } as CSSProperties}>
       <div
+        ref={grid}
         className="forme-activity-grid"
         role="slider"
         tabIndex={0}
@@ -53,7 +66,7 @@ export function ActivityGrid({
           const by = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7, Home: -last, End: last }[e.key];
           if (by === undefined) return;
           e.preventDefault();
-          setAt(Math.max(0, Math.min(last, (at ?? last) + by)));
+          if (days.length) read(Math.max(0, Math.min(last, (at ?? last) + by)));
         }}
       >
         {days.map((day, i) => (

@@ -1,8 +1,9 @@
 "use client";
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import "./signal-slider.css";
 
-/** A native range input with a lit track, fine tick marks, and a live readout. */
+/** A native range input over a scale that swells around the thumb, with a large live readout. */
 export function SignalSlider({
   label,
   min = 0,
@@ -12,7 +13,8 @@ export function SignalSlider({
   defaultValue,
   onChange,
   format = String,
-  color = "#8ab4ff",
+  color = "#e9492b",
+  name,
   className = "",
 }: {
   label: string;
@@ -24,33 +26,40 @@ export function SignalSlider({
   onChange?: (value: number) => void;
   format?: (value: number) => string;
   color?: string;
+  name?: string;
   className?: string;
 }) {
   const [own, setOwn] = useState(defaultValue ?? min);
   const current = value ?? own;
-  const percent = max === min ? 0 : ((current - min) / (max - min)) * 100;
+  const at = max === min ? 0 : (current - min) / (max - min);
+  // With few enough steps, every mark is a real stop.
+  const steps = Math.round((max - min) / step);
+  const marks = steps >= 1 && steps <= 36 ? steps : 36;
   return (
-    <label
-      className={`forme-slider ${className}`}
-      style={{ ["--forme-slider-fill" as string]: `${percent}%`, ["--forme-slider-color" as string]: color }}
-    >
+    <label className={`forme-slider ${className}`} style={{ "--forme-slider-at": at * marks, "--forme-slider-wide": Math.max(1.6, marks / 6.5), "--forme-slider-color": color } as CSSProperties}>
       <span className="forme-slider-head">
         <span>{label}</span>
         <output>{format(current)}</output>
       </span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={current}
-        aria-valuetext={format(current)}
-        onChange={(e) => {
-          const next = Number(e.target.value);
-          setOwn(next);
-          onChange?.(next);
-        }}
-      />
+      <span className="forme-slider-scale">
+        {Array.from({ length: marks + 1 }, (_, i) => (
+          <i key={i} aria-hidden="true" data-lit={i <= at * marks + 0.001 || undefined} style={{ "--forme-slider-i": i } as CSSProperties} />
+        ))}
+        <input
+          type="range"
+          name={name}
+          min={min}
+          max={max}
+          step={step}
+          value={current}
+          aria-valuetext={format(current)}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            setOwn(next);
+            onChange?.(next);
+          }}
+        />
+      </span>
     </label>
   );
 }

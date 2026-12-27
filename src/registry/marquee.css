@@ -1,8 +1,18 @@
 .forme-marquee {
   --forme-marquee-gap: 48px;
+  --forme-marquee-fade: 8%;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--forme-marquee-fade) calc(100% - var(--forme-marquee-fade)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--forme-marquee-fade) calc(100% - var(--forme-marquee-fade)), transparent);
+}
+.forme-marquee:active {
+  cursor: grabbing;
 }
 .forme-marquee-track {
   display: flex;
@@ -13,24 +23,24 @@
 .forme-marquee[data-reverse] .forme-marquee-track {
   animation-direction: reverse;
 }
-.forme-marquee[data-pause]:hover .forme-marquee-track,
-.forme-marquee[data-pause]:focus-within .forme-marquee-track {
-  animation-play-state: paused;
-}
 .forme-marquee-group {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   gap: var(--forme-marquee-gap);
 }
+/* One copy and one gap, whatever the number of copies. */
 @keyframes forme-marquee {
   to {
-    transform: translateX(calc(-50% - var(--forme-marquee-gap) / 2));
+    transform: translateX(calc((100% + var(--forme-marquee-gap)) / var(--forme-marquee-copies) * -1));
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-marquee {
+    --forme-marquee-fade: 0%;
     overflow-x: auto;
+    cursor: auto;
+    touch-action: auto;
   }
   .forme-marquee-track {
     animation: none;

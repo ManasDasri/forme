@@ -1,93 +1,117 @@
 .forme-slider {
   display: grid;
+  align-self: center;
   gap: 10px;
   width: 100%;
   max-width: 340px;
-  color: #a1a1aa;
-  font-size: 14px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 550;
 }
 .forme-slider-head {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 .forme-slider output {
-  color: #f4f4f5;
-  font-weight: 500;
+  font-size: 34px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.forme-slider-scale {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 60px;
+  padding: 0 7px;
+}
+/* Each mark works out its own distance from the thumb and stands up accordingly. */
+.forme-slider i {
+  --forme-slider-gap: max(var(--forme-slider-i) - var(--forme-slider-at), var(--forme-slider-at) - var(--forme-slider-i));
+  --forme-slider-near: max(0, 1 - var(--forme-slider-gap) / var(--forme-slider-wide));
+  flex: none;
+  width: 2px;
+  height: 46px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.3;
+  transform: scaleY(calc(0.3 + 0.62 * var(--forme-slider-near) * var(--forme-slider-near) * (3 - 2 * var(--forme-slider-near))));
+  transition:
+    transform 0.32s cubic-bezier(0.25, 1.5, 0.45, 1),
+    opacity 0.15s;
+}
+.forme-slider i[data-lit] {
+  background: var(--forme-slider-color);
+  opacity: 1;
 }
 .forme-slider input {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
   width: 100%;
-  height: 22px;
+  min-width: 0;
+  height: 100%;
   margin: 0;
+  padding: 0;
   background: none;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: pan-y;
   -webkit-appearance: none;
   appearance: none;
 }
+.forme-slider input:active {
+  cursor: grabbing;
+}
 .forme-slider input::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 99px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--forme-slider-color), transparent 45%),
-    var(--forme-slider-color) var(--forme-slider-fill),
-    #ffffff1c var(--forme-slider-fill)
-  );
-  box-shadow: 0 0 14px -2px color-mix(in srgb, var(--forme-slider-color), transparent 40%);
+  height: 60px;
+  background: none;
 }
 .forme-slider input::-moz-range-track {
-  height: 4px;
-  border-radius: 99px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--forme-slider-color), transparent 45%),
-    var(--forme-slider-color) var(--forme-slider-fill),
-    #ffffff1c var(--forme-slider-fill)
-  );
+  height: 60px;
+  background: none;
 }
 .forme-slider input::-webkit-slider-thumb {
-  width: 18px;
-  height: 18px;
-  margin-top: -7px;
+  box-sizing: border-box;
+  width: 16px;
+  height: 60px;
   border: 0;
-  border-radius: 50%;
-  background: #f4f4f5;
+  border-radius: 8px;
+  background: linear-gradient(90deg, transparent 7px, #b9bdc1 7px 9px, transparent 9px) center / 100% 20px no-repeat #ffffff;
   box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--forme-slider-color), transparent 80%),
-    0 2px 8px #000000b3;
-  transition: box-shadow 0.2s, transform 0.2s;
+    0 0 0 1px rgb(0 0 0 / 0.1),
+    0 10px 16px -6px rgb(0 0 0 / 0.55);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
   -webkit-appearance: none;
   appearance: none;
 }
 .forme-slider input::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  box-sizing: border-box;
+  width: 16px;
+  height: 60px;
   border: 0;
-  border-radius: 50%;
-  background: #f4f4f5;
+  border-radius: 8px;
+  background: linear-gradient(90deg, transparent 7px, #b9bdc1 7px 9px, transparent 9px) center / 100% 20px no-repeat #ffffff;
   box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--forme-slider-color), transparent 80%),
-    0 2px 8px #000000b3;
-}
-.forme-slider input:hover::-webkit-slider-thumb {
-  box-shadow:
-    0 0 0 7px color-mix(in srgb, var(--forme-slider-color), transparent 76%),
-    0 2px 8px #000000b3;
+    0 0 0 1px rgb(0 0 0 / 0.1),
+    0 10px 16px -6px rgb(0 0 0 / 0.55);
 }
 .forme-slider input:active::-webkit-slider-thumb {
-  transform: scale(0.92);
+  transform: scale(0.9, 0.94);
 }
 .forme-slider input:focus-visible {
-  border-radius: 8px;
-  outline: 2px solid #f4f4f5;
-  outline-offset: 4px;
+  border-radius: 14px;
+  outline: 2.5px solid currentColor;
+  outline-offset: 6px;
 }
 @media (prefers-reduced-motion: reduce) {
+  .forme-slider i,
   .forme-slider input::-webkit-slider-thumb {
     transition: none;
-  }
-  .forme-slider input:active::-webkit-slider-thumb {
-    transform: none;
   }
 }

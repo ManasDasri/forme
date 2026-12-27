@@ -1,0 +1,238 @@
+.forme-voice {
+  --forme-voice-ink: var(--forme-voice-color, #e9492b);
+  align-self: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 12px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.14),
+    0 20px 34px -20px rgb(0 0 0 / 0.55);
+  color: #17181b;
+  font-size: 15px;
+  line-height: 20px;
+}
+.forme-voice,
+.forme-voice * {
+  box-sizing: border-box;
+}
+.forme-voice-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 14px;
+  padding-right: 6px;
+}
+.forme-voice button {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.forme-voice button:focus-visible {
+  outline: 2.5px solid #17181b;
+  outline-offset: 2px;
+}
+.forme-voice-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--forme-voice-ink);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-voice .forme-voice-play {
+  color: #fff;
+}
+.forme-voice-play:active {
+  transform: scale(0.9);
+}
+.forme-voice-play svg {
+  grid-area: 1 / 1;
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.14s;
+}
+.forme-voice-play svg + svg {
+  stroke-width: 5;
+}
+.forme-voice:not([data-on]) .forme-voice-play svg + svg,
+.forme-voice[data-on] .forme-voice-play svg:first-child {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.forme-voice[data-waiting] .forme-voice-play::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2.5px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: forme-voice-spin 0.9s linear infinite;
+}
+.forme-voice-wave {
+  position: relative;
+  border-radius: 10px;
+}
+.forme-voice-wave svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: #bfc4c9;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+.forme-voice-wave svg + svg {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  stroke: var(--forme-voice-ink);
+}
+.forme-voice-wave input {
+  position: absolute;
+  inset: -10px 0 0;
+  width: 100%;
+  height: calc(100% + 10px);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y;
+}
+/* A thumb with no width, so the sound starts exactly where the finger is. */
+.forme-voice-wave input::-webkit-slider-thumb {
+  width: 1px;
+  height: 40px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.forme-voice-wave input::-moz-range-thumb {
+  width: 1px;
+  height: 40px;
+  border: 0;
+}
+.forme-voice-wave:has(:focus-visible) {
+  outline: 2.5px solid #17181b;
+  outline-offset: 0;
+}
+.forme-voice-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.forme-voice-info > span {
+  color: #5c6167;
+  font-weight: 550;
+}
+.forme-voice-info b {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--forme-voice-ink);
+  transition: transform 0.3s cubic-bezier(0.5, -0.4, 0.7, 1);
+}
+.forme-voice-info b[data-heard] {
+  transform: scale(0);
+}
+.forme-voice-info b span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.forme-voice-info em {
+  flex: 1;
+  min-width: 0;
+  color: #b92c17;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 550;
+  line-height: 17px;
+}
+.forme-voice-info button {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 10px;
+  background: #eceeef;
+  font-weight: 600;
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-voice-info button::after {
+  content: "";
+  position: absolute;
+  inset: -5px -6px -14px;
+}
+.forme-voice-info button:hover {
+  background: #dfe2e4;
+}
+.forme-voice-info button:active {
+  transform: scale(0.92);
+}
+.forme-voice p {
+  margin: 8px 0 0;
+  padding: 10px 5px 5px;
+  border-top: 1px solid #e6e8ea;
+  color: #5c6167;
+  font-size: 17px;
+  line-height: 27px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.forme-voice p button {
+  padding: 1px 3px;
+  border-radius: 7px;
+  background: none;
+  text-align: left;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+.forme-voice p button[data-said] {
+  color: #17181b;
+}
+.forme-voice p button[data-now] {
+  background: var(--forme-voice-mark, #f8d98b);
+}
+@media (hover: hover) {
+  .forme-voice p button:hover {
+    color: #17181b;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@keyframes forme-voice-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-voice * {
+    transition: none !important;
+  }
+  .forme-voice-play::after {
+    animation-duration: 3s !important;
+  }
+}

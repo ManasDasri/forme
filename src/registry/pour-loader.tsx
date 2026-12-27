@@ -1,4 +1,6 @@
+"use client";
 import type { CSSProperties } from "react";
+import { useId } from "react";
 import "./pour-loader.css";
 
 /** A cup that fills as work completes. Leave value out and it keeps filling and emptying. */
@@ -14,6 +16,7 @@ export function PourLoader({
   color?: string;
   className?: string;
 }) {
+  const clip = useId();
   const known = value !== undefined;
   const level = known ? Math.max(0, Math.min(100, value)) : 60;
   return (
@@ -35,10 +38,10 @@ export function PourLoader({
         </g>
         <path className="forme-pour-handle" d="M92 56h6a12 12 0 0 1 0 24h-9" />
         <path className="forme-pour-cup" d="M24 44h72l-5 48a14 14 0 0 1-14 12H43a14 14 0 0 1-14-12Z" />
-        <clipPath id="forme-pour-clip">
+        <clipPath id={clip}>
           <path d="M28.4 48h63.2l-4.5 43.5a10 10 0 0 1-10 8.5H43a10 10 0 0 1-10-8.5Z" />
         </clipPath>
-        <g clipPath="url(#forme-pour-clip)">
+        <g clipPath={`url(#${clip})`}>
           <g className="forme-pour-fill">
             <path d="M-60 52q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0v60H-60Z" />
           </g>

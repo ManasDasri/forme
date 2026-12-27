@@ -3,6 +3,7 @@
   margin: 0;
 }
 .forme-near-text {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.24em;

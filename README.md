@@ -19,18 +19,20 @@ npm run build
 
 ## Components
 
-81 components in 10 categories, all free.
+106 components in 12 categories, all free.
 
 | Category | Components |
 | -------- | ---------- |
 | Buttons | Key button, Slide to confirm, Hold to confirm, Like button, Async button, Delete with undo, Ink button, Speed dial, Copy button |
-| Inputs | Knob, Mood slider, Sky toggle, Date range, Swatch fan, Rocker switch, Wheel picker, Ruler picker, File drop, Payment card, Number stepper, Signature pad, Checklist, Sortable list, Star rating, Tag input, Password input, Command palette, Segmented switch, Signal slider, OTP input |
-| Cards | Ticket, Holo card, Envelope, Vinyl player, Folder card, Book, Card stack |
+| Inputs | Text field, Select, Combobox, Radio cards, Range slider, Time slots, Knob, Mood slider, Sky toggle, Date range, Swatch fan, Rocker switch, Wheel picker, Ruler picker, File drop, Payment card, Number stepper, Signature pad, Checklist, Sortable list, Star rating, Tag input, Password input, Segmented switch, Signal slider, OTP input |
+| Cards | Pricing plans, Product card, Ticket, Holo card, Envelope, Vinyl player, Folder card, Book, Card stack |
 | Media | Cover flow, Photo fan, Loupe, Image compare, Marquee |
-| Navigation | Notebook tabs, Dock, Outline rail, Glass nav, Animated tabs, Accordion |
-| Feedback | Live island, Confetti, Reaction bar, Bottom sheet, Toast, Tooltip |
-| Text | Split-flap board, Fridge magnets, Marker highlight, Proximity type, Countdown, Word rotator, Number ticker, Text reveal |
-| Data | Spark chart, Gauge, Activity grid, Radar sweep, Oscilloscope |
+| Navigation | Notebook tabs, Dock, Outline rail, Glass nav, Animated tabs, Accordion, Pagination |
+| Overlays | Dialog, Dropdown menu, Context menu, Popover, Side panel, Command palette, Bottom sheet, Tooltip |
+| Feedback | Live island, Confetti, Toast |
+| Chat | Chat thread, Prompt box, Voice note, Inbox, Avatar stack, Reaction bar |
+| Text | Type wall, Split-flap board, Fridge magnets, Marker highlight, Proximity type, Countdown, Word rotator, Number ticker, Text reveal |
+| Data | Data table, Bar chart, Donut chart, Usage meter, Order tracker, Spark chart, Gauge, Activity grid, Radar sweep, Oscilloscope |
 | Loaders | Pour loader, Newton's cradle, Skeleton, Shimmer text |
 | Shaders | Type bed, Fluted glass, Marbled ink, Halftone print, Mesh gradient, Contours, Light rays, Aurora, Dither terrain, Horizon |
 

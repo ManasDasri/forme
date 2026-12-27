@@ -53,8 +53,10 @@
   transform-origin: 50% calc(100% - 12px);
   transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-.forme-fan label:hover {
-  transform: rotate(var(--forme-fan-turn)) translateY(-12px);
+@media (hover: hover) {
+  .forme-fan label:hover {
+    transform: rotate(var(--forme-fan-turn)) translateY(-12px);
+  }
 }
 .forme-fan label[data-on] {
   transform: rotate(var(--forme-fan-turn)) translateY(-34px);
@@ -77,6 +79,21 @@
   opacity: 0;
   cursor: inherit;
 }
+.forme-fan p {
+  margin: 14px 0 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+  animation: forme-fan-name 0.3s cubic-bezier(0.25, 1.4, 0.4, 1);
+}
+@keyframes forme-fan-name {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
 .forme-fan span {
   padding: 0 4px;
 }
@@ -87,5 +104,8 @@
 @media (prefers-reduced-motion: reduce) {
   .forme-fan label {
     transition: none;
+  }
+  .forme-fan p {
+    animation: none;
   }
 }

@@ -1,0 +1,213 @@
+.forme-dialog {
+  --forme-dialog-color: #17181b;
+  --forme-dialog-danger: #d23b22;
+  box-sizing: border-box;
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: #17181b;
+  font-size: 16px;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-align: left;
+  cursor: auto;
+  filter: drop-shadow(0 24px 28px rgb(0 0 0 / 0.28));
+}
+.forme-dialog[data-size="small"] {
+  width: 360px;
+}
+.forme-dialog[data-size="large"] {
+  width: 640px;
+}
+.forme-dialog::backdrop {
+  background: rgb(10 11 13 / 0);
+  transition: background 0.3s;
+}
+.forme-dialog[data-shown]::backdrop {
+  background: rgb(10 11 13 / 0.5);
+}
+html:has(.forme-dialog[open]) {
+  overflow: hidden;
+}
+.forme-dialog-sheet {
+  position: relative;
+  background: #ffffff;
+  clip-path: inset(0px round 26px);
+}
+.forme-dialog-ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.forme-dialog form {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 32px);
+  margin: 0;
+  padding: 26px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.forme-dialog h2 {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.forme-dialog-body {
+  margin-top: 10px;
+  color: #4a4e54;
+  overflow-wrap: anywhere;
+}
+.forme-dialog-body p {
+  margin: 0;
+}
+.forme-dialog-body p + p {
+  margin-top: 10px;
+}
+.forme-dialog label {
+  display: block;
+  margin-top: 20px;
+  color: #4a4e54;
+}
+.forme-dialog b {
+  color: #17181b;
+  font-weight: 600;
+}
+.forme-dialog input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  margin: 8px 0 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  outline: 0;
+  background: #f1f2f3;
+  box-shadow: inset 0 0 0 1.5px #878d93;
+  color: #17181b;
+  font: inherit;
+  font-size: 17px;
+}
+.forme-dialog input:focus {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2.5px #17181b;
+}
+.forme-dialog-failure {
+  margin: 14px 0 0;
+  color: #b52d17;
+  font-weight: 500;
+}
+.forme-dialog-failure:empty {
+  margin: 0;
+}
+.forme-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.forme-dialog-actions button {
+  position: relative;
+  flex: 1 1 124px;
+  min-width: 0;
+  min-height: 50px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #eceeef;
+  color: #17181b;
+  font: inherit;
+  font-weight: 550;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background 0.15s,
+    color 0.15s;
+}
+.forme-dialog-actions button:hover {
+  background: #dfe2e4;
+}
+.forme-dialog-actions button:active {
+  transform: scale(0.97);
+}
+.forme-dialog-actions button[type="submit"] {
+  background: var(--forme-dialog-color);
+  color: #ffffff;
+}
+.forme-dialog-actions button[data-tone="danger"] {
+  background: var(--forme-dialog-danger);
+}
+.forme-dialog-actions button[type="submit"]:hover {
+  filter: brightness(0.92);
+}
+.forme-dialog-actions button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.forme-dialog-actions button[aria-disabled="true"]:not([data-busy]) {
+  background: #eceeef;
+  color: #5c6066;
+  filter: none;
+}
+.forme-dialog-actions button[aria-disabled="true"]:active {
+  transform: none;
+}
+.forme-dialog-actions button:focus-visible {
+  outline: 2.5px solid #17181b;
+  outline-offset: 2px;
+}
+.forme-dialog-actions span {
+  display: block;
+  transition: opacity 0.15s;
+}
+.forme-dialog-actions i {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  border: 2.5px solid rgb(255 255 255 / 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.forme-dialog-actions [data-busy] span {
+  opacity: 0;
+}
+.forme-dialog-actions [data-busy] i {
+  opacity: 1;
+  animation: forme-dialog-spin 0.8s linear infinite;
+}
+@keyframes forme-dialog-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-dialog::backdrop,
+  .forme-dialog * {
+    transition: none !important;
+  }
+  .forme-dialog-actions [data-busy] i {
+    animation-duration: 3s;
+  }
+}

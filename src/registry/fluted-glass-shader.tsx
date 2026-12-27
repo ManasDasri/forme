@@ -7,7 +7,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 u_resolution; uniform vec2 u_mouse; uniform float u_time; uniform float u_ratio; uniform vec3 u_palette[4];
+uniform vec2 u_resolution; uniform vec2 u_mouse; uniform float u_time; uniform float u_ratio; uniform float u_amount; uniform vec3 u_palette[4];
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec3 scene(vec2 p,float ar,float t){
  vec3 c=u_palette[0];
@@ -22,7 +22,7 @@ vec3 scene(vec2 p,float ar,float t){
 void main(){
  float ar=u_resolution.x/u_resolution.y,t=u_time*.4;
  vec2 p=gl_FragCoord.xy/u_resolution*vec2(ar,1.);
- float w=34.*u_ratio/u_resolution.y;
+ float w=u_amount*u_ratio/u_resolution.y;
  float rib=p.x/w,f=fract(rib)-.5;
  float bend=f*f*f*4.+f*.5;
  vec2 s=vec2((floor(rib)+.5)*w-bend*w*7.,p.y+f*.012);
@@ -39,11 +39,14 @@ void main(){
 export function FlutedGlassShader({
   colors = ["#f1e4d3", "#ff5a36", "#3548e0", "#ffc24a"],
   speed = 1,
+  rib = 34,
   label = "Fluted glass",
 }: {
   colors?: string[];
   speed?: number;
+  /** Width of one rib of glass, in pixels. */
+  rib?: number;
   label?: string;
 }) {
-  return <ShaderCanvas fragment={fragment} color={colors[0]} palette={colors} speed={speed} label={label} maxPixelRatio={2} />;
+  return <ShaderCanvas fragment={fragment} amount={Math.max(4, rib)} color={colors[0]} palette={colors} speed={speed} label={label} maxPixelRatio={2} />;
 }

@@ -11,6 +11,7 @@ export function Ticket({
   stub = "Admit one",
   color = "#e9492b",
   ink = "#ffffff",
+  torn: tornProp,
   onTear,
   className = "",
 }: {
@@ -20,10 +21,13 @@ export function Ticket({
   stub?: string;
   color?: string;
   ink?: string;
+  /** Leave out and the ticket remembers for itself. */
+  torn?: boolean;
   onTear?: () => void;
   className?: string;
 }) {
-  const [torn, setTorn] = useState(false);
+  const [own, setTorn] = useState(false);
+  const torn = tornProp ?? own;
   const [pull, setPull] = useState(0);
   const from = useRef<number | null>(null);
   const tear = () => {
@@ -36,6 +40,7 @@ export function Ticket({
     <article
       className={`forme-ticket ${className}`}
       data-torn={torn || undefined}
+      data-pulling={pull > 0 || undefined}
       style={{ "--forme-ticket": color, "--forme-ticket-ink": ink, "--forme-ticket-pull": pull } as CSSProperties}
     >
       <div className="forme-ticket-body">

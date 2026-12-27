@@ -6,6 +6,16 @@
   width: 68px;
   height: 68px;
 }
+.forme-dial button {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
 .forme-dial ul {
   margin: 0;
   padding: 0;
@@ -13,74 +23,83 @@
 }
 .forme-dial li {
   position: absolute;
-  top: 9px;
-  left: 9px;
+  top: 50%;
+  left: 50%;
+  margin: 0;
   opacity: 0;
-  transform: scale(0.3) rotate(-60deg);
+  transform: translate(-50%, -50%) scale(0.3);
   transition:
-    transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
-    opacity 0.2s;
+    transform 0.3s cubic-bezier(0.4, 0, 0.5, 1),
+    opacity 0.16s 0.1s;
+  transition-delay: calc(var(--forme-dial-back) * 20ms), calc(var(--forme-dial-back) * 20ms + 90ms);
 }
 .forme-dial[data-open] li {
   opacity: 1;
-  transform: translate(var(--forme-dial-x), var(--forme-dial-y));
-  transition-delay: calc(var(--forme-dial-i) * 35ms);
+  transform: translate(-50%, -50%) translate(var(--forme-dial-x), var(--forme-dial-y));
+  transition:
+    transform 0.42s cubic-bezier(0.25, 1.35, 0.45, 1),
+    opacity 0.14s;
+  transition-delay: calc(var(--forme-dial-i) * 32ms);
 }
 .forme-dial li button {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.45);
+  align-content: center;
+  gap: 3px;
+  width: max-content;
+  min-width: 64px;
+  max-width: 86px;
+  min-height: 64px;
+  padding: 7px 9px;
+  border-radius: 19px;
+  background: #ffffff;
+  box-shadow: 0 12px 22px -12px rgb(0 0 0 / 0.55);
   color: #17181b;
-  font: inherit;
-  cursor: pointer;
-  transition: scale 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.15;
+  text-align: center;
+  transition:
+    scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background 0.15s,
+    color 0.15s;
 }
-.forme-dial li button:hover,
-.forme-dial li button:focus-visible {
+.forme-dial li button:active,
+.forme-dial li[data-aim] button {
   scale: 1.12;
-}
-.forme-dial li svg {
-  width: 21px;
-  height: 21px;
-}
-.forme-dial li span {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  padding: 3px 9px;
-  border-radius: 7px;
   background: var(--forme-dial-bg);
   color: var(--forme-dial-ink);
-  font-size: 12.5px;
-  font-weight: 500;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.15s;
-  pointer-events: none;
 }
-.forme-dial li button:hover span,
-.forme-dial li button:focus-visible span {
-  opacity: 1;
+@media (hover: hover) {
+  .forme-dial li button:hover {
+    scale: 1.07;
+  }
+}
+.forme-dial li svg {
+  width: 23px;
+  height: 23px;
 }
 .forme-dial-trigger {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: grid;
   place-items: center;
-  border: 0;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   background: var(--forme-dial-bg);
+  box-shadow: 0 14px 24px -12px rgb(0 0 0 / 0.55);
   color: var(--forme-dial-ink);
-  cursor: pointer;
+  touch-action: none;
+  transition: scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-dial-trigger:active {
+  scale: 0.93;
 }
 .forme-dial-trigger svg {
   width: 28px;
+  height: 28px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -91,12 +110,12 @@
   transform: rotate(135deg);
 }
 .forme-dial button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline: 2.5px solid currentColor;
+  outline-offset: -6px;
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-dial *,
-  .forme-dial li {
+  .forme-dial[data-open] li {
     transition: none !important;
   }
 }

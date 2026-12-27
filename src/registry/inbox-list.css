@@ -1,0 +1,431 @@
+.forme-inbox {
+  --forme-inbox-ink: var(--forme-inbox-color, #2b3fd0);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.14),
+    0 24px 40px -24px rgb(0 0 0 / 0.55);
+  color: #17181b;
+  font-size: 15px;
+  line-height: 20px;
+  overflow: hidden;
+}
+.forme-inbox,
+.forme-inbox * {
+  box-sizing: border-box;
+}
+.forme-inbox h2,
+.forme-inbox h3,
+.forme-inbox ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.forme-inbox button {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.forme-inbox button:focus-visible {
+  outline: 2.5px solid var(--forme-inbox-ink);
+  outline-offset: -2px;
+}
+.forme-inbox svg {
+  display: block;
+}
+.forme-inbox-all svg,
+.forme-inbox-clear svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-inbox > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 12px 8px 20px;
+}
+.forme-inbox h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 28px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forme-inbox header button {
+  position: relative;
+  height: 38px;
+  border-radius: 14px;
+  background: #eceeef;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    opacity 0.18s,
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-inbox header button:hover {
+  background: #dfe2e4;
+}
+.forme-inbox header button:active {
+  transform: scale(0.94);
+}
+.forme-inbox header .forme-inbox-only {
+  padding: 0 13px;
+  font-weight: 550;
+}
+.forme-inbox header .forme-inbox-only[aria-pressed="true"] {
+  background: #17181b;
+  color: #fff;
+}
+.forme-inbox-only b {
+  display: inline-block;
+  min-width: 1ch;
+  margin-left: 3px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  animation: forme-inbox-count 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.forme-inbox header .forme-inbox-all {
+  display: grid;
+  place-items: center;
+  width: 42px;
+}
+.forme-inbox-all svg {
+  width: 24px;
+}
+.forme-inbox header .forme-inbox-all[aria-disabled="true"] {
+  background: #eceeef;
+  color: #8b9096;
+  cursor: default;
+}
+.forme-inbox-view {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 8px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cfd3d6 transparent;
+  outline: 0;
+}
+
+/* Everything that comes and goes does it by folding, so the rows below slide up instead of jumping. */
+.forme-inbox-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.25, 0.9, 0.3, 1),
+    opacity 0.2s;
+}
+.forme-inbox-fold > div {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.forme-inbox-fold[data-shut] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+/* A cleared row slides off first and only then gives up its space. */
+.forme-inbox-fold[data-cleared] {
+  opacity: 1;
+  transition-delay: 0.12s;
+}
+.forme-inbox-fold[data-cleared] + .forme-inbox-fold {
+  transition-delay: 0.12s;
+}
+.forme-inbox h3 {
+  padding: 8px 20px 4px;
+  color: #5c6167;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+}
+.forme-inbox-under {
+  position: absolute;
+  inset: 2px 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 18px;
+  background: #dfe2e4;
+  color: #4b5056;
+  font-weight: 600;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+/* Red means letting go now will clear it. */
+.forme-inbox-under[data-armed] {
+  background: #d23b22;
+  color: #fff;
+}
+.forme-inbox-under[data-side="right"] {
+  justify-content: flex-end;
+}
+.forme-inbox-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  padding: 0 6px 0 2px;
+  background: #fff;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.32s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+.forme-inbox-row[data-held] {
+  cursor: grabbing;
+  transition: none;
+}
+.forme-inbox-row > .forme-inbox-dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  border-radius: 12px;
+}
+.forme-inbox-dot i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #8b9096;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.forme-inbox-dot i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--forme-inbox-ink);
+  transform: scale(0);
+  transition: transform 0.28s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-unread] .forme-inbox-dot i {
+  opacity: 1;
+  box-shadow: none;
+}
+[data-unread] .forme-inbox-dot i::after {
+  transform: none;
+}
+.forme-inbox-dot:hover i,
+.forme-inbox-dot:focus-visible i {
+  opacity: 1;
+}
+.forme-inbox-row > .forme-inbox-open {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 4px;
+  border-radius: 16px;
+  text-align: left;
+}
+.forme-inbox-face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eceeef;
+  font-size: 18px;
+  font-weight: 600;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-inbox-open:active .forme-inbox-face {
+  transform: scale(0.92);
+}
+.forme-inbox-face > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.forme-inbox-text {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  min-width: 0;
+  color: #5c6167;
+}
+.forme-inbox-text strong {
+  overflow: hidden;
+  color: #5c6167;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+[data-unread] .forme-inbox-text strong,
+[data-unread] .forme-inbox-text > span {
+  color: #17181b;
+}
+[data-unread] .forme-inbox-text strong {
+  font-weight: 650;
+}
+.forme-inbox-text time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.forme-inbox-text > span {
+  grid-column: 1 / -1;
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.forme-inbox-row > .forme-inbox-clear {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  border-radius: 12px;
+  color: #7d838a;
+}
+.forme-inbox-clear:hover {
+  color: #17181b;
+}
+.forme-inbox-clear svg {
+  width: 18px;
+  transition: transform 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-inbox-clear:hover svg {
+  transform: scale(1.15);
+}
+.forme-inbox-undo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 8px;
+  padding: 5px 5px 5px 16px;
+  border-radius: 16px;
+  background: #eceeef;
+  overflow: hidden;
+}
+.forme-inbox-undo > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #4b5056;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forme-inbox-undo button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #17181b;
+  color: #fff;
+  font-weight: 600;
+}
+.forme-inbox-undo button:active {
+  background: #33363c;
+}
+/* The time left. It holds while the pointer or the keyboard is on it. */
+.forme-inbox-undo i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.5px;
+  background: #17181b;
+  opacity: 0.35;
+  transform-origin: 0 0;
+  animation: forme-inbox-wait var(--forme-inbox-wait, 5s) linear forwards;
+}
+.forme-inbox-undo:hover i,
+.forme-inbox-undo:has(:focus-visible) i {
+  animation-play-state: paused;
+}
+.forme-inbox-empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px 24px 22px;
+  color: #5c6167;
+  font-size: 16px;
+  text-align: center;
+}
+.forme-inbox .forme-inbox-art {
+  width: 160px;
+  max-width: 100%;
+  margin-bottom: 8px;
+}
+.forme-inbox-fold:not([data-shut]) .forme-inbox-bird {
+  animation: forme-inbox-land 0.7s 0.2s cubic-bezier(0.3, 0.8, 0.3, 1) backwards;
+}
+.forme-inbox-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes forme-inbox-wait {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes forme-inbox-count {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes forme-inbox-land {
+  from {
+    opacity: 0;
+    transform: translate(46px, -34px) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0, 2px) rotate(3deg);
+  }
+}
+@media (pointer: coarse) {
+  .forme-inbox header button {
+    height: 44px;
+  }
+  .forme-inbox-undo button {
+    height: 44px;
+  }
+  .forme-inbox-row > .forme-inbox-clear {
+    width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-inbox * {
+    transition: none !important;
+  }
+  .forme-inbox-only b,
+  .forme-inbox-fold:not([data-shut]) .forme-inbox-bird {
+    animation: none;
+  }
+}

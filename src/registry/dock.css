@@ -28,6 +28,7 @@
 .forme-dock li {
   --forme-dock-scale: 1;
   position: relative;
+  margin: 0;
   width: calc(44px * var(--forme-dock-scale));
   min-width: 0;
   aspect-ratio: 1;
@@ -39,6 +40,9 @@
   place-items: center;
   width: 100%;
   height: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 28%;
@@ -65,7 +69,7 @@
   background: #18181b;
   box-shadow: inset 0 0 0 1px #ffffff1f;
   color: #fafafa;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 500;
   white-space: nowrap;
   opacity: 0;
@@ -75,10 +79,25 @@
     transform 0.15s;
   pointer-events: none;
 }
+/* The end labels lean inward, so a long name never hangs off the page. */
+.forme-dock li:is(:first-child, :last-child) .forme-dock-label {
+  left: 0;
+  box-sizing: border-box;
+  min-width: 100%;
+  text-align: center;
+  transform: translateY(4px);
+}
+.forme-dock li:last-child .forme-dock-label {
+  right: 0;
+  left: auto;
+}
 .forme-dock li:hover .forme-dock-label,
 .forme-dock li:focus-within .forme-dock-label {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+.forme-dock li:is(:first-child, :last-child):is(:hover, :focus-within) .forme-dock-label {
+  transform: none;
 }
 .forme-dock li[data-active]::after {
   content: "";

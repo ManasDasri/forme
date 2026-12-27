@@ -79,9 +79,12 @@
 }
 .forme-mood input {
   --forme-mood-track: linear-gradient(90deg, var(--forme-mood-color) calc(18px + (100% - 36px) * var(--forme-mood)), color-mix(in srgb, currentColor 16%, transparent) 0);
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   height: 44px;
   margin: 6px 0 0;
+  padding: 0;
   background: none;
   cursor: grab;
   -webkit-appearance: none;

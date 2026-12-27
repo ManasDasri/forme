@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import "./payment-card.css";
 
 const network = (n: string) => (/^4/.test(n) ? "Visa" : /^(5[1-5]|2[2-7])/.test(n) ? "Mastercard" : /^3[47]/.test(n) ? "Amex" : "");
@@ -25,6 +25,17 @@ export function PaymentCard({ onChange, className = "" }: { onChange?: (value: P
   const [card, setCard] = useState<PaymentCardValue>({ number: "", name: "", expiry: "", cvc: "" });
   const [back, setBack] = useState(false);
   const [left, setLeft] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
+  const caret = useRef<number | null>(null);
+  // The spaces are ours, so after a digit is changed mid-number, put the caret back by counting digits.
+  useLayoutEffect(() => {
+    const node = field.current!;
+    if (caret.current === null || document.activeElement !== node) return;
+    let at = 0;
+    for (let seen = 0; at < node.value.length && seen < caret.current; at++) if (node.value[at] !== " ") seen++;
+    caret.current = null;
+    node.setSelectionRange(at, at);
+  });
   const digits = card.number.replace(/\D/g, "");
   const brand = network(digits);
   const amex = brand === "Amex";
@@ -61,6 +72,7 @@ export function PaymentCard({ onChange, className = "" }: { onChange?: (value: P
         <label>
           Card number
           <input
+            ref={field}
             inputMode="numeric"
             autoComplete="cc-number"
             placeholder="1234 1234 1234 1234"
@@ -71,6 +83,7 @@ export function PaymentCard({ onChange, className = "" }: { onChange?: (value: P
             onChange={(e) => {
               setLeft(false);
               const next = e.target.value.replace(/\D/g, "");
+              caret.current = e.target.value.slice(0, e.target.selectionStart ?? undefined).replace(/\D/g, "").length;
               set({ number: next.slice(0, network(next) === "Amex" ? 15 : 16) });
             }}
           />

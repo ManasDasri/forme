@@ -1,31 +1,97 @@
 .forme-shimmer {
-  --forme-shimmer-base: #71717a;
-  --forme-shimmer-light: #fafafa;
-  display: inline-block;
-  background: linear-gradient(
-    100deg,
-    var(--forme-shimmer-base) 40%,
-    var(--forme-shimmer-light) 50%,
-    var(--forme-shimmer-base) 60%
-  );
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: forme-shimmer-pass 2.6s linear infinite;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
 }
+.forme-shimmer-room {
+  position: relative;
+  min-width: 0;
+}
+.forme-shimmer-line {
+  display: block;
+}
+.forme-shimmer-letter {
+  color: inherit; /* currentColor in the keyframes is measured from this. */
+  animation: forme-shimmer-pass var(--forme-shimmer-time) var(--forme-shimmer-wait, 0ms) infinite backwards;
+}
+.forme-shimmer[data-done] .forme-shimmer-letter {
+  color: var(--forme-shimmer-light, inherit);
+  animation: none;
+  transition: color 0.3s;
+}
+.forme-shimmer-line[data-new] {
+  animation: forme-shimmer-in 0.45s cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+.forme-shimmer-line.is-old {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 100%;
+  color: var(--forme-shimmer-base, color-mix(in srgb, currentColor 66%, transparent));
+  opacity: 0;
+  animation: forme-shimmer-out 0.24s cubic-bezier(0.5, 0, 0.8, 0.5);
+}
+.forme-shimmer-tick {
+  flex: none;
+  align-self: center;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-shimmer-tick path {
+  stroke-dasharray: 1;
+  animation: forme-shimmer-draw 0.45s 0.1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+.forme-shimmer-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A quick rise and a slow fade, so the ink reads as travelling forwards. */
 @keyframes forme-shimmer-pass {
+  0%,
+  42%,
+  100% {
+    color: var(--forme-shimmer-base, color-mix(in srgb, currentColor 66%, transparent));
+  }
+  12% {
+    color: var(--forme-shimmer-light, currentColor);
+  }
+}
+@keyframes forme-shimmer-in {
   from {
-    background-position: 125% 0;
+    opacity: 0;
+    transform: translateY(0.8em);
+  }
+}
+@keyframes forme-shimmer-out {
+  from {
+    opacity: 1;
   }
   to {
-    background-position: -125% 0;
+    opacity: 0;
+    transform: translateY(-0.8em);
+  }
+}
+@keyframes forme-shimmer-draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-shimmer {
-    animation: none;
-    background: none;
-    color: var(--forme-shimmer-light);
+  .forme-shimmer * {
+    animation: none !important;
+  }
+  .forme-shimmer-letter {
+    color: var(--forme-shimmer-light, inherit);
   }
 }

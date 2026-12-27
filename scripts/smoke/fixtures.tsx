@@ -79,6 +79,31 @@ import { Gauge } from "@/components/forme/gauge";
 import { SparkChart } from "@/components/forme/spark-chart";
 import { CradleLoader } from "@/components/forme/cradle-loader";
 import { PourLoader } from "@/components/forme/pour-loader";
+import { AvatarStack } from "@/components/forme/avatar-stack";
+import { BarChart } from "@/components/forme/bar-chart";
+import { ChatThread } from "@/components/forme/chat-thread";
+import { Combobox } from "@/components/forme/combobox";
+import { ContextMenu } from "@/components/forme/context-menu";
+import { DataTable } from "@/components/forme/data-table";
+import { DonutChart } from "@/components/forme/donut-chart";
+import { DropdownMenu } from "@/components/forme/dropdown-menu";
+import { ModalDialog } from "@/components/forme/modal-dialog";
+import { OrderTracker } from "@/components/forme/order-tracker";
+import { Pagination } from "@/components/forme/pagination";
+import { PlanCard } from "@/components/forme/plan-card";
+import { Popover } from "@/components/forme/popover";
+import { ProductCard } from "@/components/forme/product-card";
+import { PromptBox } from "@/components/forme/prompt-box";
+import { RadioCards } from "@/components/forme/radio-cards";
+import { RangeSlider } from "@/components/forme/range-slider";
+import { SelectMenu } from "@/components/forme/select-menu";
+import { SidePanel } from "@/components/forme/side-panel";
+import { TextField } from "@/components/forme/text-field";
+import { TimeSlots } from "@/components/forme/time-slots";
+import { UsageMeter } from "@/components/forme/usage-meter";
+import { VoiceNote } from "@/components/forme/voice-note";
+import { TypeWall } from "@/components/forme/type-wall";
+import { InboxList } from "@/components/forme/inbox-list";
 import { TypeBed } from "@/components/forme/type-bed";
 import { MarbleShader } from "@/components/forme/marble-shader";
 import { FlutedGlassShader } from "@/components/forme/fluted-glass-shader";
@@ -177,6 +202,31 @@ export const fixtures: Record<string, () => ReactNode> = {
   "spark-chart": () => <SparkChart label="Price" points={[{ label: "Jan", value: 1 }, { label: "Feb", value: 3 }]} />,
   "cradle-loader": () => <CradleLoader />,
   "pour-loader": () => <PourLoader value={40} />,
+  "avatar-stack": () => <AvatarStack label="Editing now" people={[{ name: "Priya Nair", here: true }, { name: "Luca Ferri", image: pixel }]} />,
+  "bar-chart": () => <BarChart label="Loaves sold" data={[{ label: "Fri", value: 379 }, { label: "Sat", value: 451 }]} target={{ value: 240, label: "break even" }} />,
+  "chat-thread": () => <ChatThread label="Chat with Teo" me="You" messages={[{ id: "1", from: "You", text: "Any news on the ladder?", status: "failed" }, { id: "2", from: "Teo", text: "Which ladder" }]} typing="Teo" onSend={() => {}} />,
+  "combobox": () => <Combobox label="City" options={["Lisbon", "Osaka"]} />,
+  "context-menu": () => <ContextMenu label="Photo options" items={[{ label: "Favourite" }, { kind: "line" }, { label: "Remove", destructive: true }]}><button>Photo</button></ContextMenu>,
+  "data-table": () => <DataTable label="Boats" rowKey={(row) => row.name} columns={[{ key: "name", label: "Name" }, { key: "length", label: "Length", align: "end" }]} rows={[{ name: "Petrel", length: 9 }, { name: "Skua", length: 12 }]} actions={[{ label: "Launch", onClick: () => {} }]} />,
+  "donut-chart": () => <DonutChart label="Spent in March" parts={[{ label: "Rent", value: 1180 }, { label: "Groceries", value: 486 }]} />,
+  "dropdown-menu": () => <DropdownMenu label="Options" trigger={<button>Options</button>} items={[{ label: "Rename" }, { kind: "line" }, { label: "Delete", destructive: true }]} />,
+  "modal-dialog": () => <ModalDialog trigger={<button>Delete</button>} title="Delete this?" destructive />,
+  "order-tracker": () => <OrderTracker title="Stool" expected="Today, 2 to 4 pm" current={1} steps={[{ label: "Ordered", at: "Mon" }, { label: "On the van", at: "Wed" }, { label: "Delivered" }]} history={[{ at: "Mon", text: "Order placed" }]} />,
+  "pagination": () => <Pagination pages={32} defaultPage={6} />,
+  "plan-card": () => <PlanCard plans={[{ name: "Solo", monthly: 12, yearly: 120, features: { Projects: 3 } }, { name: "Studio", monthly: 24, yearly: 240, features: { Projects: 40 } }]} />,
+  "popover": () => <Popover label="Share" trigger={<button>Share</button>}><p>Anyone with the link can view.</p></Popover>,
+  "product-card": () => <ProductCard name="Camp mug" price="$18" picture={<img src={pixel} alt="" />} colors={[{ name: "Tomato", color: "#d8432a", soldOut: ["L"] }, { name: "Pine", color: "#1f5a48" }]} sizes={[{ label: "M", name: "350 ml" }, { label: "L", name: "500 ml" }]} />,
+  "prompt-box": () => <PromptBox suggestions={[{ label: "Say no", text: "Say no to [who]" }]} modes={[{ value: "quick" }, { value: "careful" }]} onSend={() => {}} />,
+  "radio-cards": () => <RadioCards label="Delivery" options={[{ value: "a", title: "Post", meta: "€3" }, { value: "b", title: "Courier", meta: "€6" }]} defaultValue="a" />,
+  "range-slider": () => <RangeSlider label="Price" data={[20, 35, 40, 60]} min={0} max={100} />,
+  "select-menu": () => <SelectMenu label="Size" options={[{ value: "s", label: "Small" }, { value: "l", label: "Large" }]} defaultValue="s" />,
+  "side-panel": () => <SidePanel contained open onClose={() => {}} title="Cargo bike"><p>Brakes work, eventually.</p></SidePanel>,
+  "text-field": () => <TextField label="Email" type="email" hint="For the receipt" limit={60} />,
+  "time-slots": () => <TimeSlots label="Visit" zone="Lisbon time" days={[{ date: "2027-03-09", slots: [{ time: "09:00" }, { time: "14:15", taken: true }] }]} />,
+  "usage-meter": () => <UsageMeter label="Storage" limit={200} perDay={1.6} format={(v) => `${v} GB`} parts={[{ label: "Photos", value: 88 }, { label: "Videos", value: 61 }]} />,
+  "voice-note": () => <VoiceNote label="Voice note from Rosa" src="/note.m4a" peaks={[0.2, 0.8, 0.5, 0.9, 0.1]} duration={8} words={[{ text: "Hello", at: 0 }]} unplayed />,
+  "type-wall": () => <TypeWall text="hi" />,
+  "inbox-list": () => <InboxList items={[{ id: "1", who: "Ines Carvalho", what: "Is 400 chairs a typo?", when: "8:47", group: "Today", unread: true }]} onClear={() => {}} />,
   "type-bed": () => <TypeBed src={pixel} label="Pixel" />,
   "marble-shader": () => <MarbleShader />,
   "fluted-glass-shader": () => <FlutedGlassShader />,

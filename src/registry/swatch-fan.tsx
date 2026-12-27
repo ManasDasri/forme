@@ -13,12 +13,14 @@ export function SwatchFan({
   swatches,
   defaultValue,
   onChange,
+  name,
   className = "",
 }: {
   label: string;
   swatches: Swatch[];
   defaultValue?: string;
   onChange?: (swatch: Swatch) => void;
+  name?: string;
   className?: string;
 }) {
   const group = useId();
@@ -37,7 +39,8 @@ export function SwatchFan({
           >
             <input
               type="radio"
-              name={group}
+              name={name || group}
+              value={swatch.name}
               checked={swatch.name === picked}
               onChange={() => {
                 setPicked(swatch.name);
@@ -48,6 +51,9 @@ export function SwatchFan({
           </label>
         ))}
       </div>
+      <p key={picked} aria-hidden="true">
+        {picked}
+      </p>
     </fieldset>
   );
 }

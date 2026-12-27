@@ -35,12 +35,15 @@ export function AsyncButton({
     if (phase === "pending") return;
     clearTimeout(timer.current);
     setPhase("pending");
+    const began = performance.now();
     let next: Phase = "done";
     try {
       await onAction();
     } catch {
       next = "failed";
     }
+    // Work that ends at once would flash its label too fast to read.
+    await new Promise((ready) => setTimeout(ready, Math.max(0, 500 - (performance.now() - began))));
     if (!mounted.current) return;
     setPhase(next);
     if (next === "done") timer.current = setTimeout(() => setPhase("idle"), resetAfter);

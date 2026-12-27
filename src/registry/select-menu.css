@@ -1,0 +1,173 @@
+.forme-select {
+  --forme-select-color: #17181b;
+  --forme-select-glide: #e9ebee;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 340px;
+  font-size: 17px;
+  line-height: 22px;
+  text-align: left;
+}
+.forme-select * {
+  box-sizing: border-box;
+}
+.forme-select-label {
+  display: block;
+  width: fit-content;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.forme-select button,
+.forme-select-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+  min-height: 62px;
+  margin: 0;
+  padding: 8px 18px;
+  color: #17181b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.forme-select button {
+  border: 0;
+  border-radius: 17px;
+  outline: 0;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1.5px rgb(23 24 27 / 0.12),
+    0 14px 26px -18px rgb(0 0 0 / 0.55);
+  touch-action: manipulation;
+}
+.forme-select button[aria-expanded="false"]:focus-visible {
+  box-shadow:
+    0 0 0 2.5px #ffffff,
+    0 0 0 5px var(--forme-select-color);
+}
+.forme-select-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+}
+.forme-select-icon svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+.forme-select-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.forme-select-text > *,
+.forme-select-empty {
+  overflow: hidden;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forme-select small {
+  color: #5c6066;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 19px;
+}
+.forme-select-empty {
+  display: block;
+  color: #5c6066;
+}
+.forme-select button > svg,
+.forme-select-row > svg {
+  flex: none;
+  width: 22px;
+  margin-right: -4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-select-row > svg {
+  stroke: var(--forme-select-color);
+  stroke-width: 2.6;
+  opacity: 0;
+}
+.forme-select [aria-selected="true"] > svg {
+  opacity: 1;
+}
+/* The shadow is a filter on the outside, so it follows the panel as it unfolds. */
+.forme-select-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: #17181b;
+  color-scheme: light;
+  filter: drop-shadow(0 16px 20px rgb(0 0 0 / 0.26));
+}
+.forme-select-pop[data-closing] {
+  pointer-events: none;
+}
+.forme-select-list {
+  position: relative;
+  max-height: min(430px, calc(100vh - 16px));
+  padding: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  clip-path: inset(0px round 20px);
+  outline: 0;
+  background: #ffffff;
+  scrollbar-width: none;
+}
+.forme-select-row {
+  position: relative;
+  padding: 8px 12px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.forme-select-row[aria-disabled] {
+  cursor: not-allowed;
+}
+.forme-select-row[aria-disabled] > * {
+  opacity: 0.5;
+}
+.forme-select-row[aria-disabled] > svg {
+  opacity: 0;
+}
+.forme-select-group {
+  position: relative;
+  padding: 12px 12px 5px;
+  color: #5c6066;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 19px;
+}
+.forme-select-glide {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  left: 6px;
+  height: 62px;
+  border-radius: 14px;
+  background: var(--forme-select-glide);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.25, 1),
+    height 0.22s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.12s;
+}
+.forme-select-pop[data-closing] .forme-select-glide {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-select * {
+    transition: none !important;
+  }
+}

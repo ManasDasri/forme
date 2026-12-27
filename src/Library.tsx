@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { catalog, categories, type CatalogItem, type Category } from "./catalog";
 import { Demo } from "./Demo";
+import { GlassBand } from "./Glass";
 import { Icon, Lazy, cardHandlers, installCommand, sizeOf } from "./ui";
 import { toast } from "./registry/toast";
 import { filterLibrary, restoreBookmarks } from "./library-state";
@@ -60,12 +61,18 @@ export function LibraryBrowser({ title, savedOnly = false, initialCategory }: { 
       </article>
     );
   };
-  // The full wall is split by kind, so 85 pieces stay easy to scan.
+  // The full wall is split by kind, so this many pieces stay easy to scan.
   const grouped = category === "All components" && !query.trim() && !savedOnly;
   return (
     <div className="library">
+      <GlassBand category={category} />
       <header className="library-head">
         <h1>{title}</h1>
+        {savedOnly && saved.length > 1 && (
+          <button className="btn" onClick={() => copy(installCommand(...saved), `${saved.length} components in one command`)}>
+            <Icon name="copy" /> Copy one install for all {saved.length}
+          </button>
+        )}
         <label className="search-field">
           <Icon name="search" />
           <input type="search" aria-label="Search components" placeholder="Search by name or what it does" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -75,7 +82,7 @@ export function LibraryBrowser({ title, savedOnly = false, initialCategory }: { 
         {categories.map((c) => (
           <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>
             {c === "All components" ? "All" : c}
-            <span>{c === "All components" ? catalog.length : catalog.filter((item) => item.category === c).length}</span>
+            <span>{filterLibrary(catalog, { query: "", category: c, savedOnly, saved, sort: "curated" }).length}</span>
           </button>
         ))}
       </div>

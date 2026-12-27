@@ -1,68 +1,150 @@
 .forme-count {
   --forme-count-bg: #ffffff;
   --forme-count-ink: #17181b;
+  position: relative;
   display: flex;
   justify-content: center;
   align-self: center;
   width: 100%;
-  gap: clamp(4px, 3%, 10px);
+  gap: clamp(5px, 2.4%, 12px);
   margin: 0;
 }
 .forme-count.is-done {
   font-size: 40px;
   font-weight: 600;
   letter-spacing: -0.03em;
+  text-align: center;
+  animation: forme-count-done 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-count-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .forme-count > div {
-  flex: 0 1 74px;
-  min-width: 0;
   display: grid;
+  flex: 0 1 88px;
+  container-type: inline-size;
   justify-items: center;
-  gap: 8px;
+  gap: 9px;
+  min-width: 0;
 }
 .forme-count-card {
+  container-type: inline-size;
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 100%;
-  height: 88px;
-  padding: 0;
-  overflow: hidden;
-  box-sizing: border-box;
+  aspect-ratio: 1 / 1.14;
   border-radius: 14px;
-  background: var(--forme-count-bg);
-  box-shadow: 0 12px 20px -12px rgb(0 0 0 / 0.5);
+  background: color-mix(in srgb, var(--forme-count-bg), #000 24%); /* Shows through the slit. */
+  box-shadow: 0 14px 20px -14px rgb(0 0 0 / 0.55);
   color: var(--forme-count-ink);
-  font-size: 46px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
-  perspective: 300px;
+  perspective: 340px;
 }
-.forme-count-card > span {
-  animation: forme-count-turn 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-.forme-count-card::after {
-  content: "";
+.forme-count-card .is-top,
+.forme-count-card .is-bottom {
   position: absolute;
-  top: calc(50% - 0.5px);
   right: 0;
   left: 0;
-  height: 1px;
-  background: rgb(0 0 0 / 0.14);
+  height: calc(50% - 0.75px);
+  overflow: hidden;
+  background: var(--forme-count-bg);
+  /* Sized so two digits fill the card and three still fit. */
+  font-size: calc(126cqi / max(2, var(--forme-count-digits)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 114cqi;
+  text-align: center;
+}
+.forme-count-card .is-top {
+  top: 0;
+  border-radius: 14px 14px 3px 3px;
+}
+.forme-count-card .is-bottom {
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 3px 3px 14px 14px;
+}
+.forme-count-leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.forme-count-leaf .is-top,
+.forme-count-leaf .is-bottom {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.forme-count-leaf .is-top {
+  transform-origin: 50% calc(100% + 0.75px);
+  animation: forme-count-fall 0.24s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+.forme-count-leaf .is-bottom {
+  transform-origin: 50% -0.75px;
+  animation: forme-count-land 0.4s 0.24s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+/* The leaf darkens as it turns away from the light. */
+.forme-count-leaf .is-top::after,
+.forme-count-leaf .is-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: forme-count-shade 0.24s ease-in both;
+}
+.forme-count-leaf .is-bottom::after {
+  animation: forme-count-shade 0.3s 0.24s ease-out both reverse;
 }
 .forme-count small {
-  font-size: 13.5px;
-  opacity: 0.8;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(10.5px, 23cqi, 14px);
+  font-weight: 500;
+  text-overflow: ellipsis;
 }
-@keyframes forme-count-turn {
+@keyframes forme-count-fall {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes forme-count-land {
+  0% {
+    transform: rotateX(90deg);
+  }
+  55% {
+    transform: rotateX(0);
+  }
+  76% {
+    transform: rotateX(9deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes forme-count-shade {
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes forme-count-done {
   from {
     opacity: 0;
-    transform: translateY(-55%) rotateX(80deg);
+    transform: translateY(12px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-count-card > span {
-    animation: none;
+  .forme-count.is-done,
+  .forme-count-leaf *,
+  .forme-count-leaf *::after {
+    animation: none !important;
+  }
+  .forme-count-leaf .is-top {
+    visibility: hidden;
   }
 }

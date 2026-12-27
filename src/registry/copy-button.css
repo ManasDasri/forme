@@ -1,62 +1,93 @@
 .forme-copy {
+  --forme-copy-bg: #ffffff;
+  --forme-copy-ink: #17181b;
+  --forme-copy-done: #1f8a56;
+  --forme-copy-failed: #d23b22;
   position: relative;
   display: inline-grid;
+  flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 10px;
-  background: color-mix(in srgb, currentColor 7%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 12%, transparent);
-  color: inherit;
+  border-radius: 13px;
+  background: var(--forme-copy-bg);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.07),
+    0 8px 14px -8px rgb(0 0 0 / 0.5);
+  color: var(--forme-copy-ink);
   cursor: pointer;
-  transition:
-    background 0.2s,
-    transform 0.15s;
-}
-.forme-copy:hover {
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .forme-copy:active {
-  transform: scale(0.94);
+  transform: scale(0.9);
 }
 .forme-copy:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 2.5px solid currentColor;
+  outline-offset: -5px;
+}
+.forme-copy-icon,
+.forme-copy-sheet {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 .forme-copy-icon {
-  grid-area: 1 / 1;
-  width: 17px;
-  height: 17px;
+  perspective: 90px;
+}
+.forme-copy svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition:
-    opacity 0.25s,
-    transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
-    filter 0.25s;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-.forme-copy-icon.is-check {
-  color: #22c55e;
-  opacity: 0;
-  transform: scale(0.4);
-  filter: blur(4px);
+.forme-copy-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 58.3% 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.45, 1);
 }
-.forme-copy[data-state="copied"] .is-copy {
-  opacity: 0;
-  transform: scale(0.4);
-  filter: blur(4px);
+
+.forme-copy .is-back {
+  color: var(--forme-copy-done);
+  transform: rotateY(180deg);
 }
-.forme-copy[data-state="copied"] .is-check {
-  opacity: 1;
-  transform: none;
-  filter: none;
+.forme-copy .is-back[data-result="failed"] {
+  color: var(--forme-copy-failed);
 }
-.forme-copy[data-state="failed"] {
-  box-shadow: inset 0 0 0 1px #ef4444;
+.forme-copy .is-back rect {
+  fill: currentColor;
+}
+.forme-copy .is-back path {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+.forme-copy rect {
+  fill: var(--forme-copy-bg);
+}
+@media (hover: hover) {
+  .forme-copy[data-state="idle"]:hover .forme-copy-sheet {
+    transform: translate(1.5px, 1.5px);
+  }
+}
+.forme-copy:is([data-state="copied"], [data-state="failed"]) .forme-copy-sheet {
+  transform: rotateY(180deg);
 }
 .forme-copy-status {
   position: absolute;
@@ -68,7 +99,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-copy,
-  .forme-copy-icon {
+  .forme-copy-sheet {
     transition: none;
   }
 }

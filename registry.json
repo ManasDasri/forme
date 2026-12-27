@@ -61,7 +61,7 @@
       "name": "like-button",
       "type": "registry:component",
       "title": "Like button",
-      "description": "A heart that pops, throws a few sparks, and rolls its count.",
+      "description": "A heart that swells when you like something and breaks when you take it back.",
       "files": [
         {
           "path": "src/registry/like-button.tsx",
@@ -97,7 +97,7 @@
       "name": "undo-button",
       "type": "registry:component",
       "title": "Delete with undo",
-      "description": "Gives people a few seconds to change their mind before anything is lost.",
+      "description": "The bin stays open for a few seconds, so people can still take things back.",
       "files": [
         {
           "path": "src/registry/undo-button.tsx",
@@ -115,7 +115,7 @@
       "name": "ink-button",
       "type": "registry:component",
       "title": "Ink button",
-      "description": "Color floods in from the edge you enter and drains out where you leave.",
+      "description": "Ink floods in from the edge you enter, and the label turns exactly where it is.",
       "files": [
         {
           "path": "src/registry/ink-button.tsx",
@@ -133,7 +133,7 @@
       "name": "speed-dial",
       "type": "registry:component",
       "title": "Speed dial",
-      "description": "One round button that fans its actions out along an arc.",
+      "description": "Labelled actions fanned along an arc. Tap, or press and slide to one.",
       "files": [
         {
           "path": "src/registry/speed-dial.tsx",
@@ -151,7 +151,7 @@
       "name": "copy-button",
       "type": "registry:component",
       "title": "Copy button",
-      "description": "Copies with one click; the icon morphs into a check.",
+      "description": "Copies with one press; the top sheet turns over to a check.",
       "files": [
         {
           "path": "src/registry/copy-button.tsx",
@@ -162,6 +162,114 @@
           "path": "src/registry/copy-button.css",
           "type": "registry:file",
           "target": "@components/forme/copy-button.css"
+        }
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:component",
+      "title": "Text field",
+      "description": "Waits until you leave to check, and forgives the moment you fix it.",
+      "files": [
+        {
+          "path": "src/registry/text-field.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/text-field.tsx"
+        },
+        {
+          "path": "src/registry/text-field.css",
+          "type": "registry:file",
+          "target": "@components/forme/text-field.css"
+        }
+      ]
+    },
+    {
+      "name": "select-menu",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "Opens with your choice lying over the button, so your eye never moves.",
+      "files": [
+        {
+          "path": "src/registry/select-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/select-menu.tsx"
+        },
+        {
+          "path": "src/registry/select-menu.css",
+          "type": "registry:file",
+          "target": "@components/forme/select-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "description": "Narrows as you type. Accents never matter and a small slip still finds it.",
+      "files": [
+        {
+          "path": "src/registry/combobox.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/combobox.tsx"
+        },
+        {
+          "path": "src/registry/combobox.css",
+          "type": "registry:file",
+          "target": "@components/forme/combobox.css"
+        }
+      ]
+    },
+    {
+      "name": "radio-cards",
+      "type": "registry:component",
+      "title": "Radio cards",
+      "description": "Real radio buttons with room to explain. One frame travels between them.",
+      "files": [
+        {
+          "path": "src/registry/radio-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/radio-cards.tsx"
+        },
+        {
+          "path": "src/registry/radio-cards.css",
+          "type": "registry:file",
+          "target": "@components/forme/radio-cards.css"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:component",
+      "title": "Range slider",
+      "description": "Two handles over a picture of what is out there, with a live count.",
+      "files": [
+        {
+          "path": "src/registry/range-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/range-slider.tsx"
+        },
+        {
+          "path": "src/registry/range-slider.css",
+          "type": "registry:file",
+          "target": "@components/forme/range-slider.css"
+        }
+      ]
+    },
+    {
+      "name": "time-slots",
+      "type": "registry:component",
+      "title": "Time slots",
+      "description": "Pick a day, then a time. The time you press becomes the confirm button.",
+      "files": [
+        {
+          "path": "src/registry/time-slots.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/time-slots.tsx"
+        },
+        {
+          "path": "src/registry/time-slots.css",
+          "type": "registry:file",
+          "target": "@components/forme/time-slots.css"
         }
       ]
     },
@@ -313,7 +421,7 @@
       "name": "file-drop",
       "type": "registry:component",
       "title": "File drop",
-      "description": "A folder that opens when files come near and keeps them.",
+      "description": "A folder that shows what you put in it, and lets you take files out again.",
       "files": [
         {
           "path": "src/registry/file-drop.tsx",
@@ -457,7 +565,7 @@
       "name": "password-input",
       "type": "registry:component",
       "title": "Password input",
-      "description": "An eye that opens to peek and a bar that fills as the password gets better.",
+      "description": "Says what would make the password stronger, and warns about Caps Lock.",
       "files": [
         {
           "path": "src/registry/password-input.tsx",
@@ -468,24 +576,6 @@
           "path": "src/registry/password-input.css",
           "type": "registry:file",
           "target": "@components/forme/password-input.css"
-        }
-      ]
-    },
-    {
-      "name": "command-palette",
-      "type": "registry:component",
-      "title": "Command palette",
-      "description": "A searchable command list with arrow keys, Enter, and live filtering.",
-      "files": [
-        {
-          "path": "src/registry/command-palette.tsx",
-          "type": "registry:component",
-          "target": "@components/forme/command-palette.tsx"
-        },
-        {
-          "path": "src/registry/command-palette.css",
-          "type": "registry:file",
-          "target": "@components/forme/command-palette.css"
         }
       ]
     },
@@ -511,7 +601,7 @@
       "name": "signal-slider",
       "type": "registry:component",
       "title": "Signal slider",
-      "description": "A native range input with a lit track and a live readout.",
+      "description": "A range input over a scale that swells around the thumb.",
       "files": [
         {
           "path": "src/registry/signal-slider.tsx",
@@ -540,6 +630,42 @@
           "path": "src/registry/otp-input.css",
           "type": "registry:file",
           "target": "@components/forme/otp-input.css"
+        }
+      ]
+    },
+    {
+      "name": "plan-card",
+      "type": "registry:component",
+      "title": "Pricing plans",
+      "description": "Pick a plan and the others show only what you would gain or lose.",
+      "files": [
+        {
+          "path": "src/registry/plan-card.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/plan-card.tsx"
+        },
+        {
+          "path": "src/registry/plan-card.css",
+          "type": "registry:file",
+          "target": "@components/forme/plan-card.css"
+        }
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:component",
+      "title": "Product card",
+      "description": "If your size ran out, the button offers the color that still has it.",
+      "files": [
+        {
+          "path": "src/registry/product-card.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/product-card.tsx"
+        },
+        {
+          "path": "src/registry/product-card.css",
+          "type": "registry:file",
+          "target": "@components/forme/product-card.css"
         }
       ]
     },
@@ -745,7 +871,7 @@
       "name": "marquee",
       "type": "registry:component",
       "title": "Marquee",
-      "description": "An endless strip for logos or quotes, with soft faded edges.",
+      "description": "An endless strip you can grab, drag and flick. It eases back to its own pace.",
       "files": [
         {
           "path": "src/registry/marquee.tsx",
@@ -853,7 +979,7 @@
       "name": "accordion",
       "type": "registry:component",
       "title": "Accordion",
-      "description": "Disclosure rows that open with a smooth height change.",
+      "description": "A block of questions that pulls apart around the one you open.",
       "files": [
         {
           "path": "src/registry/accordion.tsx",
@@ -864,6 +990,168 @@
           "path": "src/registry/accordion.css",
           "type": "registry:file",
           "target": "@components/forme/accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "Page numbers that never shift, with gaps you can type a page into.",
+      "files": [
+        {
+          "path": "src/registry/pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/pagination.tsx"
+        },
+        {
+          "path": "src/registry/pagination.css",
+          "type": "registry:file",
+          "target": "@components/forme/pagination.css"
+        }
+      ]
+    },
+    {
+      "name": "modal-dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "A question that grows out of its button and goes back there when answered.",
+      "files": [
+        {
+          "path": "src/registry/modal-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/modal-dialog.tsx"
+        },
+        {
+          "path": "src/registry/modal-dialog.css",
+          "type": "registry:file",
+          "target": "@components/forme/modal-dialog.css"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:component",
+      "title": "Dropdown menu",
+      "description": "Actions, switches and choices in one menu, with easy-to-reach submenus.",
+      "files": [
+        {
+          "path": "src/registry/dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/dropdown-menu.tsx"
+        },
+        {
+          "path": "src/registry/dropdown-menu.css",
+          "type": "registry:file",
+          "target": "@components/forme/dropdown-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context menu",
+      "description": "Right-click or press and hold. What you pressed lifts, the rest dims.",
+      "files": [
+        {
+          "path": "src/registry/context-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/context-menu.tsx"
+        },
+        {
+          "path": "src/registry/context-menu.css",
+          "type": "registry:file",
+          "target": "@components/forme/context-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:component",
+      "title": "Popover",
+      "description": "A small panel that points at its button and never leaves the screen.",
+      "files": [
+        {
+          "path": "src/registry/popover.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/popover.tsx"
+        },
+        {
+          "path": "src/registry/popover.css",
+          "type": "registry:file",
+          "target": "@components/forme/popover.css"
+        }
+      ]
+    },
+    {
+      "name": "side-panel",
+      "type": "registry:component",
+      "title": "Side panel",
+      "description": "Details from the side. Pull its edge to resize, or keep pulling to dismiss.",
+      "files": [
+        {
+          "path": "src/registry/side-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/side-panel.tsx"
+        },
+        {
+          "path": "src/registry/side-panel.css",
+          "type": "registry:file",
+          "target": "@components/forme/side-panel.css"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command palette",
+      "description": "A command list you can search by a few letters or by initials.",
+      "files": [
+        {
+          "path": "src/registry/command-palette.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/command-palette.tsx"
+        },
+        {
+          "path": "src/registry/command-palette.css",
+          "type": "registry:file",
+          "target": "@components/forme/command-palette.css"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:component",
+      "title": "Bottom sheet",
+      "description": "Slides up from the edge and follows your finger back down.",
+      "files": [
+        {
+          "path": "src/registry/bottom-sheet.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/bottom-sheet.tsx"
+        },
+        {
+          "path": "src/registry/bottom-sheet.css",
+          "type": "registry:file",
+          "target": "@components/forme/bottom-sheet.css"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "One label that glides between neighboring buttons, with the shortcut on a key.",
+      "files": [
+        {
+          "path": "src/registry/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/tooltip.tsx"
+        },
+        {
+          "path": "src/registry/tooltip.css",
+          "type": "registry:file",
+          "target": "@components/forme/tooltip.css"
         }
       ]
     },
@@ -904,6 +1192,114 @@
       ]
     },
     {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "Notes that stack up, show how long they have left, and swipe away.",
+      "files": [
+        {
+          "path": "src/registry/toast.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/toast.tsx"
+        },
+        {
+          "path": "src/registry/toast.css",
+          "type": "registry:file",
+          "target": "@components/forme/toast.css"
+        }
+      ]
+    },
+    {
+      "name": "chat-thread",
+      "type": "registry:component",
+      "title": "Chat thread",
+      "description": "Messages that group, arrive, and open out of the typing dots.",
+      "files": [
+        {
+          "path": "src/registry/chat-thread.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/chat-thread.tsx"
+        },
+        {
+          "path": "src/registry/chat-thread.css",
+          "type": "registry:file",
+          "target": "@components/forme/chat-thread.css"
+        }
+      ]
+    },
+    {
+      "name": "prompt-box",
+      "type": "registry:component",
+      "title": "Prompt box",
+      "description": "A composer for AI chat with fill-in-the-blank suggestions and a stop button.",
+      "files": [
+        {
+          "path": "src/registry/prompt-box.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/prompt-box.tsx"
+        },
+        {
+          "path": "src/registry/prompt-box.css",
+          "type": "registry:file",
+          "target": "@components/forme/prompt-box.css"
+        }
+      ]
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:component",
+      "title": "Voice note",
+      "description": "A recording you can scrub through by its shape or its words.",
+      "files": [
+        {
+          "path": "src/registry/voice-note.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/voice-note.tsx"
+        },
+        {
+          "path": "src/registry/voice-note.css",
+          "type": "registry:file",
+          "target": "@components/forme/voice-note.css"
+        }
+      ]
+    },
+    {
+      "name": "inbox-list",
+      "type": "registry:component",
+      "title": "Inbox",
+      "description": "Notifications you can read, clear, and bring back from where they were.",
+      "files": [
+        {
+          "path": "src/registry/inbox-list.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/inbox-list.tsx"
+        },
+        {
+          "path": "src/registry/inbox-list.css",
+          "type": "registry:file",
+          "target": "@components/forme/inbox-list.css"
+        }
+      ]
+    },
+    {
+      "name": "avatar-stack",
+      "type": "registry:component",
+      "title": "Avatar stack",
+      "description": "Who's here, overlapped. Reach for a face and the others move over.",
+      "files": [
+        {
+          "path": "src/registry/avatar-stack.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/avatar-stack.tsx"
+        },
+        {
+          "path": "src/registry/avatar-stack.css",
+          "type": "registry:file",
+          "target": "@components/forme/avatar-stack.css"
+        }
+      ]
+    },
+    {
       "name": "reaction-bar",
       "type": "registry:component",
       "title": "Reaction bar",
@@ -922,56 +1318,30 @@
       ]
     },
     {
-      "name": "bottom-sheet",
+      "name": "type-wall",
       "type": "registry:component",
-      "title": "Bottom sheet",
-      "description": "Slides up from the edge and follows your finger back down.",
+      "title": "Type wall",
+      "description": "Blocks that rise and spell whatever you type.",
       "files": [
         {
-          "path": "src/registry/bottom-sheet.tsx",
+          "path": "src/registry/type-wall.tsx",
           "type": "registry:component",
-          "target": "@components/forme/bottom-sheet.tsx"
+          "target": "@components/forme/type-wall.tsx"
         },
         {
-          "path": "src/registry/bottom-sheet.css",
+          "path": "src/registry/type-wall.css",
           "type": "registry:file",
-          "target": "@components/forme/bottom-sheet.css"
-        }
-      ]
-    },
-    {
-      "name": "toast",
-      "type": "registry:component",
-      "title": "Toast",
-      "description": "Stacked notifications that fan out on hover and swipe away.",
-      "files": [
-        {
-          "path": "src/registry/toast.tsx",
-          "type": "registry:component",
-          "target": "@components/forme/toast.tsx"
+          "target": "@components/forme/type-wall.css"
         },
         {
-          "path": "src/registry/toast.css",
-          "type": "registry:file",
-          "target": "@components/forme/toast.css"
-        }
-      ]
-    },
-    {
-      "name": "tooltip",
-      "type": "registry:component",
-      "title": "Tooltip",
-      "description": "A small label on hover or focus, wired up for screen readers.",
-      "files": [
-        {
-          "path": "src/registry/tooltip.tsx",
+          "path": "src/registry/type-bed.tsx",
           "type": "registry:component",
-          "target": "@components/forme/tooltip.tsx"
+          "target": "@components/forme/type-bed.tsx"
         },
         {
-          "path": "src/registry/tooltip.css",
+          "path": "src/registry/type-bed.css",
           "type": "registry:file",
-          "target": "@components/forme/tooltip.css"
+          "target": "@components/forme/type-bed.css"
         }
       ]
     },
@@ -1069,7 +1439,7 @@
       "name": "word-rotator",
       "type": "registry:component",
       "title": "Word rotator",
-      "description": "Rotates words or whole phrases in a headline, letter by letter.",
+      "description": "A pen strikes out one phrase and the next rises into its place.",
       "files": [
         {
           "path": "src/registry/word-rotator.tsx",
@@ -1087,7 +1457,7 @@
       "name": "number-ticker",
       "type": "registry:component",
       "title": "Number ticker",
-      "description": "Counts up when it scrolls into view, then eases between values.",
+      "description": "Digits on wheels, and only the ones that change turn.",
       "files": [
         {
           "path": "src/registry/number-ticker.tsx",
@@ -1116,6 +1486,96 @@
           "path": "src/registry/text-reveal.css",
           "type": "registry:file",
           "target": "@components/forme/text-reveal.css"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data table",
+      "description": "Sort it and every row travels to its new place, so you can follow one.",
+      "files": [
+        {
+          "path": "src/registry/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/data-table.tsx"
+        },
+        {
+          "path": "src/registry/data-table.css",
+          "type": "registry:file",
+          "target": "@components/forme/data-table.css"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:component",
+      "title": "Bar chart",
+      "description": "Point at a bar and the others say how far above or below it they are.",
+      "files": [
+        {
+          "path": "src/registry/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/bar-chart.tsx"
+        },
+        {
+          "path": "src/registry/bar-chart.css",
+          "type": "registry:file",
+          "target": "@components/forme/bar-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:component",
+      "title": "Donut chart",
+      "description": "Press the parts you wonder about and the middle adds them up.",
+      "files": [
+        {
+          "path": "src/registry/donut-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/donut-chart.tsx"
+        },
+        {
+          "path": "src/registry/donut-chart.css",
+          "type": "registry:file",
+          "target": "@components/forme/donut-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:component",
+      "title": "Usage meter",
+      "description": "Untick what you could clear and see how much longer the space would last.",
+      "files": [
+        {
+          "path": "src/registry/usage-meter.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/usage-meter.tsx"
+        },
+        {
+          "path": "src/registry/usage-meter.css",
+          "type": "registry:file",
+          "target": "@components/forme/usage-meter.css"
+        }
+      ]
+    },
+    {
+      "name": "order-tracker",
+      "type": "registry:component",
+      "title": "Order tracker",
+      "description": "A van drives the route, breaks down politely, and says what to do next.",
+      "files": [
+        {
+          "path": "src/registry/order-tracker.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/order-tracker.tsx"
+        },
+        {
+          "path": "src/registry/order-tracker.css",
+          "type": "registry:file",
+          "target": "@components/forme/order-tracker.css"
         }
       ]
     },
@@ -1177,7 +1637,7 @@
       "name": "radar-sweep",
       "type": "registry:component",
       "title": "Radar sweep",
-      "description": "A scope with a phosphor sweep. Contacts ping as the beam passes.",
+      "description": "A harbor chart with a turning arm. Contacts light as it passes.",
       "files": [
         {
           "path": "src/registry/radar-sweep.tsx",
@@ -1195,7 +1655,7 @@
       "name": "oscilloscope",
       "type": "registry:component",
       "title": "Oscilloscope",
-      "description": "A phosphor trace with persistence. Tune it by hand or keyboard.",
+      "description": "A live trace over the faint lines of its last passes. Tune it by hand.",
       "files": [
         {
           "path": "src/registry/oscilloscope.tsx",
@@ -1249,7 +1709,7 @@
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
-      "description": "Shimmering placeholders that sketch the content on its way.",
+      "description": "Placeholders under one passing light, which then uncovers the content.",
       "files": [
         {
           "path": "src/registry/skeleton.tsx",
@@ -1267,7 +1727,7 @@
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer text",
-      "description": "Status text with a slow highlight passing through it.",
+      "description": "Status text inked in letter by letter, with a tick when it is done.",
       "files": [
         {
           "path": "src/registry/shimmer-text.tsx",
@@ -1372,7 +1832,7 @@
       "name": "mesh-gradient-shader",
       "type": "registry:component",
       "title": "Mesh gradient",
-      "description": "Four soft colors drifting through each other, with fine grain.",
+      "description": "Folds of cloth in four colors, moving slowly, with fine grain.",
       "files": [
         {
           "path": "src/registry/mesh-gradient-shader.tsx",
@@ -1395,7 +1855,7 @@
       "name": "contours-shader",
       "type": "registry:component",
       "title": "Contours",
-      "description": "Topographic lines drifting over a slowly shifting landscape.",
+      "description": "A relief map cut from layers of card, slowly changing shape.",
       "files": [
         {
           "path": "src/registry/contours-shader.tsx",
@@ -1418,7 +1878,7 @@
       "name": "light-rays-shader",
       "type": "registry:component",
       "title": "Light rays",
-      "description": "Shafts of light falling from above, with dust drifting through them.",
+      "description": "Sunlight reaching down through deep water, with specks drifting in it.",
       "files": [
         {
           "path": "src/registry/light-rays-shader.tsx",
@@ -1441,7 +1901,7 @@
       "name": "aurora-shader",
       "type": "registry:component",
       "title": "Aurora",
-      "description": "Slow curtains of light folding across a night sky.",
+      "description": "Northern lights folding over dark hills and a still lake.",
       "files": [
         {
           "path": "src/registry/aurora-shader.tsx",
@@ -1464,7 +1924,7 @@
       "name": "dither-shader",
       "type": "registry:component",
       "title": "Dither terrain",
-      "description": "A changing topography of pixels, noise, and light.",
+      "description": "A low sun over the sea, printed in a few flat inks.",
       "files": [
         {
           "path": "src/registry/dither-shader.tsx",
@@ -1487,7 +1947,7 @@
       "name": "horizon-shader",
       "type": "registry:component",
       "title": "Horizon",
-      "description": "Dawn breaking along the curve of a planet.",
+      "description": "Sunrise along the curve of the earth.",
       "files": [
         {
           "path": "src/registry/horizon-shader.tsx",

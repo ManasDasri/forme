@@ -1,0 +1,286 @@
+@property --forme-avatars-push {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --forme-avatars-part {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.forme-avatars {
+  --forme-avatars-s: var(--forme-avatars-size, 52px);
+  --forme-avatars-ring: calc(var(--forme-avatars-s) * 0.06);
+  display: inline-flex;
+  align-self: center;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.forme-avatars *,
+.forme-avatars {
+  box-sizing: border-box;
+}
+.forme-avatars > span {
+  position: relative;
+  flex: none;
+  width: var(--forme-avatars-s);
+  height: var(--forme-avatars-s);
+  /* Distance to the face on the left: touching but for a sliver, plus whatever it has moved. */
+  --forme-avatars-gap: calc(var(--forme-avatars-s) * (0.76 + 0.33 * var(--forme-avatars-part)));
+  transform: translateX(calc(var(--forme-avatars-push) * var(--forme-avatars-s) * 0.33));
+  transition:
+    --forme-avatars-push 0.38s cubic-bezier(0.3, 1.35, 0.5, 1),
+    --forme-avatars-part 0.38s cubic-bezier(0.3, 1.35, 0.5, 1),
+    opacity 0.3s,
+    scale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-avatars > span + span {
+  margin-left: calc(var(--forme-avatars-s) * -0.24);
+}
+.forme-avatars > span > button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.38s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-avatars > span > button:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 2px;
+}
+.forme-avatars > [data-open] > button {
+  transform: scale(1.1);
+}
+.forme-avatars > span > button:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
+}
+.forme-avatars-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* Real holes, so any background shows through the rings: one from the neighbour, one from their dot, one from our own. */
+.forme-avatars > span .forme-avatars-face,
+.forme-avatars-more b {
+  --forme-avatars-r: calc(var(--forme-avatars-s) / 2 + var(--forme-avatars-ring));
+  --forme-avatars-d: calc(var(--forme-avatars-s) * 0.125 + var(--forme-avatars-ring));
+  mask:
+    radial-gradient(circle at calc(50% - var(--forme-avatars-gap)) 50%, #0000 calc(var(--forme-avatars-r) - 0.5px), #000 var(--forme-avatars-r)),
+    radial-gradient(
+      circle at calc(50% - var(--forme-avatars-gap) + var(--forme-avatars-s) * 0.36) 86%,
+      #0000 calc(var(--forme-avatars-d) * var(--forme-avatars-dot) - 0.5px),
+      #000 calc(var(--forme-avatars-d) * var(--forme-avatars-dot))
+    ),
+    radial-gradient(circle at 86% 86%, #0000 calc(var(--forme-avatars-own, 0px) - 0.5px), #000 var(--forme-avatars-own, 0px));
+  mask-composite: intersect;
+}
+.forme-avatars > span:has(> i) .forme-avatars-face {
+  --forme-avatars-own: var(--forme-avatars-d);
+}
+.forme-avatars > span > i {
+  position: absolute;
+  top: 86%;
+  left: 86%;
+  width: 25%;
+  height: 25%;
+  margin: -12.5%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 calc(var(--forme-avatars-s) * 0.05) currentColor;
+  opacity: 0.6;
+  pointer-events: none;
+  transition:
+    transform 0.38s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.3s;
+}
+.forme-avatars > [data-open] > i {
+  transform: translate(14%, 14%) scale(1.1);
+}
+.forme-avatars > span > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--forme-avatars-here, #1f8a56);
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-avatars > span > i[data-here] {
+  box-shadow: none;
+  opacity: 1;
+}
+.forme-avatars > span > i[data-here]::after {
+  transform: none;
+}
+.forme-avatars-open,
+.forme-avatars-shut {
+  transition:
+    transform 0.2s,
+    opacity 0.12s 0.08s;
+  transform-origin: 50% 31px;
+}
+.forme-avatars-shut,
+[data-asleep] > .forme-avatars-open {
+  opacity: 0;
+}
+[data-asleep] > .forme-avatars-open {
+  transform: scaleY(0.1);
+}
+[data-asleep] > .forme-avatars-shut {
+  opacity: 1;
+}
+.forme-avatars-more b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  /* Centred in the part you can see. */
+  padding-left: calc(var(--forme-avatars-s) * 0.12 * (1 - var(--forme-avatars-part)));
+  border-radius: 50%;
+  background: var(--forme-avatars-ink, #17181b);
+  color: #fff;
+  font-size: calc(var(--forme-avatars-s) * 0.33);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.forme-avatars-tag,
+.forme-avatars-rest {
+  position: fixed;
+  inset: auto;
+  position-area: bottom;
+  position-try-fallbacks: flip-block;
+  margin: 10px 8px;
+  padding: 0;
+  border: 0;
+  color: #5c6167;
+  font-size: 14px;
+  line-height: 1.35;
+  opacity: 0;
+  transition:
+    opacity 0.16s,
+    translate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1),
+    overlay 0.16s allow-discrete,
+    display 0.16s allow-discrete;
+  translate: 0 -6px;
+}
+/* Without anchor positioning they sit at the foot of the screen. */
+@supports not (position-area: bottom) {
+  .forme-avatars-tag,
+  .forme-avatars-rest {
+    inset: auto 0 16px;
+    margin-inline: auto;
+  }
+}
+.forme-avatars-tag {
+  padding: 8px 13px 9px;
+  border-radius: 13px;
+  background: var(--forme-avatars-ink, #17181b);
+  color: #c4c8cd;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  pointer-events: none;
+}
+.forme-avatars-tag strong,
+.forme-avatars-rest strong {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.forme-avatars-rest strong {
+  color: #17181b;
+}
+.forme-avatars-rest {
+  width: max-content;
+  min-width: 210px;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: min(300px, 60vh);
+  padding: 7px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.14),
+    0 22px 36px -18px rgb(0 0 0 / 0.55);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: 0;
+}
+.forme-avatars-tag:popover-open,
+.forme-avatars-rest:popover-open {
+  opacity: 1;
+  translate: 0 0;
+}
+.forme-avatars-rest ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.forme-avatars-rest li,
+.forme-avatars-rest li > button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+}
+.forme-avatars-rest li:not(:has(> button)),
+.forme-avatars-rest li > button {
+  padding: 6px 14px 6px 6px;
+}
+.forme-avatars-rest li > button {
+  margin: 0;
+  border: 0;
+  border-radius: 15px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.forme-avatars-rest li > button:hover {
+  background: #eceeef;
+}
+.forme-avatars-rest li > button:focus-visible {
+  outline: 2.5px solid #2b3fd0;
+  outline-offset: -2px;
+}
+.forme-avatars-rest .forme-avatars-face {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.forme-avatars-rest span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@starting-style {
+  .forme-avatars-tag:popover-open,
+  .forme-avatars-rest:popover-open {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  .forme-avatars[data-live] > span {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-avatars,
+  .forme-avatars * {
+    transition: none !important;
+  }
+}

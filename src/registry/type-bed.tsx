@@ -103,6 +103,7 @@ export function TypeBed({
   lift = 3.2,
   focus = 0.5,
   rise = 1,
+  wave = 1,
   className = "",
 }: {
   src: string;
@@ -118,6 +119,8 @@ export function TypeBed({
   focus?: number;
   /** In a portrait frame, how much of the height the picture fills from the bottom. Its top edge carries on above. */
   rise?: number;
+  /** How long a new picture takes to sweep across, in seconds. */
+  wave?: number;
   className?: string;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -227,14 +230,16 @@ export function TypeBed({
           for (let k = 0; k < 3; k++) next[n * 4 + k] = Math.max(0, Math.min(255, c[k] + (own - 0.5) * 11));
           next[n * 4 + 3] = 255;
           const [u, v] = toFrame(i - cols / 2, j - rows / 2);
-          turnAt[n] = clock + Math.hypot(1 - u, v * 0.7) * 0.95 + own * 0.12;
+          // A block that already looks right has nothing to turn over for.
+          const same = Math.abs(next[n * 4] - paint[n * 4]) + Math.abs(next[n * 4 + 1] - paint[n * 4 + 1]) + Math.abs(next[n * 4 + 2] - paint[n * 4 + 2]) < 12;
+          turnAt[n] = same ? Infinity : clock + Math.hypot(1 - u, v * 0.7) * 0.95 * wave + own * 0.12;
         }
       if (instant) {
         paint.set(next);
         height.set(goal);
         speed.fill(0);
         turning = 0;
-      } else turning = clock + 2.2;
+      } else turning = clock + 1 + wave * 1.2;
     };
     const step = (dt: number) => {
       clock += dt;
@@ -403,7 +408,7 @@ export function TypeBed({
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, [cell, lift, focus, rise, revision]);
+  }, [cell, lift, focus, rise, wave, revision]);
 
   const first = useRef(true);
   useEffect(() => {

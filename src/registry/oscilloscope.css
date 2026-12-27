@@ -1,17 +1,19 @@
 .forme-scope {
   container-type: inline-size;
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
-  min-height: 120px;
-  background: #060709;
+  min-height: 180px;
   overflow: hidden;
+  background: #17181b;
+  color: #f7f7f4;
 }
 .forme-scope-screen {
   position: absolute;
   inset: 0;
-  cursor: ns-resize;
-  touch-action: none;
+  cursor: crosshair;
+  touch-action: pan-y; /* A thumb can still scroll the page past it. */
 }
 .forme-scope-screen canvas {
   display: block;
@@ -19,57 +21,59 @@
   height: 100%;
 }
 .forme-scope-screen:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
+  outline: 2.5px solid #f7f7f4;
+  outline-offset: -5px;
 }
 .forme-scope-footer {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  right: 10px;
+  bottom: 10px;
+  left: 20px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 18px;
-  font: 500 12px/1 system-ui, sans-serif;
-  color: #a1a1aa;
+  font-size: 15px;
+  font-weight: 550;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 .forme-scope-readout {
   white-space: nowrap;
-  margin-right: auto;
-  color: #e4e4e7;
-}
-.forme-scope-readout + .forme-scope-readout {
-  margin-right: 0;
 }
 .forme-scope-readout span {
   margin-right: 4px;
-  color: #71717a;
+  color: #a4a8ad;
+  font-weight: 450;
 }
 .forme-scope-footer button {
-  pointer-events: auto;
-  height: 26px;
-  padding: 0 11px;
-  border: 1px solid #ffffff1f;
-  border-radius: 999px;
-  background: #00000080;
-  backdrop-filter: blur(8px);
-  color: #e4e4e7;
+  box-sizing: border-box;
+  height: 40px;
+  min-width: 0;
+  margin: 0 0 0 auto;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 13px;
+  background: #33353a;
+  color: inherit;
   font: inherit;
   cursor: pointer;
+  pointer-events: auto;
 }
 .forme-scope-footer button:hover {
-  background: #000000b3;
+  background: #404349;
 }
 .forme-scope-footer button:focus-visible {
-  outline: 2px solid #e4e4e7;
-  outline-offset: 3px;
+  outline: 2.5px solid #f7f7f4;
+  outline-offset: 2px;
 }
 @container (max-width: 420px) {
   .forme-scope-readout span {
     display: none;
+  }
+}
+@media (pointer: coarse) {
+  .forme-scope-footer button {
+    height: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

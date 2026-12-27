@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { catalog, categories, exportName, inks, traitInfo, type Ink, type Trait } from "./catalog";
 import { Demo } from "./Demo";
 import { SignalSlider } from "./registry/signal-slider";
-import { Code, Icon, Traits, installCommand, proof, sizeOf, useCopy } from "./ui";
+import { Code, CopyInstall, Icon, JumpTo, Lazy, Traits, cardHandlers, installCommand, proof, sizeOf, useCopy } from "./ui";
 import registry from "../registry.json";
 
 const sources = import.meta.glob("./registry/*.{tsx,css}", {
@@ -83,7 +83,7 @@ export function Workbench({ slug }: { slug: string }) {
   const tabs = ["preview", "usage", "source"];
   // The snippet follows the playground, so what you tune is what you copy.
   let snippet = component.usage
-    .replace(/color="#[0-9a-f]{6}"/i, `color="${color}"`)
+    .replace(/color="#[0-9a-f]{6}"/i, (own) => (color ? `color="${color}"` : own))
     .replace(/speed=\{[\d.]+\}/, `speed={${speed}}`);
   if (component.text && title) snippet = snippet.replace(component.text, title);
   return (
@@ -231,6 +231,33 @@ export function Workbench({ slug }: { slug: string }) {
   );
 }
 
+/** The next three parts of the same kind, live, so there is always somewhere to go. */
+function Neighbours({ slug }: { slug: string }) {
+  const { category } = catalog.find((c) => c.slug === slug)!;
+  const kin = catalog.filter((c) => c.category === category);
+  const here = kin.findIndex((c) => c.slug === slug);
+  const next = [1, 2, 3].map((n) => kin[(here + n) % kin.length]);
+  return (
+    <section className="neighbours" aria-labelledby="neighbours-title">
+      <h2 id="neighbours-title">
+        More in <a href={`/collections/${category.toLowerCase()}/`}>{category.toLowerCase()}</a>
+      </h2>
+      <div>
+        {next.map((c) => (
+          <article key={c.slug}>
+            <div className="tile-preview" {...cardHandlers(`/docs/${c.slug}/`)}>
+              <Lazy className="block-live">
+                <Demo slug={c.slug} color={c.color} />
+              </Lazy>
+            </div>
+            <a href={`/docs/${c.slug}/`}>{c.name}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function DocsPage({ slug }: { slug: string }) {
   const component = catalog.find((c) => c.slug === slug);
   const guide = guides.find((g) => g.slug === slug);
@@ -265,6 +292,7 @@ export function DocsPage({ slug }: { slug: string }) {
           ))}
         </nav>
       </aside>
+      <JumpTo slug={component?.slug ?? ""} />
       <article className="docs-content">
         <div className="breadcrumbs">
           <a href="/docs/">Docs</a>
@@ -286,9 +314,13 @@ export function DocsPage({ slug }: { slug: string }) {
               </a>
             </div>
           )}
+          {component && <CopyInstall slug={component.slug} />}
         </header>
         {component ? (
-          <Workbench key={slug} slug={slug} />
+          <>
+            <Workbench key={slug} slug={slug} />
+            <Neighbours slug={slug} />
+          </>
         ) : guide ? (
           <Guide slug={slug} />
         ) : (

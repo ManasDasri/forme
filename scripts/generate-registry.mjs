@@ -5,7 +5,7 @@ import { catalog } from "../src/catalog.ts";
 const items = catalog.map((c) => {
   const own = c.slug.endsWith("-shader")
     ? [`${c.slug}.tsx`, "shader-canvas.tsx", "shader-canvas.css"]
-    : [`${c.slug}.tsx`, `${c.slug}.css`];
+    : [c.slug, ...(c.uses ?? [])].flatMap((slug) => [`${slug}.tsx`, `${slug}.css`]);
   const files = own.map((name) => ({
     path: `src/registry/${name}`,
     type: name.endsWith(".css") ? "registry:file" : "registry:component",

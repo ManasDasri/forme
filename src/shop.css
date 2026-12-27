@@ -1,0 +1,115 @@
+.shop {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap);
+}
+.shop-side {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  min-height: 620px;
+  padding: clamp(18px, 3vw, 44px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--round);
+}
+.shop-side:focus {
+  outline: 0;
+}
+.shop-side:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.shop-stage {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  animation: shop-in 0.42s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.shop-stage:has(.forme-order) {
+  max-width: 560px;
+}
+.shop-stage > .forme-product,
+.shop-stage > .forme-slide,
+.shop-till > .forme-bars {
+  max-width: none;
+}
+.shop-next,
+.shop-send {
+  border: 0;
+  background: #17181b;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shop-next {
+  min-height: 56px;
+  border-radius: 18px;
+  transition: background 0.2s, color 0.2s, transform 0.12s;
+}
+.shop-next:disabled {
+  background: rgb(23 24 27 / 0.1);
+  color: #17181b;
+  cursor: default;
+}
+.shop-next:active:not(:disabled),
+.shop-send:active {
+  transform: scale(0.97);
+}
+.shop-send {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #2b3fd0;
+}
+.shop-back {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.shop-till {
+  align-content: space-between;
+  gap: 28px;
+}
+.shop-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 12px;
+}
+.shop-parts p {
+  margin: 0;
+  font-weight: 550;
+}
+.shop-parts .install-command {
+  flex: 1 1 340px;
+}
+@keyframes shop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (max-width: 900px) {
+  .shop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shop-side {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-stage {
+    animation: none;
+  }
+}

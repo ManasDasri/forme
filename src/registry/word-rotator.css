@@ -1,39 +1,57 @@
 .forme-rotator {
+  --forme-rotator-pen: #e9492b;
   position: relative;
   display: inline-grid;
+  max-width: 100%;
   vertical-align: top;
 }
 .forme-rotator-ghost,
 .forme-rotator-phrase {
   grid-area: 1 / 1;
+  min-width: 0;
 }
 .forme-rotator-ghost {
   visibility: hidden;
 }
-/* Words never break inside; the phrase wraps between words like normal text. */
+.forme-rotator-phrase {
+  transition:
+    opacity 0.2s,
+    transform 0.24s cubic-bezier(0.5, 0, 0.8, 0.5);
+}
+.forme-rotator[data-phase="out"] .forme-rotator-phrase {
+  opacity: 0;
+  transform: translateY(-0.45em);
+}
+/* Each word is a window its letters rise into. Words never break inside. */
 .forme-rotator-word {
   display: inline-block;
+  margin: -0.12em -0.06em -0.2em;
+  padding: 0.12em 0.06em 0.2em;
+  overflow: hidden;
+  overflow: clip;
+  vertical-align: baseline;
   white-space: nowrap;
 }
 .forme-rotator-char {
   display: inline-block;
-  animation: forme-rotator-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) var(--d, 0ms) backwards;
+  animation: forme-rotator-in 0.55s cubic-bezier(0.2, 1.1, 0.3, 1) var(--forme-rotator-wait, 0ms) backwards;
 }
-.forme-rotator.is-leaving .forme-rotator-char {
-  animation: forme-rotator-out 0.32s cubic-bezier(0.5, 0, 0.8, 0.4) calc(var(--d, 0ms) * 0.35) forwards;
+.forme-rotator .is-pen {
+  color: transparent;
+  pointer-events: none;
+}
+.forme-rotator .is-pen > span {
+  margin: 0 -0.1em;
+  padding: 0 0.1em;
+  background: linear-gradient(178.8deg, transparent 53%, var(--forme-rotator-pen) 54.5% 62%, transparent 63.5%) 0 0 / 0% 100% no-repeat;
+}
+.forme-rotator:not([data-phase="in"]) .is-pen > span {
+  background-size: 100% 100%;
+  transition: background-size 0.3s cubic-bezier(0.5, 0, 0.2, 1);
 }
 @keyframes forme-rotator-in {
   from {
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateY(0.35em);
-  }
-}
-@keyframes forme-rotator-out {
-  to {
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateY(-0.25em);
+    transform: translateY(115%);
   }
 }
 .forme-rotator-sr {
@@ -41,12 +59,14 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-rotator-char,
-  .forme-rotator.is-leaving .forme-rotator-char {
+  .forme-rotator-char {
     animation: none;
+  }
+  .forme-rotator-phrase {
+    transition: none;
   }
 }

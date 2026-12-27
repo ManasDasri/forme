@@ -1,0 +1,122 @@
+/* Demo-only: what the everyday parts are shown on. */
+.demo-tools {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px -20px rgb(0 0 0 / 0.55);
+}
+.demo-tools button {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: #17181b;
+}
+.demo-tools button:hover,
+.demo-tools button:focus-visible {
+  background: #eceeef;
+}
+.demo-tools svg {
+  width: 23px;
+}
+
+.demo-profile {
+  width: min(300px, 100%);
+  padding: 18px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 22px 36px -26px rgb(0 0 0 / 0.6);
+  color: #17181b;
+}
+.demo-profile .forme-skeleton-ready,
+.demo-profile .forme-skeleton-blocks {
+  display: grid;
+  gap: 12px;
+}
+.demo-profile header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.demo-profile header img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.demo-profile p {
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  min-height: 40px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+}
+.demo-profile header p {
+  gap: 1px;
+}
+.demo-profile header p .forme-skeleton + .forme-skeleton {
+  margin-top: 7px;
+}
+.demo-profile strong {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+.demo-profile span {
+  color: #5c6167;
+}
+.demo-profile img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.demo-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #17493b;
+  color: #f7f7f4;
+}
+.demo-glass .forme-glass-nav {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  width: auto;
+}
+.demo-glass-page {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.demo-glass-page:focus-visible {
+  outline: 2px solid #f7f7f4;
+  outline-offset: -4px;
+}
+.demo-glass-page img {
+  display: block;
+  width: 100%;
+  height: 68%;
+  object-fit: cover;
+}
+.demo-glass-page h3 {
+  margin: 22px 24px 0;
+  font-size: clamp(24px, 5cqi, 40px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.demo-glass-page p {
+  margin: 10px 24px 34px;
+  font-size: 16px;
+}
