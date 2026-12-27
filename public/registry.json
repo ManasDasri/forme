@@ -652,6 +652,24 @@
       ]
     },
     {
+      "name": "envelope",
+      "type": "registry:component",
+      "title": "Envelope",
+      "description": "Crack the wax, the flap swings back, and the letter slides out and comes to you.",
+      "files": [
+        {
+          "path": "src/registry/envelope.tsx",
+          "type": "registry:component",
+          "target": "@components/forme/envelope.tsx"
+        },
+        {
+          "path": "src/registry/envelope.css",
+          "type": "registry:file",
+          "target": "@components/forme/envelope.css"
+        }
+      ]
+    },
+    {
       "name": "product-card",
       "type": "registry:component",
       "title": "Product card",
@@ -702,24 +720,6 @@
           "path": "src/registry/holo-card.css",
           "type": "registry:file",
           "target": "@components/forme/holo-card.css"
-        }
-      ]
-    },
-    {
-      "name": "envelope",
-      "type": "registry:component",
-      "title": "Envelope",
-      "description": "Crack the wax, the flap swings back, and the letter slides out and comes to you.",
-      "files": [
-        {
-          "path": "src/registry/envelope.tsx",
-          "type": "registry:component",
-          "target": "@components/forme/envelope.tsx"
-        },
-        {
-          "path": "src/registry/envelope.css",
-          "type": "registry:file",
-          "target": "@components/forme/envelope.css"
         }
       ]
     },
