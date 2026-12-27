@@ -9,7 +9,7 @@
       "path": "src/registry/cradle-loader.tsx",
       "type": "registry:component",
       "target": "@components/forme/cradle-loader.tsx",
-      "content": "import type { CSSProperties } from \"react\";\nimport \"./cradle-loader.css\";\n\n/** Newton's cradle. The end balls trade places for as long as you need them to. */\nexport function CradleLoader({ size = 120, label = \"Loading\", className = \"\" }: { size?: number; label?: string; className?: string }) {\n  return (\n    <span role=\"status\" className={`forme-cradle ${className}`} style={{ \"--forme-cradle\": `${size}px` } as CSSProperties}>\n      {[0, 1, 2, 3, 4].map((i) => (\n        <i key={i} aria-hidden=\"true\" />\n      ))}\n      <span className=\"forme-cradle-sr\">{label}</span>\n    </span>\n  );\n}\n"
+      "content": "\"use client\";\nimport type { CSSProperties } from \"react\";\nimport \"./cradle-loader.css\";\n\n/** Newton's cradle. The end balls trade places for as long as you need them to. */\nexport function CradleLoader({ size = 120, label = \"Loading\", className = \"\" }: { size?: number; label?: string; className?: string }) {\n  return (\n    <span role=\"status\" className={`forme-cradle ${className}`} style={{ \"--forme-cradle\": `${size}px` } as CSSProperties}>\n      {[0, 1, 2, 3, 4].map((i) => (\n        <i key={i} aria-hidden=\"true\" />\n      ))}\n      <span className=\"forme-cradle-sr\">{label}</span>\n    </span>\n  );\n}\n"
     },
     {
       "path": "src/registry/cradle-loader.css",

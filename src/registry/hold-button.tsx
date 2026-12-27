@@ -3,12 +3,13 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import "./hold-button.css";
 
-/** Press and hold (pointer, Space, or Enter) to confirm a consequential action. */
+/** Press and hold (pointer, Space, or Enter) to confirm a consequential action. Let go early and it says so. */
 export function HoldButton({
   children,
   onConfirm,
   duration = 1200,
   confirmedLabel = "Confirmed",
+  shortLabel = "Keep holding",
   className = "",
   type = "button",
   ...props
@@ -16,63 +17,79 @@ export function HoldButton({
   onConfirm?: () => void;
   duration?: number;
   confirmedLabel?: ReactNode;
+  /** Shown for a moment when someone lets go too soon. */
+  shortLabel?: ReactNode;
 }) {
   const hint = useId();
-  const [progress, setProgress] = useState(0);
-  const [done, setDone] = useState(false);
-  const run = useRef({ holding: false, value: 0, last: 0, frame: 0, reset: 0 });
+  const fill = useRef<HTMLSpanElement>(null);
+  const charge = useRef<Animation | null>(null);
+  const holding = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [says, setSays] = useState<"ask" | "short" | "done">("ask");
   const confirm = useRef(onConfirm);
   confirm.current = onConfirm;
-  useEffect(() => {
-    const state = run.current;
-    return () => {
-      cancelAnimationFrame(state.frame);
-      clearTimeout(state.reset);
-    };
-  }, []);
-  const loop = (now: number) => {
-    const state = run.current;
-    const elapsed = now - state.last;
-    state.last = now;
-    // Filling takes `duration`; releasing drains three times faster.
-    state.value = Math.max(
-      0,
-      Math.min(1, state.value + (state.holding ? 1 : -3) * (elapsed / duration)),
-    );
-    setProgress(state.value);
-    if (state.value >= 1) {
-      state.holding = false;
-      setDone(true);
-      confirm.current?.();
-      state.reset = window.setTimeout(() => {
-        state.value = 0;
-        setProgress(0);
-        setDone(false);
-      }, 1600);
-      return;
-    }
-    if (state.holding || state.value > 0)
-      state.frame = requestAnimationFrame(loop);
+  useEffect(
+    () => () => {
+      charge.current?.cancel();
+      clearTimeout(timer.current);
+    },
+    [],
+  );
+  // One animation, run forwards or back from wherever it is. Draining is three times faster.
+  const run = (rate: number) => {
+    charge.current!.updatePlaybackRate(rate);
+    charge.current!.play();
   };
   const begin = () => {
-    const state = run.current;
-    if (props.disabled || done || state.holding) return;
-    state.holding = true;
-    cancelAnimationFrame(state.frame);
-    state.last = performance.now();
-    state.frame = requestAnimationFrame(loop);
+    if (props.disabled || says === "done" || holding.current) return;
+    holding.current = true;
+    clearTimeout(timer.current);
+    setSays("ask");
+    if (!charge.current) {
+      charge.current = fill.current!.animate({ clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }, { duration, fill: "both" });
+      charge.current.onfinish = () => {
+        if (!holding.current) return;
+        holding.current = false;
+        setSays("done");
+        confirm.current?.();
+        timer.current = setTimeout(() => {
+          setSays("ask");
+          run(-3);
+        }, 1600);
+      };
+    }
+    run(1);
   };
   const end = () => {
-    run.current.holding = false;
+    if (!holding.current) return;
+    holding.current = false;
+    setSays("short");
+    timer.current = setTimeout(() => setSays("ask"), 1500);
+    // Playing backwards from zero would wrap round to full.
+    if (charge.current!.currentTime) return run(-3);
+    charge.current!.cancel();
+    charge.current = null;
   };
+  const labels = (
+    <span className="forme-hold-labels">
+      <span data-on={says === "ask" || undefined} aria-hidden={says === "done"}>
+        {children}
+      </span>
+      <span data-on={says === "short" || undefined} aria-hidden="true">
+        {shortLabel}
+      </span>
+      <span data-on={says === "done" || undefined} aria-hidden={says !== "done"}>
+        {confirmedLabel}
+      </span>
+    </span>
+  );
   return (
     <button
       {...props}
       type={type}
       aria-describedby={hint}
-      data-done={done || undefined}
+      data-done={says === "done" || undefined}
       className={`forme-hold ${className}`}
-      style={{ ...props.style, ["--forme-hold" as string]: progress }}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -102,16 +119,16 @@ export function HoldButton({
       }}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <span className="forme-hold-label">{done ? confirmedLabel : children}</span>
+      {labels}
       {/* The fill carries an inverted copy of the label, revealed as the hold charges. */}
-      <span className="forme-hold-fill" aria-hidden="true">
-        <span className="forme-hold-label">{done ? confirmedLabel : children}</span>
+      <span ref={fill} className="forme-hold-fill" aria-hidden="true">
+        {labels}
       </span>
-      <span id={hint} className="forme-hold-sr">
+      <span id={hint} className="forme-hold-sr" hidden>
         Press and hold to confirm
       </span>
       <span className="forme-hold-sr" role="status">
-        {done ? confirmedLabel : ""}
+        {says === "done" ? confirmedLabel : ""}
       </span>
     </button>
   );

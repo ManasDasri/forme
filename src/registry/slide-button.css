@@ -22,29 +22,40 @@
 }
 .forme-slide-fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
   z-index: -1;
-  width: calc(64px + var(--forme-slide) * (100% - 64px));
+  width: 100%;
   background: var(--forme-slide-fill);
   opacity: calc(var(--forme-slide) * 6);
+  transform: translateX(calc((var(--forme-slide) - 1) * (100% - 64px)));
 }
 .forme-slide-label {
   position: absolute;
-  inset: 0 0 0 56px;
+  inset: 0 0 0 60px;
   display: grid;
-  place-items: center;
+  align-items: center;
+  justify-items: center;
+  padding: 0 14px;
+  line-height: 1.2;
+  text-align: center;
   opacity: calc(1 - var(--forme-slide) * 1.8);
   pointer-events: none;
 }
 .forme-slide[data-done] .forme-slide-label {
-  inset: 0 56px 0 0;
+  inset: 0 60px 0 0;
   opacity: 1;
   animation: forme-slide-done 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.forme-slide-handle {
+/* As wide as the handle's journey, so moving it by its own width is the whole trip. */
+.forme-slide-rail {
   position: absolute;
   top: 4px;
-  left: calc(4px + var(--forme-slide) * (100% - 64px));
+  left: 4px;
+  width: calc(100% - 64px);
+  transform: translateX(calc(var(--forme-slide) * 100%));
+  pointer-events: none;
+}
+.forme-slide-handle {
   display: grid;
   place-items: center;
   width: 56px;
@@ -53,14 +64,14 @@
   background: var(--forme-slide-handle);
   color: #17181b;
   cursor: grab;
+  pointer-events: auto;
   touch-action: none;
 }
-.forme-slide:not([data-dragging]) .forme-slide-handle,
+.forme-slide:not([data-dragging]) .forme-slide-rail,
 .forme-slide:not([data-dragging]) .forme-slide-fill {
   transition:
-    left 0.45s cubic-bezier(0.3, 1.35, 0.5, 1),
-    width 0.45s cubic-bezier(0.3, 1.35, 0.5, 1),
-    opacity 0.45s;
+    transform 0.42s cubic-bezier(0.25, 0.9, 0.3, 1),
+    opacity 0.42s;
 }
 .forme-slide[data-dragging] .forme-slide-handle {
   cursor: grabbing;

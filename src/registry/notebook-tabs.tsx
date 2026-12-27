@@ -50,8 +50,8 @@ export function NotebookTabs({ tabs, label = "Sections", defaultId, className = 
           </button>
         ))}
       </div>
-      <div key={tab.id} role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-${tab.id}`} tabIndex={0}>
-        {tab.content}
+      <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-${tab.id}`} tabIndex={0}>
+        <div key={tab.id}>{tab.content}</div>
       </div>
     </div>
   );

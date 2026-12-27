@@ -4,22 +4,25 @@
   --forme-async-done: #1f7a50;
   --forme-async-failed: #c5341f;
   align-self: center;
-  height: 52px;
-  padding: 0 26px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 56px;
+  margin: 0;
+  padding: 0 28px;
   overflow: hidden;
   border: 0;
-  border-radius: 14px;
+  border-radius: 18px;
   background: var(--forme-async-bg);
   color: var(--forme-async-ink);
   font: inherit;
-  font-size: 16px;
-  font-weight: 550;
+  font-size: 17px;
+  font-weight: 600;
   cursor: pointer;
   transition:
     background 0.3s,
     transform 0.2s;
 }
-.forme-async:active {
+.forme-async:active:not([data-phase="pending"]) {
   transform: scale(0.98);
 }
 .forme-async[data-phase="pending"] {
@@ -84,6 +87,8 @@
   border: 2.2px solid color-mix(in srgb, currentColor 30%, transparent);
   border-top-color: currentColor;
   border-radius: 50%;
+}
+.forme-async [data-current] .forme-async-spin {
   animation: forme-async-spin 0.7s linear infinite;
 }
 @keyframes forme-async-spin {
@@ -109,7 +114,7 @@
   .forme-async[data-phase="failed"] {
     animation: none;
   }
-  .forme-async-spin {
+  .forme-async [data-current] .forme-async-spin {
     animation-duration: 3s;
   }
 }

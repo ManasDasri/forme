@@ -1,11 +1,23 @@
 .forme-toaster {
+  --forme-toast-bg: #ffffff;
+  --forme-toast-ink: #17181b;
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 1000;
-  width: min(360px, calc(100vw - 40px));
-  color: #f4f4f5;
-  font-size: 14px;
+  width: min(370px, calc(100vw - 32px));
+  color: var(--forme-toast-ink);
+  font-size: 15.5px;
+  pointer-events: none;
+}
+.forme-toaster-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .forme-toaster ol {
   display: grid;
@@ -14,110 +26,227 @@
   list-style: none;
 }
 .forme-toast {
-  --forme-toast-y: calc(var(--forme-toast-depth) * -10px);
-  --forme-toast-scale: calc(1 - var(--forme-toast-depth) * 0.05);
+  position: relative;
   grid-area: 1 / 1;
   align-self: end;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   box-sizing: border-box;
-  padding: 14px 14px 14px 16px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #1c1c21, #131316);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 18px;
+  background: var(--forme-toast-bg);
   box-shadow:
-    inset 0 0 0 1px #ffffff17,
-    inset 0 1px 0 #ffffff12,
-    0 16px 40px -12px #000000b3;
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 18px 30px -18px rgb(0 0 0 / 0.5);
   transform: translate(var(--forme-toast-drag), var(--forme-toast-y)) scale(var(--forme-toast-scale));
   transform-origin: bottom center;
-  opacity: calc(1 - var(--forme-toast-depth) * 0.18);
   touch-action: pan-y;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
   transition:
-    transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
-    opacity 0.3s;
-  animation: forme-toast-in 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+    transform 0.42s cubic-bezier(0.25, 1.1, 0.4, 1),
+    height 0.42s cubic-bezier(0.25, 1.1, 0.4, 1),
+    opacity 0.25s;
+}
+@starting-style {
+  .forme-toast {
+    opacity: 0;
+    transform: translateY(70%) scale(0.96);
+  }
+}
+/* Covers the gap to the next one, so moving up the open stack never closes it. */
+.forme-toaster ol[data-expanded] .forme-toast::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+  z-index: -1;
+}
+.forme-toast[data-held] {
+  cursor: grabbing;
+  transition-duration: 0s;
 }
 .forme-toast[data-hidden] {
   opacity: 0;
-  pointer-events: none;
 }
-/* Expanded, the stack fans out into a readable column. */
-.forme-toaster ol[data-expanded] .forme-toast {
-  --forme-toast-y: calc(var(--forme-toast-depth) * -100% - var(--forme-toast-depth) * 8px);
-  --forme-toast-scale: 1;
-  opacity: 1;
+.forme-toast[data-gone] {
+  opacity: 0;
+  transform: translateY(60%) scale(0.95);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.8, 0.6),
+    opacity 0.24s;
 }
-.forme-toast-dot {
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
-  border-radius: 50%;
-  background: #a1a1aa;
+.forme-toast[data-gone="right"] {
+  transform: translate(115%, var(--forme-toast-y));
 }
-.forme-toast[data-tone="success"] .forme-toast-dot {
-  background: #4ade80;
-  box-shadow: 0 0 10px #4ade80;
+.forme-toast[data-gone="left"] {
+  transform: translate(-115%, var(--forme-toast-y));
 }
-.forme-toast[data-tone="error"] .forme-toast-dot {
-  background: #f87171;
-  box-shadow: 0 0 10px #f87171;
+.forme-toast[data-gone="right"],
+.forme-toast[data-gone="left"] {
+  transition-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1);
+}
+.forme-toast-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 62px;
+  padding: 11px 10px 11px 15px;
+  transition: opacity 0.25s;
+}
+.forme-toast[data-behind] .forme-toast-inner {
+  opacity: 0;
+}
+.forme-toast-mark {
+  flex: none;
+  align-self: flex-start;
+  width: 26px;
+  height: 26px;
+  margin-top: 7px;
+}
+.forme-toast-mark circle {
+  fill: #5c6167;
+}
+.forme-toast[data-tone="success"] .forme-toast-mark circle {
+  fill: #1f8a56;
+}
+.forme-toast[data-tone="error"] .forme-toast-mark circle {
+  fill: #d23b22;
+}
+.forme-toast-mark path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: forme-toast-draw 0.35s 0.16s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+.forme-toast[data-tone="neutral"] .forme-toast-mark path,
+.forme-toast[data-tone="error"] .forme-toast-mark path {
+  stroke-dasharray: none;
+  animation: none;
 }
 .forme-toast-body {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .forme-toast-body strong {
   display: block;
-  font-weight: 500;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 .forme-toast-body p {
-  margin: 3px 0 0;
-  color: #a1a1aa;
-  line-height: 1.45;
+  margin: 1px 0 0;
+  color: #5c6167;
+  font-size: 14.5px;
+  line-height: 1.35;
 }
-.forme-toast-action,
-.forme-toast-close {
-  flex-shrink: 0;
+.forme-toast-times {
+  display: inline-block;
+  margin-left: 7px;
+  color: #5c6167;
+  font-variant-numeric: tabular-nums;
+  animation: forme-toast-again 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-toast button {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
   border: 0;
-  background: none;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 .forme-toast-action {
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 8px;
-  background: #ffffff14;
-  font-size: 13px;
-  font-weight: 500;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: #e9ebec;
+  font-size: 14.5px !important;
+  font-weight: 550 !important;
+}
+.forme-toast-action:hover {
+  background: #dcdfe1;
 }
 .forme-toast-close {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  color: #71717a;
-  font-size: 18px;
-  line-height: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: none;
 }
-.forme-toast-close:hover {
-  color: #f4f4f5;
+.forme-toast-close::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+.forme-toast-close svg {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  transition: background 0.2s;
+}
+.forme-toast-close:hover svg {
+  background: #e9ebec;
+}
+.forme-toast-close circle {
+  stroke: #a9aeb3;
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: forme-toast-time var(--forme-toast-time) linear forwards;
+}
+.forme-toaster ol[data-expanded] .forme-toast-close circle,
+.forme-toast[data-held] .forme-toast-close circle {
+  animation-play-state: paused;
 }
 .forme-toast button:focus-visible {
-  outline: 2px solid #f4f4f5;
-  outline-offset: 2px;
+  outline: 2.5px solid #2b3fd0;
+  outline-offset: 1px;
 }
-@keyframes forme-toast-in {
+@media (pointer: coarse) {
+  .forme-toast-action {
+    height: 44px;
+  }
+}
+@keyframes forme-toast-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes forme-toast-time {
+  to {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes forme-toast-again {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.96);
+    transform: scale(1.7);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-toast {
+  .forme-toast,
+  .forme-toast-inner,
+  .forme-toast[data-gone] {
     transition: none;
+  }
+  .forme-toast-mark path,
+  .forme-toast-times,
+  .forme-toast-close circle {
     animation: none;
   }
 }

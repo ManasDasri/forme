@@ -1,9 +1,9 @@
 "use client";
 import type { CSSProperties } from "react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import "./star-rating.css";
 
-/** Five radios drawn as stars. They fill in a wave up to the one you pick. */
+/** Five radios drawn as stars. Tap one, or slide across them. Press the same star again to clear. */
 export function StarRating({
   label,
   count = 5,
@@ -11,41 +11,92 @@ export function StarRating({
   defaultValue = 0,
   onChange,
   names = ["Poor", "Fair", "Good", "Great", "Outstanding"],
+  name,
   className = "",
 }: {
   label: string;
   count?: number;
   value?: number;
   defaultValue?: number;
+  /** Receives 1 and up, or 0 when cleared. */
   onChange?: (value: number) => void;
   names?: string[];
+  name?: string;
   className?: string;
 }) {
-  const name = useId();
+  const group = useId();
   const [own, setOwn] = useState(defaultValue);
   const [hover, setHover] = useState(0);
   const chosen = value ?? own;
   const shown = hover || chosen;
+  // The wave runs outward from the last star that was lit.
+  const [wave, setWave] = useState({ from: shown, to: shown });
+  if (wave.to !== shown) setWave({ from: wave.to, to: shown });
+  const [sliding, setSliding] = useState(false);
+  const slide = useRef<{ x: number; moved: boolean } | null>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const set = (n: number) => {
+    if (n === chosen) return;
+    setOwn(n);
+    onChange?.(n);
+  };
+  const under = (x: number) => {
+    const r = row.current!.getBoundingClientRect();
+    return Math.max(1, Math.min(count, Math.ceil(((x - r.left) / r.width) * count)));
+  };
   return (
     <fieldset className={`forme-stars ${className}`} onPointerLeave={() => setHover(0)}>
       <legend>{label}</legend>
-      <div>
+      <div
+        ref={row}
+        data-sliding={sliding || undefined}
+        onPointerDown={(e) => {
+          if (!e.button) slide.current = { x: e.clientX, moved: false };
+        }}
+        onPointerMove={(e) => {
+          const held = slide.current;
+          if (!held || (!held.moved && Math.abs(e.clientX - held.x) < 8)) return;
+          if (!held.moved) e.currentTarget.setPointerCapture(e.pointerId);
+          held.moved = true;
+          setSliding(true);
+          setHover(under(e.clientX));
+        }}
+        onPointerUp={(e) => {
+          setSliding(false);
+          if (slide.current?.moved) {
+            set(under(e.clientX));
+            setHover(0);
+          } else slide.current = null;
+        }}
+        onPointerCancel={() => {
+          slide.current = null;
+          setSliding(false);
+          setHover(0);
+        }}
+        onClickCapture={(e) => {
+          // The click that ends a slide has already been counted.
+          if (slide.current?.moved) e.preventDefault();
+          slide.current = null;
+        }}
+      >
         {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
           <label
             key={n}
             data-on={n <= shown || undefined}
             onPointerEnter={(e) => e.pointerType === "mouse" && setHover(n)}
-            style={{ "--forme-stars-i": n } as CSSProperties}
+            style={{ "--forme-stars-i": Math.max(0, n > wave.from ? n - wave.from - 1 : wave.from - n) } as CSSProperties}
           >
             <input
               type="radio"
-              name={name}
+              name={name || group}
               value={n}
               checked={n === chosen}
               aria-label={`${n} of ${count}${names[n - 1] ? `, ${names[n - 1]}` : ""}`}
-              onChange={() => {
-                setOwn(n);
-                onChange?.(n);
+              onChange={() => set(n)}
+              onClick={() => {
+                if (n !== chosen) return;
+                set(0);
+                setHover(0);
               }}
             />
             <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,4 +1,5 @@
 "use client";
+import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import "./countdown.css";
 
@@ -8,6 +9,21 @@ const parts = [
   ["Minutes", 6e4, 60],
   ["Seconds", 1e3, 60],
 ] as const;
+/** One card on a spindle: the old number folds down, and the new one is printed on its back. */
+function Card({ text }: { text: string }) {
+  const [[old, now], turn] = useState([text, text]);
+  if (now !== text) turn([now, text]);
+  return (
+    <span className="forme-count-card" style={{ "--forme-count-digits": text.length } as CSSProperties}>
+      <span className="is-top">{text}</span>
+      <span className="is-bottom">{old}</span>
+      <span key={text} className="forme-count-leaf" aria-hidden="true">
+        <span className="is-top">{old}</span>
+        <span className="is-bottom">{text}</span>
+      </span>
+    </span>
+  );
+}
 /** Time left until a date, on cards that turn over. */
 export function Countdown({
   to,
@@ -41,20 +57,22 @@ export function Countdown({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [goal]);
   const left = now === null ? null : Math.max(0, goal - now);
-  if (left === 0) return <p className={`forme-count is-done ${className}`}>{doneLabel}</p>;
+  if (left === 0)
+    return (
+      <p role="status" className={`forme-count is-done ${className}`}>
+        {doneLabel}
+      </p>
+    );
+  const values = parts.map(([name, unit, wrap]) => [name, left === null ? "--" : String(Math.floor(left / unit) % wrap).padStart(2, "0")] as const);
   return (
     <div role="timer" aria-label={label} className={`forme-count ${className}`}>
-      {parts.map(([name, unit, wrap]) => {
-        const text = left === null ? "--" : String(Math.floor(left / unit) % wrap).padStart(2, "0");
-        return (
-          <div key={name}>
-            <span className="forme-count-card">
-              <span key={text}>{text}</span>
-            </span>
-            <small>{name}</small>
-          </div>
-        );
-      })}
+      <span className="forme-count-sr">{left !== null && values.map(([name, text]) => `${Number(text)} ${name.toLowerCase()}`).join(", ")}</span>
+      {values.map(([name, text]) => (
+        <div key={name} aria-hidden="true">
+          <Card text={text} />
+          <small>{name}</small>
+        </div>
+      ))}
     </div>
   );
 }

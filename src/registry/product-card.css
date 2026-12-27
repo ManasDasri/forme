@@ -1,0 +1,332 @@
+.forme-product {
+  position: relative;
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 300px;
+  padding: 8px 8px 10px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 24px 44px -26px rgb(0 0 0 / 0.55);
+  color: #17181b;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.forme-product-picture {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  height: 142px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: color-mix(in oklab, var(--forme-product-color) 20%, #f4f3ef);
+  transition: background 0.35s;
+}
+.forme-product-picture > :is(img, picture, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.forme-product button {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.forme-product button svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-product .forme-product-save {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+.forme-product-save svg {
+  transition:
+    fill 0.15s,
+    color 0.15s,
+    transform 0.2s;
+}
+.forme-product-save:active svg {
+  transform: scale(0.8);
+}
+.forme-product-save[aria-pressed="true"] svg {
+  fill: #d23b22;
+  color: #d23b22;
+  animation: forme-product-beat 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-product-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 8px 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.forme-product strong {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forme-product-title span {
+  font-variant-numeric: tabular-nums;
+}
+.forme-product p {
+  margin: 0 8px;
+  overflow: hidden;
+  color: #5c6066;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forme-product p b {
+  color: #b52c15;
+  font-weight: 500;
+}
+.forme-product-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin: 7px 6px 10px;
+}
+.forme-product fieldset {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.forme-product legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.forme-product label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 34px;
+  cursor: pointer;
+}
+.forme-product input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.forme-product-swatch::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--forme-product-dot);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-product-swatch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -14px;
+  border: 2px solid #17181b;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.15s;
+}
+.forme-product-swatch:has(:checked)::before {
+  transform: scale(0.86);
+}
+.forme-product-swatch:has(:checked)::after {
+  opacity: 1;
+  transform: none;
+}
+.forme-product label.forme-product-size {
+  width: 36px;
+  border-radius: 11px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.forme-product-size:hover {
+  background: #eceeef;
+}
+.forme-product-size:has(:checked) {
+  background: #17181b;
+  color: #ffffff;
+}
+.forme-product-size[data-out] {
+  color: #6b7076;
+}
+.forme-product-size[data-out]:has(:checked) {
+  background: #e3e6e8;
+}
+.forme-product-size[data-out]::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 9px;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(-35deg);
+}
+.forme-product label:has(:focus-visible) {
+  border-radius: 11px;
+  outline: 2.5px solid #2b3fd0;
+  outline-offset: 1px;
+}
+
+/* One dark bar with two faces: add, then how many */
+.forme-product-buy {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #17181b;
+  color: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-product-buy:active {
+  transform: scale(0.97);
+}
+.forme-product-buy[data-out] {
+  background: #e3e6e8;
+  color: #5c6066;
+}
+.forme-product-add,
+.forme-product-count {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.15, 0.4, 1),
+    opacity 0.18s;
+}
+.forme-product .forme-product-add {
+  width: 100%;
+  font-weight: 600;
+}
+.forme-product-add[aria-disabled] {
+  cursor: not-allowed;
+}
+.forme-product-add i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
+}
+.forme-product-count {
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(100%);
+}
+[data-count] > .forme-product-count {
+  opacity: 1;
+  transform: none;
+}
+[data-count] > .forme-product-add {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.forme-product-count button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 100%;
+}
+.forme-product-count button[aria-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.forme-product-count span {
+  font-weight: 500;
+}
+.forme-product-count b {
+  display: inline-block;
+  min-width: 1.2ch;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  animation: forme-product-tick 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-product button:focus-visible {
+  outline: 2.5px solid #2b3fd0;
+  outline-offset: -3px;
+}
+.forme-product-buy button:focus-visible {
+  border-radius: 15px;
+  outline-color: #ffffff;
+  outline-offset: -5px;
+}
+.forme-product-buy[data-out] button:focus-visible {
+  outline-color: #17181b;
+}
+@keyframes forme-product-beat {
+  from {
+    transform: scale(0.6);
+  }
+}
+@keyframes forme-product-tick {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@media (pointer: coarse) {
+  .forme-product label {
+    width: 34px;
+  }
+  .forme-product label.forme-product-size {
+    width: 38px;
+  }
+  .forme-product input {
+    inset: -5px 0;
+    height: calc(100% + 10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-product *,
+  .forme-product *::before,
+  .forme-product *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

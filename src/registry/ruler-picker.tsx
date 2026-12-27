@@ -41,6 +41,12 @@ export function RulerPicker({
     const smooth = !matchMedia("(prefers-reduced-motion:reduce)").matches;
     tape.current!.scrollTo({ left: Math.max(0, Math.min(count, i)) * GAP, behavior: smooth ? "smooth" : "auto" });
   };
+  const release = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    delete tape.current!.dataset.drag;
+    go(Math.round(tape.current!.scrollLeft / GAP));
+  };
   return (
     <div className={`forme-ruler ${className}`} style={{ "--forme-ruler-gap": `${GAP}px` } as CSSProperties}>
       <span className="forme-ruler-label">{label}</span>
@@ -75,12 +81,8 @@ export function RulerPicker({
           onPointerMove={(e) => {
             if (drag.current) e.currentTarget.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
           }}
-          onPointerUp={(e) => {
-            if (!drag.current) return;
-            drag.current = null;
-            delete e.currentTarget.dataset.drag;
-            go(Math.round(e.currentTarget.scrollLeft / GAP));
-          }}
+          onPointerUp={release}
+          onPointerCancel={release}
           onKeyDown={(e) => {
             const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: major, PageDown: -major, Home: -count, End: count }[e.key];
             if (by === undefined) return;

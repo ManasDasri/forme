@@ -24,9 +24,14 @@
 }
 .forme-sign input {
   position: absolute;
-  inset: auto 24px 40px 48px;
+  right: 24px;
+  bottom: 40px;
+  left: 48px;
   z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% - 72px);
   min-width: 0;
+  margin: 0;
   padding: 0;
   border: 0;
   outline: 0;
@@ -35,7 +40,7 @@
 }
 .forme-sign input::placeholder {
   color: #17181b;
-  opacity: 0.22;
+  opacity: 0.5;
 }
 .forme-sign-line {
   position: absolute;
@@ -62,10 +67,13 @@
 .forme-sign-actions {
   display: flex;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 .forme-sign button {
-  padding: 7px 4px;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 4px;
   border: 0;
   background: none;
   color: inherit;

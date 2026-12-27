@@ -1,0 +1,287 @@
+.hero > .forme-shader,
+.glass-band .forme-shader {
+  position: absolute;
+  inset: 0;
+}
+/* The ground color thickens behind the type, so it stays readable whatever the lights are doing. */
+.hero::after,
+.glass-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ground) 86%, transparent) 34%, transparent 62%);
+  transition: background 0.3s;
+  pointer-events: none;
+}
+.hero-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  height: 100%;
+  padding-top: 64px;
+}
+.hero-row > .scene-text {
+  padding-top: 0;
+}
+.plate {
+  display: grid;
+  grid-template: "knob switch" auto "keys keys" auto / auto auto;
+  align-items: center;
+  justify-items: center;
+  gap: 30px 34px;
+  padding: 38px 40px 34px;
+  border-radius: 44px;
+  background: linear-gradient(170deg, #ffffff, #eceae5);
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    inset 0 -3px 6px rgb(0 0 0 / 0.08),
+    0 2px 3px rgb(20 10 30 / 0.2),
+    0 40px 70px -24px rgb(20 10 40 / 0.55);
+  color: #17181b;
+}
+.plate > .forme-knob {
+  grid-area: knob;
+}
+.plate-switch {
+  grid-area: switch;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.plate-switch span {
+  font-size: 14px;
+  opacity: 0.72;
+}
+.plate-keys {
+  grid-area: keys;
+  display: flex;
+  gap: 8px;
+}
+.plate-keys .forme-key[aria-pressed="true"] {
+  outline: 3px solid #17181b;
+  outline-offset: 3px;
+}
+.plate-keys .forme-key:focus-visible {
+  outline: 3px solid #2b3fd0;
+  outline-offset: 3px;
+}
+.glass-band {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: clamp(190px, 21vw, 300px);
+}
+.library:has(> .glass-band) > .library-head {
+  align-items: flex-end;
+  height: calc(clamp(190px, 21vw, 300px) - 20px);
+  margin-bottom: 20px;
+  padding-bottom: 26px;
+}
+
+/* Twelve ribs across the page. Each is lit like a glass rod: bright on one shoulder, dark where it meets the next. */
+.flutes {
+  display: flex;
+  height: clamp(480px, 46vw, 680px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flutes li {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.3, 1);
+}
+.flutes li[data-open] {
+  flex-grow: 7.5;
+}
+.flutes li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--view) center / cover;
+}
+.flutes li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.34),
+    rgb(255 255 255 / 0.05) 14%,
+    rgb(255 255 255 / 0.42) 25%,
+    rgb(255 255 255 / 0.04) 40%,
+    transparent 62%,
+    rgb(0 0 0 / 0.3)
+  );
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.flutes li[data-open]::after {
+  opacity: 0;
+}
+.flute-name {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.flute-name span {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  font-size: clamp(22px, 2.3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  transform-origin: 0 50%;
+  translate: 0 -50%;
+}
+.flutes li[data-open] .flute-name {
+  z-index: 4;
+  pointer-events: none;
+}
+.flutes li[data-open] .flute-name span {
+  bottom: auto;
+  top: 24px;
+  left: 26px;
+  font-size: clamp(30px, 3.4vw, 52px);
+  transform: none;
+  translate: none;
+  animation: flute-name 0.45s cubic-bezier(0.22, 1, 0.3, 1);
+}
+.flute-name:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+.flute-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.flute-part {
+  position: absolute;
+  inset: 0;
+  animation: flute-part 0.4s 0.12s backwards;
+}
+.flute-open > a {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  z-index: 4;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #f7f7f4;
+  color: #17181b;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.flute-open > a:hover {
+  background: #fff;
+}
+@media (min-width: 1200px) {
+  .flute-part .specimen {
+    zoom: 1.2;
+  }
+}
+@keyframes flute-name {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes flute-part {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (max-width: 1000px) {
+  .hero-row {
+    gap: 20px;
+  }
+  .plate {
+    zoom: 0.8;
+  }
+}
+@media (max-width: 760px) {
+  .hero::after {
+    background: linear-gradient(color-mix(in srgb, var(--ground) 86%, transparent) 50%, transparent 74%);
+  }
+  .glass-band::after {
+    background: color-mix(in srgb, var(--ground) 72%, transparent);
+  }
+  .hero-row {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    align-content: start;
+    padding-top: clamp(88px, 13svh, 120px);
+  }
+  .plate {
+    grid-template: "knob switch keys" auto / auto auto auto;
+    justify-self: center;
+    zoom: 0.74;
+    gap: 24px;
+    padding: 24px 26px;
+  }
+  .plate-keys {
+    display: grid;
+  }
+  .flutes {
+    flex-direction: column;
+    height: auto;
+  }
+  .flutes li {
+    flex: none;
+    height: 58px;
+    transition: height 0.45s cubic-bezier(0.22, 1, 0.3, 1);
+  }
+  .flutes li[data-open] {
+    height: 460px;
+  }
+  .flute-part {
+    top: 40px;
+  }
+  .flutes li::after {
+    background: linear-gradient(rgb(0 0 0 / 0.26), rgb(255 255 255 / 0.36) 26%, transparent 60%, rgb(0 0 0 / 0.24));
+  }
+  .flute-name span {
+    top: 50%;
+    bottom: auto;
+    left: 18px;
+    font-size: 26px;
+    transform: none;
+    translate: 0 -50%;
+  }
+  .flutes li[data-open] .flute-name span {
+    top: 20px;
+    left: 18px;
+  }
+  .flute-open > a {
+    top: 11px;
+    right: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flutes li,
+  .flutes li::after,
+  .flute-part,
+  .flutes li[data-open] .flute-name span {
+    animation: none;
+    transition: none;
+  }
+}

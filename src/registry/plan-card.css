@@ -1,0 +1,365 @@
+.forme-plan {
+  --forme-plan-color: #f2be3e;
+  --forme-plan-ink: #17181b;
+  --forme-plan-row: 34px;
+  container-type: inline-size;
+  align-self: center;
+  width: 100%;
+  max-width: 680px;
+  color: #17181b;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.forme-plan-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 140px repeat(var(--forme-plan-count), minmax(0, 1fr));
+  margin: 8px 0;
+  padding: 0 12px 0 20px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 24px 44px -26px rgb(0 0 0 / 0.55);
+}
+.forme-plan :is(ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.forme-plan-side {
+  grid-area: 1 / 1;
+  padding: 24px 8px 16px 0;
+}
+.forme-plan-side li {
+  display: flex;
+  align-items: center;
+  height: var(--forme-plan-row);
+  margin: 0;
+  color: #4c5157;
+  line-height: 1.1;
+}
+.forme-plan-side ul {
+  margin-top: calc(110px - 24px - 38px);
+}
+
+/* One slab marks the picked plan and slides to the next */
+.forme-plan-slab {
+  grid-area: 1 / 2;
+  margin: -8px 0;
+  border-radius: 20px;
+  background: var(--forme-plan-color);
+  box-shadow: 0 14px 24px -14px rgb(0 0 0 / 0.5);
+  transform: translateX(calc(var(--forme-plan-at) * 100%));
+  transition: transform 0.42s cubic-bezier(0.3, 1.15, 0.4, 1);
+}
+.forme-plan-set {
+  position: relative;
+  display: grid;
+  grid-area: 1 / 2 / 2 / -1;
+  grid-template-columns: subgrid;
+}
+.forme-plan-one {
+  position: relative;
+  min-width: 0;
+  padding: 0 16px 16px;
+}
+.forme-plan-one > label {
+  display: block;
+  box-sizing: border-box;
+  height: 110px;
+  padding-top: 18px;
+  cursor: pointer;
+}
+.forme-plan-one > label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+.forme-plan-one:has(> label input:focus-visible) > label::after {
+  outline: 2.5px solid var(--forme-plan-ink);
+  outline-offset: -4px;
+}
+.forme-plan input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.forme-plan-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forme-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 40px;
+}
+.forme-plan small {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.forme-plan-terms {
+  display: block;
+  color: #5c6066;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+[data-on] .forme-plan-terms {
+  color: inherit;
+}
+.forme-plan-roll {
+  display: flex;
+  font-size: min(34px, calc(230px / var(--forme-plan-length)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.forme-plan-digit {
+  height: 40px;
+  overflow: hidden;
+}
+.forme-plan-digit > span {
+  display: block;
+  transform: translateY(calc(var(--forme-plan-digit) * -40px));
+  transition: transform 0.5s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+.forme-plan-digit i {
+  display: block;
+  height: 40px;
+  font-style: normal;
+}
+
+/* Same as the picked plan: quiet. Different: said out loud. */
+.forme-plan dl > div {
+  display: flex;
+  align-items: center;
+  height: var(--forme-plan-row);
+}
+.forme-plan dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.forme-plan dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.forme-plan [data-same] dd {
+  color: #6b7076;
+  font-weight: 400;
+}
+.forme-plan dd svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-plan dd .is-change {
+  width: 9px;
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.55;
+}
+.forme-plan button {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  margin: 10px 0 0;
+  padding: 0 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 13px;
+  background: var(--forme-plan-ink);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    opacity 0.15s 0.12s,
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-plan button:active {
+  transform: scale(0.96);
+}
+.forme-plan button:focus-visible {
+  outline: 2.5px solid var(--forme-plan-ink);
+  outline-offset: 2px;
+}
+.forme-plan small[data-long] {
+  display: none;
+}
+.forme-plan-one:not([data-on]) button {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.forme-plan-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 38px;
+  border-radius: 12px;
+  background: #e6e8ea;
+  font-size: 14px;
+}
+.forme-plan-switch::before {
+  content: "";
+  position: absolute;
+  inset: 3px 50% 3px 3px;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.22);
+  transition: transform 0.3s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+.forme-plan-switch[data-yearly]::before {
+  transform: translateX(100%);
+}
+.forme-plan-switch label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: #4c5157;
+  font-weight: 500;
+  cursor: pointer;
+}
+.forme-plan-switch label:has(:checked) {
+  color: #17181b;
+}
+.forme-plan-switch label:has(:focus-visible) {
+  border-radius: 10px;
+  outline: 2.5px solid #17181b;
+}
+.forme-plan-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Stacked: the picked plan opens, the others fold to a line */
+@container (max-width: 559px) {
+  .forme-plan-card {
+    display: block;
+    margin: 0;
+    padding: 7px;
+  }
+  .forme-plan-side {
+    padding: 0 0 4px;
+  }
+  .forme-plan-side ul,
+  .forme-plan-slab {
+    display: none;
+  }
+  .forme-plan-switch {
+    border-radius: 16px;
+  }
+  .forme-plan-switch::before {
+    border-radius: 13px;
+  }
+  .forme-plan-set {
+    display: block;
+  }
+  .forme-plan-one {
+    padding: 0 14px;
+    border-radius: 16px;
+    transition: background 0.25s;
+  }
+  .forme-plan-one[data-on] {
+    background: var(--forme-plan-color);
+  }
+  .forme-plan-one > label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0;
+  }
+  .forme-plan-one > label::after {
+    border-radius: 16px;
+  }
+  .forme-plan-name {
+    flex: 1;
+  }
+  .forme-plan-terms {
+    display: none;
+  }
+  .forme-plan-roll {
+    font-size: 24px;
+  }
+  .forme-plan small[data-long] {
+    display: inline;
+  }
+  .forme-plan-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.35s cubic-bezier(0.3, 1, 0.4, 1),
+      opacity 0.2s,
+      visibility 0.35s;
+  }
+  [data-on] > .forme-plan-more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+  .forme-plan-more {
+    overflow: hidden;
+  }
+  .forme-plan dl {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .forme-plan dl > div {
+    justify-content: space-between;
+    height: 23px;
+  }
+  .forme-plan dt {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .forme-plan button {
+    margin: 7px 0 11px;
+  }
+  .forme-plan-one:not([data-on]) button {
+    height: 0;
+    margin: 0;
+  }
+}
+@media (pointer: coarse) {
+  .forme-plan button,
+  .forme-plan-switch {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-plan *,
+  .forme-plan *::before {
+    transition: none !important;
+  }
+}

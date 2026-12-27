@@ -1,29 +1,85 @@
+@property --forme-skeleton-at {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 .forme-skeleton {
+  --forme-skeleton-band: calc(var(--forme-skeleton-room, 320px) * 0.7);
   display: block;
-  background: linear-gradient(
-      100deg,
-      transparent 30%,
-      color-mix(in srgb, currentColor 10%, transparent) 50%,
-      transparent 70%
-    )
-    0 0 / 250% 100%,
+  box-sizing: border-box;
+  max-width: 100%;
+  background:
+    linear-gradient(100deg, transparent, color-mix(in srgb, currentColor 11%, transparent) 50%, transparent)
+      calc(var(--forme-skeleton-at) * (var(--forme-skeleton-room, 320px) + var(--forme-skeleton-band)) - var(--forme-skeleton-band) - var(--forme-skeleton-x, 0px)) 0 / var(--forme-skeleton-band) 100% no-repeat,
     color-mix(in srgb, currentColor 9%, transparent);
-  animation: forme-skeleton 1.6s ease-in-out infinite;
+  animation: forme-skeleton-light 1.9s cubic-bezier(0.4, 0.1, 0.6, 0.9) infinite;
 }
 .forme-skeleton-group {
+  position: relative;
+  min-width: 0;
+}
+.forme-skeleton-blocks {
   display: grid;
   gap: 10px;
+  animation:
+    forme-skeleton-light 1.9s cubic-bezier(0.4, 0.1, 0.6, 0.9) infinite,
+    forme-skeleton-show 0.25s var(--forme-skeleton-delay) backwards;
 }
-@keyframes forme-skeleton {
+/* In a group there is one clock, kept by the group. */
+.forme-skeleton-blocks .forme-skeleton {
+  animation: none;
+}
+/* The light makes one last pass: blocks in front of it, the real thing behind. */
+.forme-skeleton-ready[data-uncover],
+.forme-skeleton-blocks[data-leaving] {
+  -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%) 100% 0 / 260% 100% no-repeat;
+  mask: linear-gradient(100deg, #000 40%, transparent 60%) 100% 0 / 260% 100% no-repeat;
+}
+.forme-skeleton-ready[data-uncover] {
+  animation: forme-skeleton-uncover 0.7s cubic-bezier(0.4, 0.1, 0.3, 1) both;
+}
+.forme-skeleton-blocks[data-leaving] {
+  position: absolute;
+  inset: 0 0 auto;
+  -webkit-mask-image: linear-gradient(100deg, transparent 40%, #000 60%);
+  mask-image: linear-gradient(100deg, transparent 40%, #000 60%);
+  pointer-events: none;
+  animation: forme-skeleton-uncover 0.7s cubic-bezier(0.4, 0.1, 0.3, 1) both;
+}
+@keyframes forme-skeleton-light {
   from {
-    background-position: 125% 0, 0 0;
+    --forme-skeleton-at: 0;
   }
   to {
-    background-position: -125% 0, 0 0;
+    --forme-skeleton-at: 1;
+  }
+}
+@keyframes forme-skeleton-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes forme-skeleton-uncover {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-skeleton {
+  .forme-skeleton,
+  .forme-skeleton-blocks,
+  .forme-skeleton-ready[data-uncover] {
     animation: none;
+  }
+  .forme-skeleton-ready[data-uncover] {
+    -webkit-mask: none;
+    mask: none;
+  }
+  .forme-skeleton-blocks[data-leaving] {
+    display: none;
   }
 }

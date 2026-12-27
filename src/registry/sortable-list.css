@@ -15,6 +15,7 @@
   position: relative;
   display: flex;
   align-items: center;
+  margin: 0;
   border-radius: 14px;
   background: #ffffff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
@@ -22,22 +23,34 @@
   font-size: 16px;
   font-weight: 500;
 }
-.forme-sort [data-dragging] li {
+.forme-sort li {
+  transition:
+    rotate 0.25s cubic-bezier(0.3, 1.4, 0.5, 1),
+    scale 0.25s cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 0.25s;
+}
+.forme-sort [data-dragging] li:not([data-held]) {
   transition: transform 0.28s cubic-bezier(0.3, 1.2, 0.5, 1);
 }
 .forme-sort [data-dragging] li[data-held] {
   z-index: 2;
   box-shadow: 0 20px 28px -14px rgb(0 0 0 / 0.5);
-  transition: box-shadow 0.2s;
+  rotate: -1.2deg;
+  scale: 1.03;
 }
 .forme-sort li > div {
   flex: 1;
   min-width: 0;
-  padding-right: 16px;
+  padding: 8px 16px 8px 0;
+  overflow-wrap: anywhere;
 }
 .forme-sort button {
   display: grid;
+  flex: none;
   place-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
   width: 46px;
   height: 52px;
   padding: 0;
@@ -72,7 +85,8 @@
   clip: rect(0 0 0 0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-sort [data-dragging] li {
+  .forme-sort li,
+  .forme-sort [data-dragging] li:not([data-held]) {
     transition: none;
   }
 }

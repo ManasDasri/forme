@@ -17,34 +17,45 @@
 }
 .forme-stars > div {
   display: flex;
+  max-width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .forme-stars label {
   position: relative;
+  flex: 0 1 50px;
+  box-sizing: border-box;
+  min-width: 0;
   padding: 3px;
   cursor: pointer;
 }
 .forme-stars input {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
   opacity: 0;
   cursor: inherit;
 }
 .forme-stars svg {
   display: block;
-  width: 44px;
+  width: 100%;
+  height: auto;
   fill: color-mix(in srgb, currentColor 14%, transparent);
   transition:
     transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1),
     fill 0.15s;
-  transition-delay: calc((var(--forme-stars-i) - 1) * 28ms);
+  transition-delay: calc(var(--forme-stars-i) * 32ms);
 }
 .forme-stars [data-on] svg {
   fill: var(--forme-stars-color);
   transform: scale(1.06) rotate(-4deg);
 }
-.forme-stars label:active svg {
+.forme-stars div:not([data-sliding]) > label:active svg {
   transform: scale(0.85);
+  transition-delay: 0s;
 }
 .forme-stars label:has(:focus-visible) {
   border-radius: 10px;

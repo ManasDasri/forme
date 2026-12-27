@@ -1,6 +1,11 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { catalog, type Ink } from "./catalog";
 import { fields, glyph, objects, type DemoProps } from "./demos";
+import { figures } from "./parts/figures";
+import { forms } from "./parts/forms";
+import { messages } from "./parts/messages";
+import { overlays } from "./parts/overlays";
+import "./parts/everyday.css";
 import { DitherShader } from "./registry/dither-shader";
 import { HorizonShader } from "./registry/horizon-shader";
 import { AuroraShader } from "./registry/aurora-shader";
@@ -37,27 +42,106 @@ const dockIcons = {
   Calendar: glyph("M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm-1 5h16M8 3v4m8-4v4"),
   Settings: glyph("M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7-3 2-1-1-3-2 .5-1.5-1.5L17 5l-3-1-1 2h-2L10 4 7 5l.5 2L6 8.5 4 8l-1 3 2 1v0l-2 1 1 3 2-.5 1.5 1.5L7 19l3 1 1-2h2l1 2 3-1-.5-2 1.5-1.5 2 .5 1-3z"),
 };
-const live: Record<string, (p: DemoProps) => ReactNode> = {
-  "mesh-gradient-shader": (p) => <MeshGradientShader speed={p.speed} />,
-  "light-rays-shader": (p) => <LightRaysShader color={p.color} speed={p.speed} />,
-  skeleton: () => (
+/** Waits, shows the real thing, and starts over, so the hand-over is easy to see. */
+function Loading() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setReady(!ready), ready ? 4200 : 2600);
+    return () => clearTimeout(timer);
+  }, [ready]);
+  return (
     <div className="specimen">
-      <div className="specimen-card skeleton-card">
-        <SkeletonGroup label="Loading profile">
-          <div className="skeleton-head">
-            <Skeleton width={44} height={44} radius="50%" />
-            <div className="skeleton-lines">
-              <Skeleton width="55%" height={13} />
-              <Skeleton width="35%" height={11} />
-            </div>
-          </div>
-          <Skeleton height={84} radius={12} />
-          <Skeleton width="92%" />
-          <Skeleton width="78%" />
+      <div className="demo-profile">
+        <SkeletonGroup
+          label="Loading profile"
+          delay={0}
+          ready={
+            ready && (
+              <>
+                <header>
+                  <img src="/images/art/orchard.webp" alt="" />
+                  <p>
+                    <strong>Ngozi Adeyemi</strong>
+                    <span>Printmaker, Porto</span>
+                  </p>
+                </header>
+                <img src="/images/art/tide.webp" alt="A print of a wave at dusk" />
+                <p>Low Tide, four-colour linocut. Edition of forty, nine left.</p>
+              </>
+            )
+          }
+        >
+          <header>
+            <Skeleton width={48} height={48} radius="50%" />
+            <p>
+              <Skeleton width={132} height={15} />
+              <Skeleton width={104} height={13} />
+            </p>
+          </header>
+          <Skeleton height={112} radius={14} />
+          <p>
+            <Skeleton width="96%" />
+            <Skeleton width="58%" />
+          </p>
         </SkeletonGroup>
       </div>
     </div>
-  ),
+  );
+}
+
+const jobs = ["Reading 48 receipts", "Matching trips", "Adding up the taxis", "Report ready"];
+function Working({ title }: { title?: string }) {
+  const [i, setI] = useState(0);
+  const last = !title && i === jobs.length - 1;
+  useEffect(() => {
+    if (title) return;
+    const timer = setTimeout(() => setI((i + 1) % jobs.length), last ? 2600 : 3000);
+    return () => clearTimeout(timer);
+  }, [i, last, title]);
+  return (
+    <div className="specimen specimen-large">
+      <ShimmerText done={last}>{title || jobs[i]}</ShimmerText>
+    </div>
+  );
+}
+
+/** A till that keeps taking money, so the wheels have something to do. */
+function Totals() {
+  const [orders, setOrders] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setOrders((n) => (n + 1) % 40), 2600);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <div className="specimen">
+      <div className="stats">
+        <div>
+          <strong>
+            <NumberTicker value={12480 + orders * 37} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} />
+          </strong>
+          <span className="stat-label">Taken today</span>
+        </div>
+        <div>
+          <strong>
+            <NumberTicker value={318 + orders} />
+          </strong>
+          <span className="stat-label">Orders</span>
+        </div>
+        <div>
+          <strong>
+            <NumberTicker value={0.984} format={{ style: "percent", minimumFractionDigits: 1 }} />
+          </strong>
+          <span className="stat-label">On time</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const live: Record<string, (p: DemoProps) => ReactNode> = {
+  "mesh-gradient-shader": (p) => <MeshGradientShader speed={p.speed} />,
+  "light-rays-shader": (p) => <LightRaysShader color={p.color} speed={p.speed} />,
+  skeleton: () => <Loading />,
   dock: () => (
     <div className="specimen dock-specimen">
       <Dock
@@ -71,35 +155,31 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
     </div>
   ),
   "glass-nav": () => (
-    <div className="glass-specimen">
-      <span className="glass-blob glass-blob-a" aria-hidden="true" />
-      <span className="glass-blob glass-blob-b" aria-hidden="true" />
-      <p className="glass-backdrop-text" aria-hidden="true">
-        Glass that bends
-        <br />
-        what's behind it
-      </p>
+    <div className="demo-glass">
+      {/* Scrolls under the bar, so there is always something for the glass to bend. */}
+      <div className="demo-glass-page" tabIndex={0} role="region" aria-label="Sample page">
+        <img src="/images/landscape.jpg" alt="A boathouse on a mountain lake" />
+        <h3>Nine cabins, one lake, no signal</h3>
+        <p>Scroll the page. The bar bends whatever passes under its edge.</p>
+        <img src="/images/architecture.jpg" alt="A stepped glass building viewed from below" />
+        <img src="/images/interior.jpg" alt="A bright living room with sculptural furniture" />
+      </div>
       <GlassNav
         brand={
           <a href="#" onClick={(e) => e.preventDefault()}>
-            <span className="glass-logo" aria-hidden="true" /> Halo Studio
+            Halo Cabins
           </a>
         }
         links={[
-          { label: "Services", href: "#services" },
-          { label: "Process", href: "#process", active: true },
-          { label: "Lab", href: "#lab" },
-          { label: "Pricing", href: "#pricing" },
+          { label: "Cabins", href: "#cabins" },
+          { label: "The lake", href: "#lake", active: true },
+          { label: "Seasons", href: "#seasons" },
+          { label: "Getting here", href: "#travel" },
         ]}
         actions={
-          <>
-            <button type="button" aria-label="Open command menu" onClick={() => toast("Command menu", { description: "Wire this to your own palette." })}>
-              ⌘K
-            </button>
-            <a href="#start" data-primary onClick={(e) => e.preventDefault()}>
-              Start a project
-            </a>
-          </>
+          <a href="#book" data-primary onClick={(e) => e.preventDefault()}>
+            Book a stay
+          </a>
         }
       />
     </div>
@@ -161,16 +241,21 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
   ),
   tooltip: () => (
     <div className="specimen">
-      <div className="row">
-        <Tooltip content="Copy link to this page">
-          <button className="btn btn-secondary">Share</button>
-        </Tooltip>
-        <Tooltip content="Saved drafts stay for 30 days" side="bottom">
-          <button className="btn btn-secondary">Drafts</button>
-        </Tooltip>
-        <Tooltip content="Archive (E)">
-          <button className="btn btn-secondary">Archive</button>
-        </Tooltip>
+      <div className="demo-tools">
+        {(
+          [
+            ["Reply", "R", "M9 7 4 12l5 5M4 12h9a6 6 0 0 1 6 6v1"],
+            ["Archive", "E", "M4 5h16v4H4zM5.500 9v10h13V9M10 13h4"],
+            ["Remind me on Monday", "H", "M12 20.500a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15ZM12 9v4.200l2.700 1.800M4.500 5.500 7 3.500M19.500 5.500 17 3.500"],
+            ["Delete", "#", "M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.300 10.500v5.500M13.700 10.500v5.500"],
+          ] as const
+        ).map(([name, key, icon]) => (
+          <Tooltip key={name} content={name} shortcut={key}>
+            <button type="button" aria-label={name}>
+              {glyph(icon)}
+            </button>
+          </Tooltip>
+        ))}
       </div>
     </div>
   ),
@@ -179,33 +264,13 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
       <TextReveal as="h3" className="reveal-specimen" text={p.title || "We build tools for people who sweat the details, and it shows in every one of them."} />
     </div>
   ),
-  "number-ticker": () => (
-    <div className="specimen">
-      <div className="stats">
-        <div>
-          <strong>
-            <NumberTicker value={12480} format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }} />
-          </strong>
-          <span className="stat-label">Monthly revenue</span>
-        </div>
-        <div>
-          <strong>
-            <NumberTicker value={0.9987} format={{ style: "percent", minimumFractionDigits: 2 }} />
-          </strong>
-          <span className="stat-label">Uptime</span>
-        </div>
-        <div>
-          <strong>
-            <NumberTicker value={1240000} format={{ notation: "compact", maximumFractionDigits: 1 }} />
-          </strong>
-          <span className="stat-label">Requests</span>
-        </div>
-      </div>
-    </div>
-  ),
+  "number-ticker": () => <Totals />,
   "otp-input": () => (
     <div className="specimen">
-      <OtpInput onComplete={(code) => toast("Code entered", { description: `${code}. Wire onComplete to your check.`, tone: "success" })} />
+      <OtpInput
+        errorText="That code did not match. Try 246810"
+        onComplete={(code) => code === "246810" && toast("Code accepted", { description: "Return false from onComplete to refuse a code.", tone: "success" })}
+      />
     </div>
   ),
   "copy-button": () => (
@@ -220,25 +285,32 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
     <div className="specimen">
       <div className="specimen-wide">
         <Accordion
-          defaultOpen={["free"]}
+          defaultOpen={["clay"]}
           items={[
-            { id: "free", title: "Is everything really free?", content: "Yes. Every component installs with its full source, and nothing phones home." },
-            { id: "frameworks", title: "Which frameworks does it work with?", content: "Any React app. It has been installed and tested in Next.js and Vite projects." },
-            { id: "themes", title: "Will it match my site?", content: "Components like this one draw from your text color, so they follow light and dark pages." },
-            { id: "a11y", title: "What about accessibility?", content: "Real buttons, labelled regions, and closed panels that keyboard focus skips." },
+            { id: "clay", title: "Do I need to bring anything?", content: "Clothes you don't love. Clay, tools, and tea are here." },
+            { id: "fire", title: "When can I collect my pots?", content: "Three weeks later. Glazing and two firings can't be hurried." },
+            { id: "crack", title: "What if mine cracks?", content: "It happens to one in ten. Come back and throw another, free." },
           ]}
         />
       </div>
     </div>
   ),
   marquee: () => (
-    <div className="specimen">
-      <div className="specimen-wide" style={{ width: "100%" }}>
-        <Marquee label="Teams using the product" duration={28}>
-          {["Northwind", "Lumen", "Halcyon", "Parallax", "Quill & Co", "Meridian", "Arcadia", "Foundry"].map((name) => (
-            <span key={name} className="wordmark-chip">
-              {name}
-            </span>
+    <div className="specimen" style={{ paddingInline: 0 }}>
+      <div style={{ width: "100%", minWidth: 0 }}>
+        <Marquee label="Prints on the wall this month" duration={36}>
+          {[
+            ["tide", "Low Tide"],
+            ["cactus", "Desert Radio"],
+            ["orchard", "Half a Pear"],
+            ["night-bus", "Night Bus"],
+            ["hare", "Moon Hare"],
+            ["swimmer", "Lane Four"],
+          ].map(([file, title]) => (
+            <figure key={file} style={{ width: 184, margin: 0 }}>
+              <img src={`/images/art/${file}.webp`} alt="" style={{ display: "block", width: 184, height: 220, borderRadius: 10, objectFit: "cover" }} />
+              <figcaption style={{ marginTop: 10, fontSize: 16, fontWeight: 550 }}>{title}</figcaption>
+            </figure>
           ))}
         </Marquee>
       </div>
@@ -246,7 +318,7 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
   ),
   "image-compare": () => (
     <div className="specimen">
-      <div className="specimen-wide">
+      <div style={{ width: "min(480px, 100%)" }}>
         <ImageCompare
           before="/images/landscape-raw.jpg"
           beforeAlt="Mountains reflected in a lake, as shot: flat and grey"
@@ -270,7 +342,9 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
   "word-rotator": () => (
     <div className="specimen">
       <h3 className="rotator-specimen">
-        Build interfaces <WordRotator words={["faster", "together", "that feel alive the moment they load", "people remember"]} />
+        Dinner will be
+        <br />
+        <WordRotator words={["at seven", "nearly ready", "a little late", "takeaway"]} />
       </h3>
     </div>
   ),
@@ -298,11 +372,7 @@ const live: Record<string, (p: DemoProps) => ReactNode> = {
       <SignalSlider label="Output level" defaultValue={62} color={p.color} format={(v) => `${v}%`} />
     </div>
   ),
-  "shimmer-text": (p) => (
-    <div className="specimen specimen-large">
-      <ShimmerText>{p.title || "Generating your report"}</ShimmerText>
-    </div>
-  ),
+  "shimmer-text": (p) => <Working title={p.title} />,
   "radar-sweep": (p) => <RadarSweep color={p.color} speed={p.speed} />,
   oscilloscope: (p) => <Oscilloscope color={p.color} speed={p.speed} />,
 
@@ -329,7 +399,7 @@ export function Demo({
   ink?: Ink;
 }) {
   const item = catalog.find((c) => c.slug === slug)!;
-  const render = live[slug] ?? fields[slug] ?? objects[slug];
+  const render = live[slug] ?? { ...fields, ...objects, ...forms, ...overlays, ...messages, ...figures }[slug];
   const surface = ink ?? item.ink;
   return (
     <div className="stage" data-ink={surface} data-small={small.has(slug) || undefined}>

@@ -1,0 +1,296 @@
+.forme-times {
+  --forme-times-color: #2b3fd0;
+  --forme-times-done: #1f7a50;
+  --forme-times-ink: #17181b;
+  position: relative;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 16px;
+  line-height: 20px;
+  text-align: left;
+}
+.forme-times * {
+  box-sizing: border-box;
+}
+.forme-times-card {
+  padding: 14px;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(23 24 27 / 0.06),
+    0 24px 44px -26px rgb(0 0 0 / 0.55);
+  color: #17181b;
+}
+.forme-times-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 14px;
+  padding: 2px 2px 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.forme-times-head span + span {
+  color: #5c6066;
+  font-size: 14px;
+  font-weight: 500;
+}
+.forme-times-head [data-problem] {
+  color: #c0331c !important;
+  font-weight: 600 !important;
+}
+.forme-times button {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.forme-times-days {
+  --forme-times-gap: 4px;
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(58px, 1fr);
+  grid-auto-flow: column;
+  gap: var(--forme-times-gap);
+  margin: 0 -14px;
+  padding: 5px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.forme-times-days button {
+  position: relative;
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  height: 72px;
+  border-radius: 16px;
+  transition: color 0.2s;
+}
+.forme-times-days span,
+.forme-times-days small {
+  color: #5c6066;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  transition: color 0.2s;
+}
+.forme-times-days strong {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.forme-times-days [aria-disabled] {
+  cursor: not-allowed;
+}
+.forme-times-days [aria-disabled] strong {
+  color: #8b8f96;
+  font-weight: 500;
+}
+.forme-times-days [aria-selected="true"],
+.forme-times-days [aria-selected="true"] :is(span, small) {
+  color: #ffffff;
+}
+.forme-times-mark {
+  grid-area: 1 / 1;
+  border-radius: 16px;
+  background: var(--forme-times-ink);
+  transform: translateX(calc(var(--forme-times-day) * (100% + var(--forme-times-gap))));
+  transition: transform 0.34s cubic-bezier(0.25, 1.1, 0.4, 1);
+}
+.forme-times-days button:first-of-type {
+  grid-column: 1;
+}
+.forme-times-days button:focus-visible,
+.forme-times-slot:focus-visible {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4.5px var(--forme-times-color);
+}
+/* Every day is laid out in the same cell, so the card keeps one height whichever day is showing. */
+.forme-times-panels {
+  display: grid;
+  margin-top: 10px;
+}
+.forme-times-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  transition:
+    opacity 0.2s 0.05s,
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+/* The old day is gone before the new one is readable, so the two never tangle. */
+.forme-times-panel[data-side] {
+  transition:
+    opacity 0.08s,
+    transform 0s 0.08s,
+    visibility 0s 0.08s;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(18px);
+}
+.forme-times-panel[data-side="before"] {
+  transform: translateX(-18px);
+}
+.forme-times-part {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.forme-times-part > span {
+  grid-column: 1 / -1;
+  align-self: center;
+  padding-left: 2px;
+  color: #5c6066;
+  font-size: 14px;
+  font-weight: 500;
+}
+.forme-times .forme-times-slot {
+  position: relative;
+  display: grid;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #eceeef;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    background 0.22s,
+    color 0.22s,
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-times-slot:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.forme-times .forme-times-slot:disabled {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px #e9ebed;
+  color: #8b8f96;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.forme-times-slot span {
+  grid-area: 1 / 1;
+  place-self: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    transform 0.3s cubic-bezier(0.25, 1.1, 0.4, 1),
+    opacity 0.18s;
+}
+.forme-times-slot span + span {
+  font-size: 15px;
+  font-weight: 650;
+  opacity: 0;
+  transform: translateY(26px);
+}
+.forme-times .forme-times-slot[data-state] {
+  background: var(--forme-times-color);
+  color: #ffffff;
+}
+.forme-times .forme-times-slot[data-state="done"] {
+  background: var(--forme-times-done);
+}
+.forme-times-slot[data-state] span {
+  transform: translateY(-10px) scale(0.82);
+}
+.forme-times-slot[data-state] span + span {
+  opacity: 1;
+  transform: translateY(7px);
+}
+.forme-times-slot[data-state="busy"] {
+  cursor: progress;
+}
+.forme-times-slot[data-state="busy"] span + span {
+  animation: forme-times-wait 0.7s ease-in-out infinite alternate;
+}
+@media (hover: hover) {
+  .forme-times .forme-times-slot:hover:not(:disabled, [data-state]) {
+    background: #dfe2e4;
+  }
+  .forme-times-days button:hover:not([aria-disabled], [aria-selected="true"]) {
+    background: #eceeef;
+  }
+}
+.forme-times[data-roomy] .forme-times-part {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container (min-width: 280px) and (max-width: 559px) {
+  .forme-times-part {
+    grid-template-columns: 1.12fr repeat(3, minmax(0, 1fr));
+  }
+  .forme-times-part > span {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: start;
+    font-size: 13px;
+    line-height: 46px;
+  }
+  .forme-times-part > button:nth-of-type(3n + 1) {
+    grid-column: 2;
+  }
+  .forme-times[data-roomy] .forme-times-part {
+    grid-template-columns: 0.9fr repeat(2, minmax(0, 1fr));
+  }
+  .forme-times[data-roomy] .forme-times-part > button:nth-of-type(n) {
+    grid-column: auto;
+  }
+  .forme-times[data-roomy] .forme-times-part > button:nth-of-type(2n + 1) {
+    grid-column: 2;
+  }
+  .forme-times-slot span + span {
+    font-size: 14px;
+  }
+}
+@container (min-width: 560px) {
+  .forme-times-card {
+    padding: 18px;
+  }
+  .forme-times-days {
+    margin: 0 -18px;
+    padding: 5px 18px;
+  }
+  .forme-times-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .forme-times-part {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+}
+.forme-times-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@keyframes forme-times-wait {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-times *,
+  .forme-times .forme-times-slot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

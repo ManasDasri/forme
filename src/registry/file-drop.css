@@ -1,113 +1,231 @@
 .forme-drop {
-  --forme-drop-color: #3f86d8;
-  position: relative;
-  display: grid;
-  justify-items: center;
+  --forme-drop-color: #f2be3e;
+  --forme-drop-accent: #2b3fd0;
+  display: flex;
+  flex-direction: column;
   align-self: center;
   box-sizing: border-box;
   width: 100%;
   max-width: 340px;
-  padding: 34px 20px 26px;
-  border-radius: 24px;
-  outline: 2px dashed color-mix(in srgb, currentColor 30%, transparent);
-  outline-offset: -2px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 24px 44px -26px rgb(0 0 0 / 0.55);
+  color: #17181b;
+  font-size: 15px;
+}
+.forme-drop label {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 40px 20px 22px;
+  border-radius: 26px;
   text-align: center;
   cursor: pointer;
+}
+.forme-drop label::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 2.5px solid var(--forme-drop-accent);
+  border-radius: 20px;
+  opacity: 0;
+  transform: scale(0.96);
   transition:
-    outline-color 0.2s,
-    background 0.2s;
+    opacity 0.15s,
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  pointer-events: none;
 }
-.forme-drop:hover,
-.forme-drop[data-over] {
-  outline-color: currentColor;
-}
-.forme-drop[data-over] {
-  background: color-mix(in srgb, currentColor 7%, transparent);
-}
-.forme-drop:has(:focus-visible) {
-  outline: 3px solid currentColor;
+.forme-drop[data-over] label::after,
+.forme-drop label:has(:focus-visible)::after {
+  opacity: 1;
+  transform: none;
 }
 .forme-drop input {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   height: 100%;
+  margin: 0;
   opacity: 0;
   cursor: inherit;
 }
 .forme-drop-folder {
   position: relative;
-  width: 116px;
-  height: 88px;
-  margin-bottom: 20px;
-  perspective: 500px;
+  width: 132px;
+  height: 92px;
+  margin-bottom: 18px;
+  perspective: 520px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.forme-drop[data-over] .forme-drop-folder {
+  transform: scale(1.08);
 }
 .forme-drop-back,
 .forme-drop-front {
   position: absolute;
-  inset: 8px 0 0;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--forme-drop-color), #000 22%);
+  inset: 0;
+  border-radius: 4px 12px 12px;
+  background: color-mix(in srgb, var(--forme-drop-color), #000 20%);
 }
 .forme-drop-back::before {
   content: "";
   position: absolute;
-  bottom: calc(100% - 10px);
+  bottom: calc(100% - 1px);
   left: 0;
-  width: 46px;
-  height: 18px;
-  border-radius: 8px 8px 0 0;
+  width: 58px;
+  height: 13px;
+  border-radius: 9px 0 0;
   background: inherit;
+  clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%);
 }
 .forme-drop-front {
-  inset: 22px 0 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--forme-drop-color), #fff 16%), var(--forme-drop-color));
+  top: 20px;
+  border-radius: 9px 9px 12px 12px;
+  background: linear-gradient(color-mix(in srgb, var(--forme-drop-color), #fff 22%), var(--forme-drop-color));
+  box-shadow: 0 -2px 8px rgb(0 0 0 / 0.14);
   transform-origin: bottom;
   transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-.forme-drop:hover .forme-drop-front {
-  transform: rotateX(-18deg);
 }
 .forme-drop[data-over] .forme-drop-front {
   transform: rotateX(-46deg);
 }
+@media (hover: hover) {
+  .forme-drop label:hover .forme-drop-front {
+    transform: rotateX(-18deg);
+  }
+  .forme-drop[data-over] label:hover .forme-drop-front {
+    transform: rotateX(-46deg);
+  }
+}
 .forme-drop-page {
   position: absolute;
-  bottom: 6px;
-  left: 16px;
-  width: 84px;
-  height: 70px;
+  bottom: 8px;
+  left: 34px;
+  box-sizing: border-box;
+  width: 64px;
+  height: 84px;
+  padding: 7px 0;
   border-radius: 5px;
-  background: repeating-linear-gradient(#fff 0 7px, #d9dee4 7px 9px) 10px 12px / 64px 40px no-repeat #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1),
-    opacity 0.2s;
-  transition-delay: calc(var(--forme-drop-i) * 40ms);
+  background: #ffffff center / cover;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.2), 0 2px 6px rgb(0 0 0 / 0.2);
+  color: #3c4046;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.1;
+  text-align: center;
+  transform: translate(calc(var(--forme-drop-turn) * 25px), -12px) rotate(calc(var(--forme-drop-turn) * 9deg));
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  animation: forme-drop-in 0.5s cubic-bezier(0.3, 1.15, 0.5, 1) calc(var(--forme-drop-i) * 60ms) backwards;
 }
 .forme-drop[data-over] .forme-drop-page {
-  opacity: 1;
-  transform: translateY(calc(-14px - var(--forme-drop-i) * -7px)) rotate(calc((var(--forme-drop-i) - 1) * 9deg));
-}
-.forme-drop[data-full] .forme-drop-page {
-  opacity: 1;
-  transform: translateY(-6px) rotate(calc((var(--forme-drop-i) - 1) * 4deg));
+  transform: translate(calc(var(--forme-drop-turn) * 32px), -20px) rotate(calc(var(--forme-drop-turn) * 13deg));
 }
 .forme-drop strong {
-  font-size: 18px;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 19px;
   font-weight: 600;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
 }
 .forme-drop-hint {
   max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #5c6066;
+}
+.forme-drop-hint[data-refused] {
+  color: #b52c15;
+  font-weight: 500;
+}
+.forme-drop ul {
+  flex: 0 1 auto;
+  min-height: 50px;
+  max-height: 138px;
+  margin: 0;
+  padding: 0 6px 6px 22px;
+  overflow: auto;
+  list-style: none;
+}
+.forme-drop li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  flex: none;
+  height: 44px;
+  margin: 0;
   overflow: hidden;
-  font-size: 15px;
+  box-shadow: inset 0 1px #e4e7e8;
+  animation: forme-drop-row 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.forme-drop li span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
   text-overflow: ellipsis;
-  opacity: 0.75;
+  white-space: nowrap;
+}
+.forme-drop small {
+  color: #5c6066;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.forme-drop button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #5c6066;
+  cursor: pointer;
+}
+.forme-drop button:hover {
+  color: #17181b;
+}
+.forme-drop button:focus-visible {
+  outline: 2.5px solid var(--forme-drop-accent);
+  outline-offset: -6px;
+}
+.forme-drop svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@keyframes forme-drop-row {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+}
+@keyframes forme-drop-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--forme-drop-turn) * 14px), -74px) rotate(calc(var(--forme-drop-turn) * -8deg));
+  }
+  40% {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-drop * {
+  .forme-drop *,
+  .forme-drop label::after {
     transition: none !important;
+    animation: none !important;
   }
 }

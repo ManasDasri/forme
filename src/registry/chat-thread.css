@@ -1,0 +1,395 @@
+.forme-chat {
+  --forme-chat-me: var(--forme-chat-color, #2b3fd0);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  width: 100%;
+  max-width: 420px;
+  height: var(--forme-chat-height, 560px);
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 26px 44px -26px rgb(0 0 0 / 0.5);
+  color: #17181b;
+  font-size: 16px;
+  line-height: 22px;
+  overflow: hidden;
+}
+.forme-chat *,
+.forme-chat {
+  box-sizing: border-box;
+}
+.forme-chat > header {
+  flex: none;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e6e8ea;
+}
+.forme-chat-view {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 6px 14px 10px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cfd3d6 transparent;
+  outline: 0;
+}
+.forme-chat-view:focus-visible {
+  box-shadow: inset 0 0 0 2.5px var(--forme-chat-me);
+}
+/* A short conversation sits at the bottom, where the next message will be. */
+.forme-chat ol {
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.forme-chat li {
+  --forme-chat-join: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding-top: 14px;
+}
+.forme-chat li[data-joins] {
+  --forme-chat-join: 6px;
+  padding-top: 3px;
+}
+.forme-chat li[data-mine] {
+  align-items: flex-end;
+}
+.forme-chat h3 {
+  align-self: center;
+  margin: 4px 0 12px;
+  color: #5c6167;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 18px;
+}
+.forme-chat p {
+  position: relative;
+  max-width: 84%;
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: var(--forme-chat-join) 20px 20px 6px;
+  background: var(--forme-chat-them, #eceeef);
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+  white-space: pre-wrap;
+  transition:
+    border-radius 0.25s,
+    background 0.25s,
+    box-shadow 0.25s,
+    color 0.25s;
+}
+.forme-chat li[data-last] p,
+.forme-chat li[data-typing] p {
+  border-radius: var(--forme-chat-join) 20px 20px 20px;
+}
+.forme-chat li[data-mine] p {
+  border-radius: 20px var(--forme-chat-join) 6px 20px;
+  background: var(--forme-chat-me);
+  color: #fff;
+}
+.forme-chat li[data-mine][data-last] p {
+  border-radius: 20px var(--forme-chat-join) 20px 20px;
+}
+.forme-chat li[data-failed] p {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #d23b22;
+  color: #17181b;
+}
+.forme-chat-name,
+.forme-chat small {
+  color: #5c6167;
+  font-size: 13px;
+  line-height: 18px;
+}
+.forme-chat-name {
+  padding: 0 14px 3px;
+  font-weight: 550;
+}
+.forme-chat small {
+  display: flex;
+  gap: 7px;
+  padding: 4px 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+.forme-chat small b {
+  font-weight: 600;
+  animation: forme-chat-word 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.forme-chat button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.forme-chat button svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-chat li button {
+  position: relative;
+  gap: 5px;
+  margin-top: 3px;
+  padding: 3px 6px;
+  border-radius: 9px;
+  color: #b92c17;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+/* A bigger target than it looks. */
+.forme-chat li button::after {
+  content: "";
+  position: absolute;
+  inset: -9px -4px;
+}
+.forme-chat li button svg {
+  width: 16px;
+  height: 16px;
+}
+.forme-chat li button:hover {
+  background: #fbe9e6;
+}
+.forme-chat li button:active svg {
+  transform: rotate(90deg);
+  transition: transform 0.15s;
+}
+.forme-chat button:focus-visible {
+  outline: 2.5px solid var(--forme-chat-me);
+  outline-offset: 2px;
+}
+.forme-chat-foot {
+  position: relative;
+  flex: none;
+  z-index: 1;
+}
+.forme-chat form {
+  display: flex;
+  align-items: flex-end;
+  margin: 0 10px 10px;
+  padding: 5px;
+  border-radius: 24px;
+  background: #eceeef;
+}
+.forme-chat form:focus-within {
+  box-shadow: 0 0 0 2px var(--forme-chat-me);
+}
+.forme-chat textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 118px;
+  margin: 0;
+  padding: 8px 6px 8px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  outline: 0;
+  field-sizing: content;
+  scrollbar-width: thin;
+}
+.forme-chat textarea::placeholder {
+  color: #5c6167;
+  opacity: 1;
+}
+.forme-chat form button {
+  flex: none;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--forme-chat-me);
+  color: #fff;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background 0.2s,
+    color 0.2s;
+}
+.forme-chat form button[aria-disabled="true"] {
+  background: #dcdfe2;
+  color: #7d838a;
+  cursor: default;
+}
+.forme-chat form button:not([aria-disabled="true"]):active {
+  transform: scale(0.86);
+}
+.forme-chat .forme-chat-jump {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  gap: 6px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 99px;
+  background: #17181b;
+  box-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.5);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 14px;
+  visibility: hidden;
+  transition:
+    translate 0.32s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.18s,
+    visibility 0.18s;
+}
+.forme-chat .forme-chat-jump[data-on] {
+  opacity: 1;
+  translate: -50% 0;
+  visibility: visible;
+}
+.forme-chat-jump svg {
+  width: 18px;
+  height: 18px;
+}
+.forme-chat-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The dots, on their own and then left behind in the message they became. */
+.forme-chat-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 34px;
+  height: 22px;
+  justify-content: center;
+}
+.forme-chat-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7d838a;
+  animation: forme-chat-dot 1.2s infinite ease-in-out;
+}
+.forme-chat-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.forme-chat-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.forme-chat li[data-typing] p {
+  transform-origin: 0 100%;
+  animation: forme-chat-in 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-chat li[data-gone] {
+  animation: forme-chat-out 0.18s forwards;
+}
+.forme-chat li[data-entry="opened"] p {
+  animation: forme-chat-open 0.38s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.forme-chat li[data-entry="opened"] p > .forme-chat-dots {
+  position: absolute;
+  top: 9px;
+  left: 14px;
+  opacity: 0;
+  animation: forme-chat-out 0.16s;
+}
+.forme-chat li[data-entry="opened"] p > .forme-chat-dots + span {
+  animation: forme-chat-show 0.24s 0.1s backwards;
+}
+.forme-chat li[data-entry="came"] p {
+  transform-origin: 0 100%;
+  animation: forme-chat-in 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-chat li[data-entry="sent"] p {
+  transform-origin: 100% 100%;
+  animation: forme-chat-in 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.forme-chat li[data-entry] small {
+  animation: forme-chat-show 0.3s 0.15s backwards;
+}
+@keyframes forme-chat-open {
+  from {
+    clip-path: inset(0 calc(100% - 62px) calc(100% - 40px) 0 round var(--forme-chat-join) 20px 20px 20px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--forme-chat-join) 20px 20px 20px);
+  }
+}
+@keyframes forme-chat-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@keyframes forme-chat-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes forme-chat-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes forme-chat-word {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes forme-chat-dot {
+  0%,
+  55%,
+  100% {
+    transform: none;
+    opacity: 0.55;
+  }
+  25% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+@media (pointer: coarse) {
+  .forme-chat form button {
+    width: 44px;
+    height: 44px;
+  }
+  .forme-chat textarea {
+    padding-block: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-chat * {
+    transition: none !important;
+  }
+  .forme-chat *:not(li[data-gone]) {
+    animation: none !important;
+  }
+}

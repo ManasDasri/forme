@@ -1,3 +1,5 @@
+import { Flutes, Hero } from "./Glass";
+import { Shop } from "./Shop";
 import { useEffect, useState } from "react";
 import { catalog, categories, type Category } from "./catalog";
 import { Demo } from "./Demo";
@@ -5,10 +7,9 @@ import { Toaster } from "./registry/toast";
 import { LibraryBrowser } from "./Library";
 import { SearchDialog } from "./SearchDialog";
 import { DocsPage } from "./Docs";
-import { CopyInstall, Footer, Header, Lazy, Scene, cardHandlers, medianSize, proof, useTheme } from "./ui";
+import { CopyInstall, Footer, Header, Lazy, cardHandlers, medianSize, proof } from "./ui";
 
 export const groups = categories.slice(1).map((name) => ({ name, slug: name.toLowerCase() }));
-const groupInks = ["vermilion", "sky", "maize", "spruce", "blush", "ultramarine", "paper", "plum", "metal", "maize"];
 
 /** One live component locked into the frame. */
 function Block({ slug, area, title, color }: { slug: string; area: string; title?: string; color?: string }) {
@@ -26,31 +27,9 @@ function Block({ slug, area, title, color }: { slug: string; area: string; title
 }
 
 function HomePage() {
-  const night = useTheme() === "dark";
   return (
     <main id="main" tabIndex={-1}>
-      <section className="hero" data-scene={night ? "night" : "day"} aria-label="Introduction">
-        <Scene night={night} />
-        <div className="scene-text frame">
-          <h1>
-            Interface parts <br />
-            that feel good <br />
-            to touch.
-          </h1>
-          <p>
-            {catalog.length} React components with some life in them. Copy the source in with one command, then change whatever
-            you like.
-          </p>
-          <div className="actions">
-            <a className="btn" href="/components/">
-              Browse all {catalog.length}
-            </a>
-            <a className="btn btn-secondary" href="/docs/">
-              Get started
-            </a>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <section className="frame section" aria-labelledby="play-title">
         <header className="section-head">
@@ -74,32 +53,15 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="frame section" aria-labelledby="kinds-title">
+      <Shop />
+
+      <section className="frame section" aria-labelledby="kinds-title" id="kinds">
         <header className="section-head">
           <h2 id="kinds-title">Find the part you need</h2>
+          <a href="/components/">See all {catalog.length} on one wall</a>
         </header>
-        <nav className="kinds" aria-label="Browse by category">
-          {groups.map((g, i) => {
-            const items = catalog.filter((c) => c.category === g.name);
-            return (
-              <a key={g.slug} href={`/collections/${g.slug}/`} data-ink={groupInks[i]}>
-                <strong>{g.name}</strong>
-                <span>
-                  {items
-                    .slice(0, 3)
-                    .map((c) => c.name)
-                    .join(", ")}
-                  {items.length > 3 && ` and ${items.length - 3} more`}
-                </span>
-              </a>
-            );
-          })}
-          <a href="/components/" className="kinds-all">
-            <strong>Everything</strong>
-            <span>All {catalog.length} on one wall</span>
-          </a>
-        </nav>
       </section>
+      <Flutes />
 
       <section className="frame section pair" aria-label="How Forme works">
         <div className="panel" data-ink="coal">
@@ -124,6 +86,7 @@ function HomePage() {
           </p>
         </div>
       </section>
+
     </main>
   );
 }
@@ -217,7 +180,7 @@ export default function App() {
     <>
       <Header over={path === "/"} onSearch={() => setSearch(true)} />
       {page}
-      <Footer />
+      <Footer short={path !== "/"} />
       {search && <SearchDialog close={() => setSearch(false)} />}
       <Toaster />
     </>

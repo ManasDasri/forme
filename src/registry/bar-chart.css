@@ -1,0 +1,258 @@
+.forme-bars {
+  --forme-bars-color: #2b3fd0;
+  --forme-bars-second: color-mix(in srgb, currentColor 38%, transparent);
+  --forme-bars-height: 170px;
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.forme-bars-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+}
+.forme-bars-head > span {
+  flex-basis: 100%;
+  opacity: 0.8;
+}
+.forme-bars strong {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.forme-bars-head b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.forme-bars-plot {
+  position: relative;
+  display: grid;
+  grid-template: var(--forme-bars-height) auto / repeat(var(--forme-bars-count), minmax(0, 1fr));
+  padding-top: 26px;
+  outline: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.forme-bars-plot:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+.forme-bars-item {
+  display: contents;
+}
+.forme-bars-area {
+  position: relative;
+  grid-area: 1 / var(--forme-bars-i);
+  display: flex;
+  gap: 2px;
+  padding: 0 12%;
+}
+
+/* Bars are full length and slide out from behind the zero line, so corners never stretch. */
+.forme-bars-lane {
+  flex: 1;
+  overflow: hidden;
+}
+.forme-bars-lane i {
+  display: block;
+  height: 100%;
+  border-radius: 7px 7px 0 0;
+  background: var(--forme-bars-color);
+}
+.forme-bars-lane + .forme-bars-lane i {
+  background: var(--forme-bars-second);
+}
+.forme-bars-lane {
+  transition: opacity 0.2s;
+}
+.forme-bars-plot[data-at] .forme-bars-item:not([data-on]) .forme-bars-lane {
+  opacity: 0.55;
+}
+.forme-bars-lane i,
+.forme-bars-rider,
+.forme-bars-lines i {
+  transform: translateY(calc(var(--forme-bars-at) * -1));
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.1, 0.4, 1),
+    opacity 0.2s;
+}
+.forme-bars-lane i,
+.forme-bars-rider {
+  animation: forme-bars-grow 0.6s cubic-bezier(0.3, 1.1, 0.4, 1) calc(var(--forme-bars-i) * 25ms) backwards;
+}
+.forme-bars-rider {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.forme-bars-rider[data-edge="start"] {
+  justify-content: flex-start;
+}
+.forme-bars-rider[data-edge="end"] {
+  justify-content: flex-end;
+}
+.forme-bars-rider b {
+  position: absolute;
+  bottom: 100%;
+  padding-bottom: 4px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.forme-bars-plot[data-at] .forme-bars-item:not([data-on]) b {
+  font-weight: 500;
+}
+.forme-bars-name {
+  grid-area: 2 / var(--forme-bars-i);
+  margin-top: 6px;
+  white-space: nowrap;
+  text-align: center;
+  opacity: 0.8;
+}
+.forme-bars-item[data-on] .forme-bars-name {
+  font-weight: 600;
+  opacity: 1;
+}
+.forme-bars-lines {
+  position: relative;
+  grid-area: 1 / 1 / 2 / -1;
+  z-index: 1;
+  border-bottom: 1.5px solid currentColor;
+  pointer-events: none;
+}
+.forme-bars-lines i {
+  position: absolute;
+  inset: 0;
+  border-top: 2px dashed currentColor;
+}
+.forme-bars-lines .is-level {
+  border-top: 1.5px solid currentColor;
+  opacity: 0;
+}
+.forme-bars-lines .is-level[data-on] {
+  opacity: 0.6;
+}
+
+/* Lying down */
+.forme-bars[data-horizontal] .forme-bars-plot {
+  grid-template: none / fit-content(42%) minmax(0, 1fr);
+  grid-auto-rows: 32px;
+  margin-top: 12px;
+  padding: 0;
+}
+.forme-bars[data-horizontal] .forme-bars-area {
+  grid-area: var(--forme-bars-i) / 2;
+  flex-direction: column;
+  margin-right: var(--forme-bars-tag);
+  padding: 4px 0;
+}
+.forme-bars[data-horizontal] .forme-bars-lane i {
+  border-radius: 0 7px 7px 0;
+}
+.forme-bars[data-horizontal] :is(.forme-bars-lane i, .forme-bars-rider, .forme-bars-lines i) {
+  transform: translateX(var(--forme-bars-at));
+}
+.forme-bars[data-horizontal] :is(.forme-bars-lane i, .forme-bars-rider) {
+  animation-name: forme-bars-run;
+}
+.forme-bars[data-horizontal] .forme-bars-rider b {
+  bottom: auto;
+  left: 100%;
+  padding: 0 0 0 8px;
+  line-height: 32px;
+}
+.forme-bars[data-horizontal] .forme-bars-name {
+  grid-area: var(--forme-bars-i) / 1;
+  align-self: center;
+  margin: 0;
+  padding-right: 12px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+.forme-bars[data-horizontal] .forme-bars-lines {
+  grid-area: 1 / 2 / span var(--forme-bars-count) / 3;
+  margin-right: var(--forme-bars-tag);
+  border: 0;
+  border-left: 1.5px solid currentColor;
+}
+.forme-bars[data-horizontal] .forme-bars-lines i {
+  border-top: 0;
+  border-right: 2px dashed currentColor;
+}
+.forme-bars[data-horizontal] .forme-bars-lines .is-level {
+  border-right: 1.5px solid currentColor;
+}
+
+.forme-bars-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.forme-bars-key > span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--forme-bars-color);
+  vertical-align: -1px;
+}
+.forme-bars-key > span + span::before {
+  background: var(--forme-bars-second);
+}
+.forme-bars-key > .is-target::before {
+  width: 20px;
+  height: 0;
+  border-top: 2px dashed currentColor;
+  border-radius: 0;
+  background: none;
+  vertical-align: 4px;
+}
+.forme-bars-key .is-target > span {
+  display: inline-block;
+}
+.forme-bars-key .is-target > span::first-letter {
+  text-transform: uppercase;
+}
+.forme-bars-table {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes forme-bars-grow {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes forme-bars-run {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-bars * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,246 @@
+.forme-combo {
+  --forme-combo-color: #2b3fd0;
+  --forme-combo-glide: #e9ebee;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 340px;
+  font-size: 17px;
+  line-height: 22px;
+  text-align: left;
+}
+.forme-combo * {
+  box-sizing: border-box;
+}
+.forme-combo label {
+  display: block;
+  width: fit-content;
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.forme-combo-box {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1.5px rgb(23 24 27 / 0.12),
+    0 14px 26px -18px rgb(0 0 0 / 0.55);
+  color: #17181b;
+}
+.forme-combo-box:has(input:focus) {
+  outline: 2.5px solid #17181b;
+}
+.forme-combo input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border: 0;
+  border-radius: 17px;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+.forme-combo ::placeholder {
+  color: #6b6f76;
+  opacity: 1;
+}
+.forme-combo svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-combo-glass {
+  margin: 0 17px 0 11px;
+  pointer-events: none;
+}
+.forme-combo button {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.forme-combo-box button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 6px 0 0;
+  padding: 0;
+  border-radius: 12px;
+  background: none;
+  touch-action: manipulation;
+}
+.forme-combo-box button:hover {
+  background: #eceeef;
+}
+.forme-combo button:focus-visible {
+  outline: 2.5px solid #17181b;
+  outline-offset: -3px;
+}
+.forme-combo-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: #17181b;
+  color-scheme: light;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: 50% 0;
+  transition:
+    opacity 0.16s,
+    transform 0.24s cubic-bezier(0.2, 0.9, 0.25, 1),
+    overlay 0.24s allow-discrete,
+    display 0.24s allow-discrete;
+}
+.forme-combo-pop[data-side="above"] {
+  transform: translateY(8px) scale(0.98);
+  transform-origin: 50% 100%;
+}
+.forme-combo-pop:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .forme-combo-pop:popover-open {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  .forme-combo-pop[data-side="above"]:popover-open {
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.forme-combo-panel {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 24px 44px -18px rgb(0 0 0 / 0.5);
+  transition: height 0.24s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.forme-combo-list {
+  position: relative;
+  max-height: 324px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: 0;
+  scrollbar-width: none;
+  scroll-padding: 6px;
+  transition: opacity 0.2s;
+}
+.forme-combo-list:has(> [role="option"]) {
+  padding: 6px;
+}
+.forme-combo-panel[data-busy] .forme-combo-list {
+  opacity: 0.55;
+}
+.forme-combo-glide {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  left: 6px;
+  border-radius: 14px;
+  background: var(--forme-combo-glide);
+  opacity: 0;
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.12s;
+}
+.forme-combo-glide[data-on] {
+  opacity: 1;
+}
+.forme-combo-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.forme-combo-row > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.forme-combo-row[aria-selected="true"] > span {
+  font-weight: 600;
+}
+.forme-combo-row small {
+  color: #5c6066;
+  font-size: 15px;
+}
+.forme-combo b {
+  color: var(--forme-combo-color);
+  font-weight: 700;
+}
+.forme-combo-title {
+  margin: 0;
+  padding: 14px 18px 0;
+  color: #5c6066;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 19px;
+}
+.forme-combo-none {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  margin: 0;
+  padding: 17px 18px 18px;
+  color: #5c6066;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.forme-combo-none strong {
+  color: #17181b;
+  font-size: 17px;
+  font-weight: 600;
+}
+.forme-combo-none button {
+  height: 44px;
+  margin-top: 10px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #17181b;
+  color: #ffffff;
+  font-weight: 600;
+}
+.forme-combo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-combo * {
+    transition: none !important;
+  }
+}

@@ -125,6 +125,7 @@ export function DateRange({
               aria-pressed={same(date, range.start) || same(date, range.end)}
               aria-current={same(date, today) ? "date" : undefined}
               data-inside={inside || undefined}
+              data-edge={(lead + i) % 7 === 0 ? "left" : (lead + i) % 7 === 6 ? "right" : undefined}
               data-low={same(date, low) || undefined}
               data-high={same(date, high) || undefined}
               onPointerEnter={() => setPreview(date)}

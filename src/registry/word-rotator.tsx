@@ -2,11 +2,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import "./word-rotator.css";
 
-const OUT_MS = 380;
+const STRIKE_MS = 420;
+const OUT_MS = 240;
 
 /**
- * Cycles through words or phrases in place. Letters blur out, then the next phrase rises in letter by letter.
+ * A headline that changes its mind: a pen strikes the word out, and a better one is set in its place.
  * Phrases are ordinary text, so long ones wrap, and the box keeps the size of the longest so nothing shifts.
+ * Resting the pointer on it holds the current phrase.
  */
 export function WordRotator({
   words,
@@ -16,46 +18,56 @@ export function WordRotator({
   className = "",
 }: {
   words: string[];
+  /** Milliseconds each phrase stays. */
   interval?: number;
-  /** Optional gradient across each phrase; defaults to the text color. */
+  /** Optional colors blended letter by letter across each phrase; defaults to the text color. */
   from?: string;
   to?: string;
   className?: string;
 }) {
   const [index, setIndex] = useState(0);
-  const [leaving, setLeaving] = useState(false);
+  const [phase, setPhase] = useState<"in" | "struck" | "out">("in");
+  const [live, setLive] = useState(false);
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (words.length < 2 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    let timer = 0,
-      swap = 0;
-    const tick = () => {
-      setLeaving(true);
-      swap = window.setTimeout(() => {
-        setIndex((i) => (i + 1) % words.length);
-        setLeaving(false);
-      }, OUT_MS);
-    };
+    const media = matchMedia("(prefers-reduced-motion:reduce)");
     // Only cycle while on screen.
-    const observer = new IntersectionObserver(([entry]) => {
-      clearInterval(timer);
-      if (entry.isIntersecting) timer = window.setInterval(tick, interval);
-    });
+    const observer = new IntersectionObserver(([entry]) => setLive(entry.isIntersecting && !media.matches));
     observer.observe(root.current!);
-    return () => {
-      observer.disconnect();
-      clearInterval(timer);
-      clearTimeout(swap);
-    };
-  }, [words.length, interval]);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    // Once the pen is down it finishes, so holding never leaves a word half crossed out.
+    if (words.length < 2 || !live || (held && phase === "in")) return;
+    const step = {
+      in: [Math.max(900, interval - STRIKE_MS - OUT_MS), () => setPhase("struck")],
+      struck: [STRIKE_MS, () => setPhase("out")],
+      out: [
+        OUT_MS,
+        () => {
+          setIndex((i) => (i + 1) % words.length);
+          setPhase("in");
+        },
+      ],
+    }[phase] as [number, () => void];
+    const timer = setTimeout(step[1], step[0]);
+    return () => clearTimeout(timer);
+  }, [phase, index, live, held, interval, words.length]);
 
-  const phrase = words[index] ?? "";
+  const phrase = words[index % words.length] ?? "";
   const total = phrase.replace(/\s/g, "").length;
   // Long phrases stagger faster, so every phrase finishes entering in about the same time.
-  const step = Math.min(32, 420 / Math.max(total, 1));
+  const step = Math.min(26, 340 / Math.max(total, 1));
   let n = 0;
   return (
-    <span ref={root} className={`forme-rotator ${leaving ? "is-leaving" : ""} ${className}`}>
+    <span
+      ref={root}
+      className={`forme-rotator ${className}`}
+      data-phase={phase}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+    >
       <span className="forme-rotator-sr">{words.join(", ")}</span>
       {/* Invisible copies share one grid cell, so the box always fits the longest phrase and nothing shifts. */}
       {words.map((w) => (
@@ -71,7 +83,7 @@ export function WordRotator({
               {[...word].map((ch, c) => {
                 const i = n++;
                 const style = {
-                  "--d": `${i * step}ms`,
+                  "--forme-rotator-wait": `${Math.round(i * step)}ms`,
                   ...(from && to ? { color: `color-mix(in oklab, ${from}, ${to} ${total > 1 ? (i / (total - 1)) * 100 : 0}%)` } : {}),
                 } as CSSProperties;
                 return (
@@ -83,6 +95,10 @@ export function WordRotator({
             </span>
           </span>
         ))}
+      </span>
+      {/* A see-through copy on top carries the pen line, so it follows the phrase across line breaks. */}
+      <span key={`pen-${index}`} className="forme-rotator-phrase is-pen" aria-hidden="true">
+        <span>{phrase}</span>
       </span>
     </span>
   );

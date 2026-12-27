@@ -1,6 +1,35 @@
 "use client";
-import { useState } from "react";
+import type { CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./checklist.css";
+
+/** One pen stroke for each line the text wraps to, as long as that line. */
+function Strokes() {
+  const box = useRef<HTMLSpanElement>(null);
+  const [lines, setLines] = useState([1]);
+  useEffect(() => {
+    const text = box.current!.parentElement!;
+    const measure = () => {
+      const range = document.createRange();
+      range.selectNode(text.firstChild!);
+      const whole = text.getBoundingClientRect().width || 1;
+      const next = [...range.getClientRects()].map((r) => Math.min(1, r.width / whole));
+      if (next.length) setLines((old) => (old.join() === next.join() ? old : next));
+    };
+    const watch = new ResizeObserver(measure);
+    watch.observe(text);
+    return () => watch.disconnect();
+  }, []);
+  return (
+    <span ref={box} className="forme-checklist-strokes" aria-hidden="true">
+      {lines.map((length, i) => (
+        <svg key={i} viewBox="0 0 200 26" preserveAspectRatio="none" style={{ width: `calc(${length * 100}% + ${(1 - length) * 10}px)`, "--forme-checklist-line": i } as CSSProperties}>
+          <path pathLength={1} d="M1 14C30 10 52 16 84 12.5S142 14.5 199 11" />
+        </svg>
+      ))}
+    </span>
+  );
+}
 
 /** A to-do list where done items get a proper pen stroke through them. */
 export function Checklist({
@@ -42,9 +71,7 @@ export function Checklist({
           </svg>
           <span>
             {item}
-            <svg className="forme-checklist-stroke" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength={1} d="M1 7C30 3 52 9 84 5.5S142 7.5 199 4" />
-            </svg>
+            <Strokes />
           </span>
         </label>
       ))}

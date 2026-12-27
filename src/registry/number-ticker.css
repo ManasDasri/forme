@@ -1,16 +1,51 @@
 .forme-ticker {
+  position: relative;
+  display: inline-block;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .forme-ticker-sr {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  clip-path: inset(50%);
+}
+/* Never seen. Keeps the wheel on the baseline and as wide as a digit. */
+.forme-ticker-wheel {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 -0.06em);
+  -webkit-mask: linear-gradient(transparent, #000 12% 88%, transparent);
+  mask: linear-gradient(transparent, #000 12% 88%, transparent);
+  transition: opacity 0.3s;
+}
+.forme-ticker-room {
+  visibility: hidden;
+}
+.forme-ticker-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(calc(var(--forme-ticker-digit) * -10%));
+  transition: transform var(--forme-ticker-time) cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.forme-ticker-strip > span {
+  display: block;
+}
+.forme-ticker-mark {
+  display: inline-block;
+  white-space: pre;
+  transition: opacity 0.3s;
+}
+@starting-style {
+  .forme-ticker-wheel,
+  .forme-ticker-mark {
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-ticker {
-    transition: none;
+  .forme-ticker * {
+    transition: none !important;
   }
 }

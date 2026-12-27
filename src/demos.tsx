@@ -47,6 +47,7 @@ import { StarRating } from "./registry/star-rating";
 import { SwatchFan } from "./registry/swatch-fan";
 import { TagInput } from "./registry/tag-input";
 import { TypeBed } from "./registry/type-bed";
+import { TypeWall } from "./registry/type-wall";
 import { ThemeToggle } from "./registry/theme-toggle";
 import { Ticket } from "./registry/ticket";
 import { TocRail } from "./registry/toc-rail";
@@ -160,6 +161,29 @@ function Outline() {
   );
 }
 
+function Admission({ color }: { color?: string }) {
+  const [torn, setTorn] = useState(false);
+  useEffect(() => {
+    if (!torn) return;
+    const id = setTimeout(() => setTorn(false), 3200);
+    return () => clearTimeout(id);
+  }, [torn]);
+  return (
+    <Ticket
+      title="Night Garden"
+      detail="Open-air cinema, doors at 19:00"
+      color={color}
+      torn={torn}
+      onTear={() => setTorn(true)}
+      facts={[
+        { label: "Row", value: "F" },
+        { label: "Seat", value: "12" },
+        { label: "Gate", value: "West" },
+      ]}
+    />
+  );
+}
+
 function Rate({ color }: { color?: string }) {
   return <Knob label="Gain" defaultValue={64} color={color} />;
 }
@@ -176,7 +200,7 @@ const season = Array.from({ length: 26 * 7 }, (_, i) => {
 const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const balance = Array.from({ length: 48 }, (_, i) => ({
   label: `${months[Math.floor(i / 4)]}, week ${(i % 4) + 1}`,
-  value: Math.round(4200 + i * 46 + Math.sin(i / 3.1) * 340 + Math.sin(i / 1.3) * 120 + (i > 26 ? 420 : 0)),
+  value: Math.round(4200 + i * 46 + Math.sin(i / 3.1) * 340 + Math.sin(i / 1.3) * 120 + 420 / (1 + Math.exp((26 - i) / 1.8))),
 }));
 const newYear = new Date(new Date().getFullYear() + 1, 0, 1).getTime();
 
@@ -200,10 +224,10 @@ export const objects: Record<string, (p: DemoProps) => ReactNode> = {
       </KeyButton>
     </div>
   ),
-  "slide-button": () => <SlideButton label="Slide to pay $48" doneLabel="Paid. Enjoy the show" />,
+  "slide-button": () => <SlideButton label="Slide to pay $48" doneLabel="Paid. Enjoy the show" resetAfter={3000} />,
   "like-button": () => <LikeButton count={2418} />,
   "async-button": (p) => <AsyncButton onAction={() => wait(1600)}>{p.title || "Save changes"}</AsyncButton>,
-  "undo-button": () => <UndoButton seconds={5} />,
+  "undo-button": () => <UndoButton seconds={5} resetAfter={2400} />,
   "ink-button": (p) => <InkButton>{p.title || "Start a project"}</InkButton>,
   "speed-dial": () => (
     <div className="demo-dial">
@@ -274,18 +298,7 @@ export const objects: Record<string, (p: DemoProps) => ReactNode> = {
   "star-rating": () => <StarRating label="Rate your stay" defaultValue={4} />,
   "tag-input": () => <TagInput label="What do you make?" defaultTags={["Posters", "Type", "Ceramics"]} />,
   "password-input": () => <PasswordInput label="New password" />,
-  ticket: (p) => (
-    <Ticket
-      title="Night Garden"
-      detail="Open-air cinema, doors at 19:00"
-      color={p.color}
-      facts={[
-        { label: "Row", value: "F" },
-        { label: "Seat", value: "12" },
-        { label: "Gate", value: "West" },
-      ]}
-    />
-  ),
+  ticket: (p) => <Admission color={p.color} />,
   "holo-card": () => (
     <HoloCard className="demo-holo">
       {art("hare")}
@@ -388,8 +401,13 @@ export const objects: Record<string, (p: DemoProps) => ReactNode> = {
     />
   ),
   "bottom-sheet": () => <Sheet />,
+  "type-wall": (p) => <TypeWall text={p.title || "forme"} wall="#f3efe8" colors={["#e9492b", "#2b3fd0", "#f2be3e", "#17493b", "#e88f9b"]} />,
   "split-flap": (p) => <Departures title={p.title} />,
-  "fridge-magnets": (p) => <FridgeMagnets key={p.title} text={p.title || "play"} />,
+  "fridge-magnets": (p) => (
+    <div style={{ display: "contents", ["--forme-magnets-size" as string]: "150px" }}>
+      <FridgeMagnets key={p.title} text={p.title || "play"} />
+    </div>
+  ),
   "highlight-text": (p) => (
     <p className="demo-prose">
       A good tool does its job and then <HighlightText color={p.color}>gets out of the way</HighlightText>. A great one makes you{" "}

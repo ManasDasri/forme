@@ -1,4 +1,5 @@
 "use client";
+import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 import "./split-flap.css";
 
@@ -45,11 +46,13 @@ export function SplitFlap({ text, length, className = "" }: { text: string; leng
     return () => clearTimeout(id);
   }, [seen, shown, goal, still]);
   return (
-    <span ref={root} className={`forme-flap ${className}`}>
+    <span ref={root} className={`forme-flap ${className}`} style={{ "--forme-flap-cells": size } as CSSProperties}>
       <span className="forme-flap-sr">{text}</span>
       {[...goal].map((_, i) => {
         const char = shown[i] ?? " ";
-        const before = DRUM[(DRUM.indexOf(char) - 1 + DRUM.length) % DRUM.length];
+        const spot = DRUM.indexOf(char);
+        // A letter that is not on the drum simply appears.
+        const before = spot < 0 ? " " : DRUM[(spot - 1 + DRUM.length) % DRUM.length];
         return (
           <span key={i} className="forme-flap-cell" aria-hidden="true">
             <span className="is-top">{char}</span>

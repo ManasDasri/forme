@@ -1,16 +1,30 @@
 .forme-radar {
+  --forme-radar-sea: #dbe8ef;
+  --forme-radar-ink: #17181b;
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
-  min-height: 120px;
-  background: radial-gradient(60% 60% at 50% 50%, #08110e, #030504 80%);
+  min-height: 220px;
   overflow: hidden;
+  background: var(--forme-radar-sea);
+  color: var(--forme-radar-ink);
 }
-.forme-radar-scope {
+.forme-radar button {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.forme-radar .forme-radar-scope {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   padding: 0;
-  border: 0;
   background: none;
   cursor: crosshair;
 }
@@ -19,42 +33,48 @@
   width: 100%;
   height: 100%;
 }
-.forme-radar-scope:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
+.forme-radar button:focus-visible {
+  outline: 2.5px solid var(--forme-radar-ink);
+  outline-offset: -5px;
 }
 .forme-radar-footer {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  right: 10px;
+  bottom: 10px;
+  left: 18px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 10px;
-  font: 500 12px/1 system-ui, sans-serif;
-  color: #a1a1aa;
+  font-size: 15px;
+  font-weight: 550;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
-.forme-radar-footer button {
+.forme-radar-footer i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
+.forme-radar .forme-radar-footer button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 13px;
+  background: #ffffff;
   pointer-events: auto;
-  height: 26px;
-  padding: 0 11px;
-  border: 1px solid #ffffff1f;
-  border-radius: 999px;
-  background: #00000080;
-  backdrop-filter: blur(8px);
-  color: #e4e4e7;
-  font: inherit;
-  cursor: pointer;
 }
-.forme-radar-footer button:hover {
-  background: #000000b3;
+.forme-radar .forme-radar-footer button:hover {
+  background: #eef3f6;
 }
-.forme-radar-footer button:focus-visible {
-  outline: 2px solid #e4e4e7;
-  outline-offset: 3px;
+.forme-radar .forme-radar-footer button:focus-visible {
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .forme-radar .forme-radar-footer button {
+    height: 44px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-radar-scope {

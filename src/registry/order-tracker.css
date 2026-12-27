@@ -1,0 +1,397 @@
+.forme-order {
+  --forme-order-color: #e9492b;
+  --forme-order-row: 38px;
+  container-type: inline-size;
+  align-self: center;
+  width: 100%;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.forme-order-card {
+  position: relative;
+  box-sizing: border-box;
+  padding: 20px 22px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 24px 44px -26px rgb(0 0 0 / 0.55);
+  color: #17181b;
+}
+.forme-order-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+}
+.forme-order-head > span {
+  color: #5c6066;
+}
+.forme-order strong {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  word-spacing: 0.06em;
+}
+.forme-order p {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  color: #4c5157;
+}
+.forme-order p b {
+  color: #8a5300;
+  font-weight: 600;
+}
+.forme-order[data-state="failed"] p b {
+  color: #b52c15;
+}
+.forme-order button {
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #eceeef;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.15s,
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.forme-order button:hover {
+  background: #dfe2e4;
+}
+.forme-order button:active {
+  transform: scale(0.95);
+}
+.forme-order-head button {
+  grid-row: span 2;
+}
+.forme-order button[aria-expanded="true"],
+.forme-order .forme-order-action {
+  background: #17181b;
+  color: #ffffff;
+}
+.forme-order :is(button, .forme-order-history):focus-visible {
+  outline: 2.5px solid #2b3fd0;
+  outline-offset: 2px;
+}
+.forme-order ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.forme-order-body {
+  position: relative;
+  margin-top: 16px;
+}
+.forme-order-route {
+  transition:
+    opacity 0.2s 0.08s,
+    transform 0.35s cubic-bezier(0.3, 1.1, 0.4, 1);
+}
+[data-open] > .forme-order-route {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition-duration: 0.1s, 0.2s;
+  transition-delay: 0s;
+}
+
+/* The road: solid behind the van, dashed ahead */
+.forme-order-road {
+  position: relative;
+  height: 50px;
+  border-bottom: 2px dashed #aeb3b8;
+}
+.forme-order-road > i {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: #17181b;
+  transform: scaleX(calc((var(--forme-order-at) + 0.5) / var(--forme-order-count)));
+  transform-origin: 0 0;
+}
+.forme-order-road > span {
+  position: absolute;
+  bottom: -2px;
+  left: calc(50% / var(--forme-order-count));
+  z-index: 1;
+  width: calc(100% - 100% / var(--forme-order-count));
+  transform: translateX(calc(var(--forme-order-part) * 100%));
+}
+.forme-order-road > i,
+.forme-order-road > span,
+.forme-order .is-wheel {
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.forme-order svg {
+  display: block;
+  overflow: visible;
+}
+.forme-order .is-side {
+  width: 66px;
+  margin-left: -33px;
+}
+.forme-order .is-above {
+  display: none;
+  width: 22px;
+}
+.forme-order .is-door {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  width: 40px;
+}
+.forme-order .is-wheel {
+  transform: rotate(calc(var(--forme-order-part) * 1440deg));
+}
+.forme-order .is-body {
+  animation: forme-order-hum 0.5s ease-in-out infinite alternate;
+}
+.forme-order:not([data-state="moving"]) .is-body {
+  animation: none;
+}
+.forme-order .is-hazard {
+  opacity: 0;
+}
+.forme-order[data-state="delayed"] .is-hazard {
+  animation: forme-order-blink 1s steps(1) infinite;
+}
+.forme-order :is(.is-parcel, .is-slip) {
+  opacity: 0;
+  transform: translateY(-9px);
+  transition:
+    transform 0.4s cubic-bezier(0.4, 1.8, 0.5, 1),
+    opacity 0.15s;
+}
+.forme-order :is([data-parcel] .is-parcel, [data-slip] .is-slip) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.75s;
+}
+
+/* Stops */
+.forme-order-route > ol {
+  display: flex;
+}
+.forme-order-route li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 4px 0;
+  color: #5c6066;
+  text-align: center;
+}
+.forme-order-route li::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: calc(50% - 6px);
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid #aeb3b8;
+  border-radius: 50%;
+  background: #ffffff;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.forme-order-route li[data-done] {
+  color: #17181b;
+}
+.forme-order-route li[data-done]::before {
+  border-color: #17181b;
+  background: #17181b;
+}
+.forme-order-route li span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.forme-order-route li span:first-child {
+  font-weight: 500;
+}
+.forme-order-route li[aria-current] span:first-child {
+  font-weight: 650;
+}
+.forme-order-route li span + span {
+  color: #5c6066;
+  font-size: 14px;
+}
+
+/* History takes the route's place, so the card never jumps */
+.forme-order-history {
+  position: absolute;
+  inset: 0 -8px;
+  box-sizing: border-box;
+  padding: 0 8px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #c6cacd transparent;
+  opacity: 0;
+  transform: translateY(8px);
+  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  transition:
+    opacity 0.1s,
+    transform 0.35s cubic-bezier(0.3, 1.1, 0.4, 1);
+}
+[data-open] > .forme-order-history {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+  transition-duration: 0.2s, 0.35s;
+}
+.forme-order-history li {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 5px 0;
+  border-top: 1px solid #eceeef;
+}
+.forme-order-history li:first-child {
+  border-top-color: transparent;
+}
+.forme-order-history li span:first-child {
+  color: #5c6066;
+  font-variant-numeric: tabular-nums;
+}
+.forme-order .forme-order-action {
+  height: 40px;
+  margin-top: 14px;
+}
+.forme-order .forme-order-action:hover {
+  background: #303237;
+}
+@container (min-width: 500px) {
+  .forme-order .forme-order-action {
+    position: absolute;
+    top: 66px;
+    right: 22px;
+    margin: 0;
+  }
+  .forme-order-card:has(.forme-order-action) p {
+    min-height: 40px;
+    padding-right: 190px;
+  }
+}
+
+/* No room to lie flat: the road runs down the side and the van is seen from above */
+@container (max-width: 499px) {
+  .forme-order-card {
+    padding: 16px 18px;
+  }
+  .forme-order strong {
+    grid-column: 1 / -1;
+    font-size: 23px;
+    text-wrap: balance;
+  }
+  .forme-order .forme-order-head button {
+    position: relative;
+    grid-row: auto;
+    height: 32px;
+  }
+  .forme-order-head button::before {
+    content: "";
+    position: absolute;
+    inset: -7px -6px;
+  }
+  .forme-order-head > span {
+    align-self: center;
+  }
+  .forme-order-body {
+    margin-top: 10px;
+  }
+  .forme-order-route {
+    position: relative;
+  }
+  .forme-order-road {
+    position: absolute;
+    inset: 0 auto 0 10px;
+    width: 0;
+    height: auto;
+    border: 0;
+    border-left: 2px dashed #aeb3b8;
+  }
+  .forme-order-road > i {
+    inset: 0 auto 0 -2px;
+    width: 2px;
+    height: auto;
+    transform: scaleY(calc((var(--forme-order-at) + 0.5) / var(--forme-order-count)));
+  }
+  .forme-order-road > span {
+    top: calc(50% / var(--forme-order-count));
+    bottom: auto;
+    left: -12px;
+    width: 22px;
+    height: calc(100% - 100% / var(--forme-order-count));
+    transform: translateY(calc(var(--forme-order-part) * 100%));
+  }
+  .forme-order .is-above {
+    display: block;
+    margin-top: -19px;
+  }
+  .forme-order :is(.is-side, .is-door) {
+    display: none;
+  }
+  .forme-order-route > ol {
+    display: block;
+  }
+  .forme-order-route li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: var(--forme-order-row);
+    padding: 0 0 0 34px;
+    line-height: 1.15;
+    text-align: left;
+  }
+  .forme-order-route li::before {
+    top: calc(50% - 6px);
+    left: 5px;
+  }
+  .forme-order-route li span + span {
+    flex: none;
+  }
+  .forme-order .forme-order-action {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+@media (pointer: coarse) {
+  .forme-order-head button,
+  .forme-order .forme-order-action {
+    height: 44px;
+  }
+}
+@keyframes forme-order-hum {
+  to {
+    transform: translateY(0.7px);
+  }
+}
+@keyframes forme-order-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-order *,
+  .forme-order *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .forme-order[data-state="delayed"] .is-hazard {
+    opacity: 1;
+  }
+}

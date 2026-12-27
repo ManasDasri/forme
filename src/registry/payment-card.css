@@ -131,7 +131,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  height: 42px;
+  height: 44px;
   padding: 0 13px;
   border: 0;
   border-radius: 11px;
@@ -152,7 +152,8 @@
 }
 .forme-pay-fields p {
   margin: -5px 0 0;
-  color: #b52c15;
+  font-weight: 550;
+  color: color-mix(in srgb, #c5341f 62%, currentColor);
   font-size: 13.5px;
 }
 @media (prefers-reduced-motion: reduce) {

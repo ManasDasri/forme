@@ -5,14 +5,18 @@
   background: linear-gradient(178.5deg, transparent 12%, var(--forme-highlight) 15% 88%, transparent 91%) 0 0 / 0% 100% no-repeat;
   color: inherit;
   box-decoration-break: slice;
-  transition: background-size 0.9s var(--forme-highlight-delay) cubic-bezier(0.5, 0, 0.2, 1);
+  transition:
+    background-size 0.9s var(--forme-highlight-delay) cubic-bezier(0.5, 0, 0.2, 1),
+    color 0.4s calc(var(--forme-highlight-delay) + 0.2s);
 }
 .forme-highlight[data-marked] {
   background-size: 100% 100%;
+  color: var(--forme-highlight-ink);
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-highlight {
     background-size: 100% 100%;
+    color: var(--forme-highlight-ink);
     transition: none;
   }
 }

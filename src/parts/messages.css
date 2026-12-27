@@ -1,0 +1,102 @@
+/* Demo-only styles for src/parts/messages.tsx */
+.demo-allotment {
+  --forme-avatars-size: 64px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  font-size: 17px;
+  font-weight: 550;
+}
+.demo-ladder {
+  --forme-chat-height: 100%;
+}
+.demo-ladder-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  line-height: 1.3;
+}
+.demo-ladder-head svg {
+  width: 42px;
+  height: 42px;
+}
+.demo-ladder-head strong {
+  display: block;
+  font-weight: 600;
+}
+.demo-ladder-head span {
+  color: #5c6167;
+  font-size: 14px;
+}
+.demo-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 600px;
+  height: 100%;
+  max-height: 420px;
+}
+.demo-ask-answer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 18px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  mask: linear-gradient(#0000, #000 18px);
+}
+.demo-ask-answer > * {
+  margin: auto 0 0;
+  padding: 0 14px;
+  text-wrap: pretty;
+}
+.demo-ask-answer h3 {
+  font-size: clamp(24px, 6cqw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.demo-ask-answer p {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.demo-ask-answer b {
+  font-weight: 650;
+}
+.demo-ask-answer span {
+  animation: demo-ask-word 0.3s;
+}
+@keyframes demo-ask-word {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-ask-answer span {
+    animation: none;
+  }
+}
+.demo-hum {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.demo-hum > :last-child {
+  --forme-voice-color: #2b3fd0;
+}
+.forme-inbox .demo-post-more {
+  height: 40px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: #eceeef;
+  color: #17181b;
+  font-size: 15px;
+  font-weight: 550;
+}
+.forme-inbox .demo-post-more:hover {
+  background: #dfe2e4;
+}

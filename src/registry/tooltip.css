@@ -1,48 +1,105 @@
 .forme-tooltip {
-  position: relative;
   display: inline-flex;
 }
+/* A popover, so nothing on the page can clip it. */
 .forme-tooltip-bubble {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  z-index: 50;
+  --forme-tooltip-bg: #17181b;
+  --forme-tooltip-ink: #ffffff;
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
   width: max-content;
-  max-width: 240px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #18181b;
+  max-width: min(250px, calc(100vw - 16px));
+  height: auto;
+  margin: 0;
+  padding: 8px 13px;
+  overflow: visible;
+  border: 0;
+  border-radius: 12px;
+  background: var(--forme-tooltip-bg);
   box-shadow:
-    inset 0 0 0 1px #ffffff1f,
-    0 8px 24px -8px #0008;
-  color: #fafafa;
-  font-size: 12.5px;
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 12px 22px -10px rgb(0 0 0 / 0.5);
+  color: var(--forme-tooltip-ink);
+  font-size: 14.5px;
   font-weight: 500;
-  line-height: 1.4;
-  text-align: center;
+  letter-spacing: normal;
+  line-height: 1.35;
+  text-align: left;
+  text-wrap: pretty;
+  white-space: normal;
   opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 4px) scale(0.96);
-  transform-origin: bottom center;
+  transform: translateY(6px);
   transition:
-    opacity 0.15s,
-    transform 0.15s,
-    visibility 0.15s;
-  pointer-events: none;
+    opacity 0.16s,
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    display 0.16s allow-discrete,
+    overlay 0.16s allow-discrete;
 }
-.forme-tooltip[data-side="bottom"] .forme-tooltip-bubble {
-  top: calc(100% + 8px);
-  bottom: auto;
-  transform: translate(-50%, -4px) scale(0.96);
-  transform-origin: top center;
+.forme-tooltip-bubble[data-side="bottom"] {
+  transform: translateY(-6px);
 }
-.forme-tooltip-bubble[data-open] {
+.forme-tooltip-bubble:popover-open {
   opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0) scale(1);
+  transform: none;
 }
-.forme-tooltip[data-side="bottom"] .forme-tooltip-bubble[data-open] {
-  transform: translate(-50%, 0) scale(1);
+@starting-style {
+  .forme-tooltip-bubble:popover-open {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .forme-tooltip-bubble[data-side="bottom"]:popover-open {
+    transform: translateY(-6px);
+  }
+}
+/* Handing over to the next label: no fade, so it reads as one label moving. */
+.forme-tooltip-bubble[data-cut] {
+  transition: none;
+}
+.forme-tooltip-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: var(--forme-tooltip-beak, 50%);
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 0 0 3px 0;
+  background: inherit;
+  box-shadow: 1px 1px 0 rgb(255 255 255 / 0.12);
+  transform: rotate(45deg);
+}
+.forme-tooltip-bubble[data-side="bottom"]::before {
+  top: -5px;
+  bottom: auto;
+  border-radius: 3px 0 0;
+  box-shadow: -1px -1px 0 rgb(255 255 255 / 0.12);
+}
+/* Fills the gap, so the pointer can reach the label. */
+.forme-tooltip-bubble::after {
+  content: "";
+  position: absolute;
+  inset: -11px 0;
+  z-index: -1;
+}
+.forme-tooltip-bubble kbd {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 21px;
+  margin: -2px -5px -2px 9px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: inset 0 -2px 0 #cfd3d6;
+  color: #17181b;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: center;
+}
+.forme-tooltip-bubble kbd + kbd {
+  margin-left: 8px;
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-tooltip-bubble {

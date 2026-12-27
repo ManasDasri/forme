@@ -1,23 +1,40 @@
 .forme-magnets {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  align-items: center;
-  justify-content: center;
+  container-type: size;
+  display: grid;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  min-height: 200px;
-  padding: 20px;
-  font-size: 84px;
+  min-height: 160px;
   user-select: none;
   -webkit-user-select: none;
 }
-.forme-magnets-space {
-  width: 0.3em;
+.forme-magnets-word {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.3em;
+  box-sizing: border-box;
+  padding: 16px;
+  align-content: center;
+  justify-content: center;
+  /* The larger of two sizes that are sure to fit: all on one line, or one word to a line.
+     A word never breaks, and nothing leaves the door. */
+  font-size: min(
+    var(--forme-magnets-size, 84px),
+    max(
+      min((100cqi - 32px) / var(--forme-magnets-all), (100cqb - 32px) / 1.1),
+      min((100cqi - 32px) / var(--forme-magnets-longest), (100cqb - 32px) / var(--forme-magnets-words) / 1.02)
+    )
+  );
+}
+.forme-magnets-word > span {
+  display: flex;
+  align-items: center;
 }
 .forme-magnets button {
   position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
   padding: 0 0.02em;
   border: 0;
   background: none;
@@ -30,18 +47,27 @@
   text-shadow:
     0 1px 0 color-mix(in srgb, var(--forme-magnets-color), #fff 45%),
     0 -1px 0 color-mix(in srgb, var(--forme-magnets-color), #000 12%),
-    1px 2px 0 color-mix(in srgb, var(--forme-magnets-color), #000 22%),
-    2px 4px 0 color-mix(in srgb, var(--forme-magnets-color), #000 32%),
-    4px 9px 7px rgb(0 0 0 / 0.35);
+    0.012em 0.024em 0 color-mix(in srgb, var(--forme-magnets-color), #000 22%),
+    0.024em 0.048em 0 color-mix(in srgb, var(--forme-magnets-color), #000 32%),
+    0.05em 0.11em 0.08em rgb(0 0 0 / 0.35);
   touch-action: none;
-  transition: scale 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition:
+    scale 0.2s cubic-bezier(0.3, 1.5, 0.5, 1),
+    text-shadow 0.2s;
 }
+/* Off the door while it is held, so the shadow falls further away. */
 .forme-magnets button:active {
   cursor: grabbing;
   scale: 1.1;
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--forme-magnets-color), #fff 45%),
+    0 -1px 0 color-mix(in srgb, var(--forme-magnets-color), #000 12%),
+    0.012em 0.024em 0 color-mix(in srgb, var(--forme-magnets-color), #000 22%),
+    0.024em 0.048em 0 color-mix(in srgb, var(--forme-magnets-color), #000 32%),
+    0.12em 0.26em 0.2em rgb(0 0 0 / 0.28);
 }
 .forme-magnets button:focus-visible {
-  border-radius: 10px;
+  border-radius: 0.12em;
   outline: 2.5px solid currentColor;
 }
 @media (prefers-reduced-motion: reduce) {

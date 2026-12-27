@@ -68,6 +68,11 @@
     filter: blur(4px);
   }
 }
+@media (pointer: coarse) {
+  .forme-tabs-list button {
+    height: 44px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .forme-tabs-pill[data-ready],
   .forme-tabs-list button {

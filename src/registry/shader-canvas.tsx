@@ -12,6 +12,8 @@ export interface ShaderCanvasProps {
   palette?: string[];
   /** Cap on device pixels per CSS pixel; raise it for fine detail such as glyphs. Read as u_ratio. */
   maxPixelRatio?: number;
+  /** One spare number for the shader to use as it likes. Read as u_amount. */
+  amount?: number;
 }
 const toRgb = (color: string) => {
   const hex = /^#[0-9a-f]{6}$/i.test(color) ? color : "#5376ff";
@@ -27,11 +29,13 @@ export function ShaderCanvas({
   interactive = true,
   palette = [],
   maxPixelRatio = 1.25,
+  amount = 0,
 }: ShaderCanvasProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const live = useRef({ rgb: toRgb(color), palette: [] as number[], speed, redraw: () => {} });
+  const live = useRef({ rgb: toRgb(color), palette: [] as number[], speed, amount, redraw: () => {} });
   live.current.rgb = toRgb(color);
   live.current.palette = [0, 1, 2, 3].flatMap((i) => toRgb(palette[i] ?? palette[palette.length - 1] ?? color));
+  live.current.amount = amount;
   live.current.speed = Math.max(0, Math.min(speed, 3));
   const [fallback, setFallback] = useState(false);
   const [revision, setRevision] = useState(0);
@@ -46,6 +50,7 @@ export function ShaderCanvas({
       setFallback(true);
       return;
     }
+    gl.getExtension("OES_standard_derivatives"); // Lets a shader ask how fast a value changes per pixel.
     let disposed = false,
       frame = 0,
       visible = false,
@@ -108,7 +113,8 @@ export function ShaderCanvas({
       mouse = gl.getUniformLocation(program, "u_mouse"),
       tint = gl.getUniformLocation(program, "u_color"),
       paletteAt = gl.getUniformLocation(program, "u_palette"),
-      ratioAt = gl.getUniformLocation(program, "u_ratio");
+      ratioAt = gl.getUniformLocation(program, "u_ratio"),
+      amountAt = gl.getUniformLocation(program, "u_amount");
     let ratio = 1;
     const render = () => {
       if (disposed || gl.isContextLost()) return;
@@ -120,6 +126,7 @@ export function ShaderCanvas({
       gl.uniform3f(tint, rgb[0], rgb[1], rgb[2]);
       if (paletteAt) gl.uniform3fv(paletteAt, live.current.palette);
       if (ratioAt) gl.uniform1f(ratioAt, ratio);
+      if (amountAt) gl.uniform1f(amountAt, live.current.amount);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
     const draw = (now: number) => {
@@ -200,13 +207,14 @@ export function ShaderCanvas({
     };
   }, [fragment, revision, interactive, maxPixelRatio]);
   // Paused or reduced-motion canvases still reflect a new color immediately.
-  useEffect(() => live.current.redraw(), [color, palette.join()]);
+  useEffect(() => live.current.redraw(), [color, palette.join(), amount]);
   return (
     <div
       className="forme-shader"
       data-fallback={fallback || undefined}
       style={{
-        background: `radial-gradient(ellipse at 65% 35%,${color},#070912 75%)`,
+        // Seen before the first frame, and instead of it where there is no WebGL.
+        background: `linear-gradient(${palette.length > 1 ? palette.slice(0, 4).join() : `${color},#070912`})`,
       }}
     >
       <canvas ref={canvas} role="img" aria-label={label} />

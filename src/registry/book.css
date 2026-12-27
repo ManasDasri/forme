@@ -16,7 +16,7 @@
   transform: rotateY(-28deg) rotateX(4deg);
 }
 .forme-book[data-open] .forme-book-body {
-  transform: translateX(42%) rotateX(4deg);
+  transform: translateX(40%) rotateX(4deg) scale(0.86);
 }
 .forme-book-back,
 .forme-book-page,
@@ -49,11 +49,13 @@
   overflow: auto;
   background: linear-gradient(90deg, #d9d5c8, #f9f7f0 14%);
   color: #26241d;
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.45;
   transform: translateZ(-2px);
 }
 .forme-book-cover {
+  min-width: 0;
+  margin: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -66,7 +68,7 @@
   transition: transform 0.9s cubic-bezier(0.35, 0.9, 0.3, 1);
 }
 .forme-book[data-open] .forme-book-cover {
-  transform: rotateY(-164deg);
+  transform: rotateY(-152deg);
 }
 .forme-book-front,
 .forme-book-lining {
@@ -93,6 +95,8 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .forme-book-front > span {
   font-size: 14.5px;

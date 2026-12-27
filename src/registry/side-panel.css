@@ -1,0 +1,264 @@
+.forme-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 30;
+  box-sizing: border-box;
+  width: var(--forme-panel-width);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #17181b;
+  font-size: 16px;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-align: left;
+  cursor: auto;
+  translate: 104%;
+  transition:
+    translate 0.4s cubic-bezier(0.25, 1, 0.4, 1),
+    width 0.4s cubic-bezier(0.25, 1, 0.4, 1),
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+}
+.forme-panel[data-side="left"] {
+  inset: 0 auto 0 0;
+  translate: -104%;
+}
+.forme-panel[open] {
+  translate: 0;
+}
+@starting-style {
+  .forme-panel[open] {
+    translate: 104%;
+  }
+  .forme-panel[data-side="left"][open] {
+    translate: -104%;
+  }
+}
+.forme-panel[data-contained] {
+  position: absolute;
+  height: 100%;
+}
+.forme-panel[data-full] {
+  width: 100%;
+}
+.forme-panel[data-held] {
+  transition: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.forme-panel:focus,
+.forme-panel .forme-panel-edge:focus {
+  outline: 0;
+}
+.forme-panel::backdrop {
+  background: rgb(10 11 13 / 0);
+  transition:
+    background 0.35s,
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+}
+.forme-panel[open]::backdrop {
+  background: rgb(10 11 13 / 0.5);
+}
+@starting-style {
+  .forme-panel[open]::backdrop {
+    background: rgb(10 11 13 / 0);
+  }
+}
+html:has(.forme-panel:modal) {
+  overflow: hidden;
+}
+.forme-panel-sheet {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 26px 0 0 26px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 0 44px -14px rgb(0 0 0 / 0.4);
+}
+.forme-panel[data-side="left"] .forme-panel-sheet {
+  border-radius: 0 26px 26px 0;
+}
+.forme-panel[data-full] .forme-panel-sheet {
+  border-radius: 0;
+}
+.forme-panel header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 16px 16px 0 24px;
+  touch-action: pan-y;
+}
+.forme-panel h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 6px 0 0;
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.forme-panel[data-nav] header {
+  padding-left: 20px;
+}
+.forme-panel[data-nav] h2 {
+  flex-basis: 100%;
+  order: 1;
+  margin: 8px 8px 0 4px;
+}
+.forme-panel header button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: #eceeef;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background 0.15s;
+}
+.forme-panel header button:hover {
+  background: #dfe2e4;
+}
+.forme-panel header button:active {
+  transform: scale(0.92);
+}
+.forme-panel header button[aria-disabled="true"] {
+  background: #f4f5f6;
+  color: #a4a9af;
+  cursor: not-allowed;
+  transform: none;
+}
+.forme-panel header .forme-panel-close {
+  margin-left: auto;
+}
+.forme-panel header button:focus-visible {
+  outline: 2.5px solid #17181b;
+  outline-offset: 2px;
+}
+.forme-panel header svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.forme-panel-body {
+  flex: 1;
+  box-sizing: border-box;
+  min-height: 0;
+  padding: 12px 24px max(24px, env(safe-area-inset-bottom));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.forme-panel-body[data-way="down"] {
+  animation: forme-panel-down 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.forme-panel-body[data-way="up"] {
+  animation: forme-panel-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+/* The edge you pull. Wider than it looks. */
+.forme-panel-edge {
+  position: absolute;
+  inset: 0 auto 0 -8px;
+  width: 22px;
+  outline: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.forme-panel[data-side="left"] .forme-panel-edge {
+  inset: 0 -8px 0 auto;
+}
+.forme-panel[data-full] .forme-panel-edge {
+  inset-inline: 0 auto;
+}
+.forme-panel[data-full][data-side="left"] .forme-panel-edge {
+  inset-inline: auto 0;
+}
+.forme-panel-edge::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 20px);
+  left: 14px;
+  width: 5px;
+  height: 40px;
+  border-radius: 3px;
+  background: #b4b9be;
+  transition:
+    scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background 0.15s;
+}
+.forme-panel[data-side="left"] .forme-panel-edge::before {
+  right: 14px;
+  left: auto;
+}
+.forme-panel[data-full] .forme-panel-edge::before {
+  left: 7px;
+}
+.forme-panel-edge:hover::before,
+.forme-panel-edge:focus-visible::before,
+[data-held] > .forme-panel-edge::before {
+  background: #17181b;
+  scale: 1 1.35;
+}
+.forme-panel-edge:focus-visible::before {
+  outline: 2.5px solid #17181b;
+  outline-offset: 3px;
+}
+@keyframes forme-panel-down {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes forme-panel-up {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+@media (pointer: coarse) {
+  .forme-panel header button {
+    width: 44px;
+    height: 44px;
+  }
+  .forme-panel-edge {
+    width: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forme-panel,
+  .forme-panel::backdrop,
+  .forme-panel *,
+  .forme-panel *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

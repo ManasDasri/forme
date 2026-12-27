@@ -2,7 +2,8 @@
 import { ShaderCanvas } from "./shader-canvas";
 
 // Domain-warped rings, combed like ink on water. Colors settle into bands with dark hairlines between.
-const fragment = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+const fragment = `#extension GL_OES_standard_derivatives : enable
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
@@ -22,13 +23,18 @@ void main(){
  vec2 r=vec2(fbm(p*1.5+3.2*q+vec2(1.7,9.2)+t*.8),fbm(p*1.5+3.2*q+vec2(8.3,2.8)-t*.6));
  float v=fbm(p*1.3+3.4*r)*15.+t*2.;
  float band=floor(v),f=fract(v);
- float px=fwidthish(v);
+#ifdef GL_OES_standard_derivatives
+ float px=clamp(fwidth(v),.001,.5);
+#else
+ float px=clamp(30./u_resolution.y,.02,.12);
+#endif
  vec3 c=mix(ink(band),ink(band+1.),smoothstep(1.-px,1.,f));
  float edge=min(f,1.-f);
- c*=mix(.62,1.,smoothstep(0.,.07+px,edge));
+ // A hairline of settled ink, always about a pixel wide however the bands stretch.
+ c*=mix(.8,1.,smoothstep(0.,px*1.6,edge));
  c+=(hash(gl_FragCoord.xy)-.5)*.03;
  gl_FragColor=vec4(c,1.);
-}`.replace("fwidthish(v)", "clamp(30./u_resolution.y,.02,.12)");
+}`;
 
 /** Suminagashi: ink rings on water, drifting and folding. The pointer parts them gently. */
 export function MarbleShader({

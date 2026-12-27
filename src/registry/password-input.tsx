@@ -4,15 +4,23 @@ import { useId, useState } from "react";
 import "./password-input.css";
 
 const words = ["Too short", "Weak", "Fair", "Good", "Strong"];
+const kinds = (value: string) => [/[a-z]/, /[A-Z]/, /\d/, /[^\w\s]|_/].filter((r) => r.test(value)).length;
 /** A rough guide only: length first, then variety. Check real strength on your server. */
 export function passwordScore(value: string) {
   if (value.length < 8) return 0;
-  const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^\w\s]|_/].filter((r) => r.test(value)).length;
   const varied = new Set(value).size;
   if (varied < 5) return 1;
-  return Math.min(4, 1 + (value.length >= 12 ? 1 : 0) + (value.length >= 16 ? 1 : 0) + (kinds >= 3 ? 1 : 0));
+  return Math.min(4, 1 + (value.length >= 12 ? 1 : 0) + (value.length >= 16 ? 1 : 0) + (kinds(value) >= 3 ? 1 : 0));
 }
-/** A password field with an eye that opens to peek and a strength bar that fills as you type. */
+/** What would help most right now, in plain words. */
+function advice(value: string) {
+  if (value.length < 8) return `${8 - value.length} more ${value.length === 7 ? "character" : "characters"} to go`;
+  if (new Set(value).size < 5) return "Use more different characters";
+  if (kinds(value) < 3) return "Mix in capitals, numbers or symbols";
+  if (value.length < 12) return "Another word would help";
+  return value.length < 16 ? `${16 - value.length} more and it is strong` : "";
+}
+/** A password field that says what would make it stronger, warns about Caps Lock, and has an eye that opens to peek. */
 export function PasswordInput({
   label = "Password",
   className = "",
@@ -22,6 +30,7 @@ export function PasswordInput({
   const id = useId();
   const [value, setValue] = useState("");
   const [shown, setShown] = useState(false);
+  const [caps, setCaps] = useState(false);
   const score = passwordScore(value);
   return (
     <div className={`forme-password ${className}`} data-score={value ? score : undefined}>
@@ -35,6 +44,18 @@ export function PasswordInput({
           value={value}
           aria-describedby={`${id}-hint`}
           spellCheck={false}
+          onKeyDown={(e) => {
+            setCaps(e.getModifierState("CapsLock"));
+            props.onKeyDown?.(e);
+          }}
+          onKeyUp={(e) => {
+            setCaps(e.getModifierState("CapsLock"));
+            props.onKeyUp?.(e);
+          }}
+          onBlur={(e) => {
+            setCaps(false);
+            props.onBlur?.(e);
+          }}
           onChange={(e) => {
             setValue(e.target.value);
             onChange?.(e);
@@ -50,11 +71,12 @@ export function PasswordInput({
       </div>
       <div className="forme-password-bars" aria-hidden="true">
         {[1, 2, 3, 4].map((n) => (
-          <i key={n} data-on={(value && n <= score) || undefined} />
+          <i key={n} data-on={(value && n <= Math.max(1, score)) || undefined} />
         ))}
       </div>
       <p id={`${id}-hint`} role="status">
-        {value ? words[score] : "Use 8 characters or more"}
+        {value && score > 0 && <b>{words[score]}</b>}
+        <span>{caps ? "Caps Lock is on" : value ? advice(value) : "Use 8 characters or more"}</span>
       </p>
     </div>
   );

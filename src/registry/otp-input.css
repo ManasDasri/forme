@@ -1,3 +1,7 @@
+.forme-otp {
+  align-self: center;
+  max-width: 100%;
+}
 .forme-otp-label {
   display: block;
   margin-bottom: 10px;
@@ -15,7 +19,12 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   border: 0;
   outline: 0;
   background: transparent;
@@ -55,6 +64,28 @@
   background: currentColor;
   animation: forme-otp-caret 1s steps(1) infinite;
 }
+.forme-otp[data-wrong] .forme-otp-cells {
+  animation: forme-otp-no 0.4s;
+}
+.forme-otp[data-wrong] .forme-otp-cell {
+  box-shadow: inset 0 0 0 2px #d23b22;
+  color: #b52c15;
+}
+.forme-otp p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 550;
+}
+@keyframes forme-otp-no {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
 @keyframes forme-otp-pop {
   from {
     transform: scale(0.85);
@@ -66,6 +97,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .forme-otp[data-wrong] .forme-otp-cells,
   .forme-otp-cell,
   .forme-otp-cell[data-filled],
   .forme-otp-cell[data-active]:empty::after {

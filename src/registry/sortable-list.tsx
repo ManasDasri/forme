@@ -1,6 +1,6 @@
 "use client";
 import type { ReactNode } from "react";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import "./sortable-list.css";
 
 export interface SortableItem {
@@ -25,6 +25,30 @@ export function SortableList({
   const [said, setSaid] = useState("");
   const list = useRef<HTMLUListElement>(null);
   const grab = useRef({ y: 0, row: 0 });
+  // Where each row was on screen just before the order changed, so it can travel from there.
+  const before = useRef<{ tops: Map<string, number>; id: string } | null>(null);
+  const middle = (row: Element) => {
+    const r = row.getBoundingClientRect();
+    return r.top + r.height / 2;
+  };
+  const note = (id: string) => {
+    before.current = { id, tops: new Map([...list.current!.children].map((row) => [(row as HTMLElement).dataset.id!, middle(row)])) };
+  };
+  useLayoutEffect(() => {
+    const was = before.current;
+    if (!was || held) return;
+    before.current = null;
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    for (const row of list.current!.children) {
+      const id = (row as HTMLElement).dataset.id!;
+      row.getAnimations().forEach((a) => a instanceof CSSTransition && a.transitionProperty === "transform" && a.cancel());
+      const gap = (was.tops.get(id) ?? middle(row)) - middle(row);
+      const zoom = row.getBoundingClientRect().height / (row as HTMLElement).offsetHeight || 1;
+      // The row that was moved stays on top until it has landed.
+      const zIndex = id === was.id ? 2 : 1;
+      if (Math.abs(gap) > 1) row.animate({ transform: [`translateY(${gap / zoom}px)`, "none"], zIndex: [zIndex, zIndex] }, { duration: 300, easing: "cubic-bezier(0.25, 1.15, 0.4, 1)" });
+    }
+  });
   // Items added or removed by the parent join or leave without losing the user's order.
   const ids = [...order.filter((id) => items.some((i) => i.id === id)), ...items.map((i) => i.id).filter((id) => !order.includes(id))];
   const place = (from: number, to: number) => {
@@ -35,8 +59,10 @@ export function SortableList({
     onChange?.(next);
     setSaid(`${items.find((i) => i.id === ids[from])!.label} moved to ${to + 1} of ${next.length}`);
   };
-  const drop = () => {
-    if (held) place(held.from, held.to);
+  const drop = (keep: boolean) => {
+    if (!held) return;
+    note(ids[held.from]);
+    if (keep) place(held.from, held.to);
     setHeld(null);
   };
   return (
@@ -50,8 +76,9 @@ export function SortableList({
           return (
             <li
               key={id}
+              data-id={id}
               data-held={mine || undefined}
-              style={{ transform: mine ? `translateY(${held.dy}px) rotate(-1.2deg) scale(1.03)` : shift ? `translateY(${shift * grab.current.row}px)` : undefined }}
+              style={{ transform: mine ? `translateY(${held.dy}px)` : shift ? `translateY(${shift * grab.current.row}px)` : undefined }}
             >
               <button
                 type="button"
@@ -72,14 +99,17 @@ export function SortableList({
                   const dy = Math.max(-i * row - 8, Math.min((ids.length - 1 - i) * row + 8, e.clientY - y));
                   setHeld({ from: i, dy, to: Math.max(0, Math.min(ids.length - 1, i + Math.round(dy / (row || 1)))) });
                 }}
-                onPointerUp={drop}
-                onPointerCancel={() => setHeld(null)}
+                onPointerUp={() => drop(true)}
+                onPointerCancel={() => drop(false)}
                 onKeyDown={(e) => {
+                  if (e.key === "Escape" && held) return drop(false);
                   const by = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
-                  if (!by) return;
+                  if (!by || held) return;
                   e.preventDefault();
                   const to = Math.max(0, Math.min(ids.length - 1, i + by));
                   const handle = e.currentTarget;
+                  if (to === i) return;
+                  note(id);
                   place(i, to);
                   // Moving a row in the DOM can drop focus, so hand it back.
                   setTimeout(() => handle.focus());

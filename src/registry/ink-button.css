@@ -1,60 +1,88 @@
+@property --forme-ink-spread {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
 .forme-ink {
+  --forme-ink-bg: #ffffff;
+  --forme-ink-text: #17181b;
   --forme-ink-fill: #2b3fd0;
   --forme-ink-over: #ffffff;
+  --forme-ink-full: 320px;
+  --forme-ink-spread: 0px;
   --forme-ink-x: 50%;
   --forme-ink-y: 50%;
   position: relative;
-  isolation: isolate;
+  display: inline-grid;
   align-self: center;
-  height: 56px;
-  padding: 0 30px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 58px;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
-  background: none;
-  color: inherit;
+  border: 0;
+  border-radius: 18px;
+  background: var(--forme-ink-bg);
+  box-shadow: 0 14px 28px -16px rgb(0 0 0 / 0.5);
+  color: var(--forme-ink-text);
   font: inherit;
-  font-size: 17px;
-  font-weight: 550;
+  font-size: 18px;
+  font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    --forme-ink-spread 0.55s cubic-bezier(0.3, 0.6, 0.3, 1),
+    transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-.forme-ink-blot {
-  position: absolute;
-  top: var(--forme-ink-y);
-  left: var(--forme-ink-x);
-  z-index: -1;
-  width: 220%;
-  aspect-ratio: 1;
-  border-radius: 50%;
+.forme-ink-label,
+.forme-ink-flood {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 30px;
+}
+/* A copy of the label on ink. Four overlapping blots uncover it, so the front runs like liquid. */
+.forme-ink-flood {
   background: var(--forme-ink-fill);
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.forme-ink-label {
-  transition: color 0.3s 0.05s;
-}
-.forme-ink:hover .forme-ink-blot,
-.forme-ink:focus-visible .forme-ink-blot {
-  transform: translate(-50%, -50%) scale(1);
-}
-.forme-ink:hover .forme-ink-label,
-.forme-ink:focus-visible .forme-ink-label {
   color: var(--forme-ink-over);
+  --forme-ink-r: var(--forme-ink-spread);
+  -webkit-mask-image:
+    radial-gradient(circle at var(--forme-ink-x) var(--forme-ink-y), #000 calc(var(--forme-ink-r) - 1px), transparent var(--forme-ink-r)),
+    radial-gradient(circle at calc(var(--forme-ink-x) + var(--forme-ink-r) * 0.62) calc(var(--forme-ink-y) + 11px), #000 calc(var(--forme-ink-r) * 0.56 - 1px), transparent calc(var(--forme-ink-r) * 0.56)),
+    radial-gradient(circle at calc(var(--forme-ink-x) - var(--forme-ink-r) * 0.6) calc(var(--forme-ink-y) - 9px), #000 calc(var(--forme-ink-r) * 0.52 - 1px), transparent calc(var(--forme-ink-r) * 0.52)),
+    radial-gradient(circle at calc(var(--forme-ink-x) + var(--forme-ink-r) * 0.44) calc(var(--forme-ink-y) - 24px), #000 calc(var(--forme-ink-r) * 0.7 - 1px), transparent calc(var(--forme-ink-r) * 0.7));
+  mask-image:
+    radial-gradient(circle at var(--forme-ink-x) var(--forme-ink-y), #000 calc(var(--forme-ink-r) - 1px), transparent var(--forme-ink-r)),
+    radial-gradient(circle at calc(var(--forme-ink-x) + var(--forme-ink-r) * 0.62) calc(var(--forme-ink-y) + 11px), #000 calc(var(--forme-ink-r) * 0.56 - 1px), transparent calc(var(--forme-ink-r) * 0.56)),
+    radial-gradient(circle at calc(var(--forme-ink-x) - var(--forme-ink-r) * 0.6) calc(var(--forme-ink-y) - 9px), #000 calc(var(--forme-ink-r) * 0.52 - 1px), transparent calc(var(--forme-ink-r) * 0.52)),
+    radial-gradient(circle at calc(var(--forme-ink-x) + var(--forme-ink-r) * 0.44) calc(var(--forme-ink-y) - 24px), #000 calc(var(--forme-ink-r) * 0.7 - 1px), transparent calc(var(--forme-ink-r) * 0.7));
+}
+.forme-ink:focus-visible,
+.forme-ink:active {
+  --forme-ink-spread: var(--forme-ink-full);
+}
+@media (hover: hover) {
+  .forme-ink:hover {
+    --forme-ink-spread: var(--forme-ink-full);
+  }
 }
 .forme-ink:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 .forme-ink:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline: 2.5px solid var(--forme-ink-over);
+  outline-offset: -7px;
 }
 .forme-ink:disabled {
   opacity: 0.45;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .forme-ink-blot,
-  .forme-ink-label {
+  .forme-ink {
     transition: none;
   }
 }

@@ -2,12 +2,13 @@
 import { useId, useRef, useState } from "react";
 import "./tag-input.css";
 
-/** Type, press Enter, get a tag. Backspace on an empty field takes the last one back. */
+/** Type, press Enter, get a tag. Backspace on an empty field hands the last one back to you, ready to correct. */
 export function TagInput({
   label,
   defaultTags = [],
   placeholder = "Add a tag",
   max = 12,
+  name,
   onChange,
   className = "",
 }: {
@@ -15,6 +16,8 @@ export function TagInput({
   defaultTags?: string[];
   placeholder?: string;
   max?: number;
+  /** Submits one value for each tag. */
+  name?: string;
   onChange?: (tags: string[]) => void;
   className?: string;
 }) {
@@ -39,9 +42,18 @@ export function TagInput({
     if (fresh.length) update([...tags, ...fresh], `Added ${fresh.join(", ")}`);
     setText("");
   };
-  const remove = (tag: string) => {
-    update(tags.filter((t) => t !== tag), `Removed ${tag}`);
+  const live = useRef(tags);
+  live.current = tags;
+  const remove = async (tag: string, node: HTMLElement) => {
     input.current?.focus();
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      const width = `${node.offsetWidth}px`;
+      // It closes up to nothing, gap included, so the tags after it slide along.
+      await node
+        .animate([{ width, minWidth: 0 }, { width: 0, minWidth: 0, paddingInline: 0, marginRight: "-6px", opacity: 0 }], { duration: 170, easing: "ease-out", fill: "forwards" })
+        .finished.catch(() => {});
+    }
+    update(live.current.filter((t) => t !== tag), `Removed ${tag}`);
   };
   return (
     <div className={`forme-tags ${className}`}>
@@ -49,8 +61,9 @@ export function TagInput({
       <div className="forme-tags-box" onClick={(e) => e.target === e.currentTarget && input.current?.focus()}>
         {tags.map((tag) => (
           <span key={tag} className="forme-tags-tag" data-repeat={tag.toLowerCase() === repeat || undefined} onAnimationEnd={() => setRepeat("")}>
-            {tag}
-            <button type="button" aria-label={`Remove ${tag}`} onClick={() => remove(tag)}>
+            <span>{tag}</span>
+            {name && <input type="hidden" name={name} value={tag} />}
+            <button type="button" aria-label={`Remove ${tag}`} onMouseDown={(e) => e.preventDefault()} onClick={(e) => remove(tag, e.currentTarget.parentElement!)}>
               <svg viewBox="0 0 12 12" aria-hidden="true">
                 <path d="m3 3 6 6m0-6L3 9" />
               </svg>
@@ -68,8 +81,14 @@ export function TagInput({
             if (e.key === "Enter" && text.trim()) {
               e.preventDefault();
               add(text);
-            } else if (e.key === "Backspace" && !text && tags.length) remove(tags[tags.length - 1]);
+            } else if (e.key === "Backspace" && !text && tags.length && !e.repeat) {
+              e.preventDefault();
+              const tag = tags[tags.length - 1];
+              update(tags.slice(0, -1), `${tag} is back in the field to edit`);
+              setText(tag);
+            }
           }}
+          onBlur={() => text.trim() && add(text)}
         />
       </div>
       <span className="forme-tags-sr" role="status">

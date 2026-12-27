@@ -1,13 +1,13 @@
-import { TypeBed } from "./registry/type-bed";
+import { TypeWall } from "./registry/type-wall";
 import { ThemeToggle } from "./registry/theme-toggle";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import type React from "react";
-import { catalog, traitInfo, type Trait } from "./catalog";
+import { catalog, categories, traitInfo, type Trait } from "./catalog";
 import sizes from "./sizes.json";
 
-export const installCommand = (slug: string) =>
-  `npx shadcn@latest add ${location.origin}/r/${slug}.json`;
+export const installCommand = (...slugs: string[]) =>
+  `npx shadcn@latest add ${slugs.map((slug) => `${location.origin}/r/${slug}.json`).join(" ")}`;
 export const sizeOf = (slug: string) =>
   `${(((sizes as Record<string, number>)[slug] || 0) / 1024).toFixed(1)} kB`;
 export const medianSize = () => {
@@ -58,15 +58,37 @@ export function Icon({ name }: { name: "search" | "bookmark" | "bookmark-filled"
     </svg>
   );
 }
-/** A locked-up forme: three blocks in a frame. */
+/** An f made of four parts. */
 export function Mark() {
   return (
-    <svg className="brand-mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-      <rect width="22" height="22" rx="3" fill="currentColor" />
-      <rect x="3" y="3" width="7" height="16" rx="1" fill="#e9492b" />
-      <rect x="12" y="3" width="7" height="7" rx="1" fill="#f2be3e" />
-      <rect x="12" y="12" width="7" height="7" rx="1" fill="#a9cbe6" />
+    <svg className="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="1.5" y="9.5" width="6.2" height="5.5" rx="1.5" />
+      <path d="M8.9 8.500A6.5 6.5 0 0 1 15.1 2v18.500a1.5 1.5 0 0 1-1.5 1.500h-3.200a1.5 1.5 0 0 1-1.5-1.500Z" />
+      <path d="M16.3 2h3.200a3 3 0 0 1 3 3v1.500a1.5 1.5 0 0 1-1.5 1.500h-4.700Z" />
+      <rect x="16.3" y="9.5" width="6.2" height="5.5" rx="1.5" />
     </svg>
+  );
+}
+/** Component names grouped by kind, as a native menu for small screens. */
+export function JumpTo({ slug }: { slug: string }) {
+  return (
+    <label className="jump-to">
+      <span>Go to</span>
+      <select value={slug} onChange={(e) => visit(`/docs/${e.target.value ? `${e.target.value}/` : ""}`)}>
+        <option value="">Getting started</option>
+        {categories.slice(1).map((group) => (
+          <optgroup key={group} label={group}>
+            {catalog
+              .filter((c) => c.category === group)
+              .map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.name}
+                </option>
+              ))}
+          </optgroup>
+        ))}
+      </select>
+    </label>
   );
 }
 /** Mounts live previews only near the viewport, keeping WebGL contexts bounded. */
@@ -101,17 +123,21 @@ export function Traits({ traits, compact = false }: { traits: Trait[]; compact?:
 /** Card behavior shared by the library and the home showcase:
  * clicking the card opens its docs unless the click lands on one of the component's own controls. */
 const interactive = "button, a, input, select, textarea, label, dialog, [role=slider], [role=combobox], [tabindex], .forme-stack-card, .forme-flow li, .forme-sign-paper";
+/** Follow a link from code. The app routes it, so the page doesn't reload. */
+export function visit(href: string, from: Element = document.body) {
+  const link = document.createElement("a");
+  link.href = href;
+  from.appendChild(link);
+  link.click();
+  link.remove();
+}
 export function cardHandlers(href: string) {
   return {
     onClick: (e: React.MouseEvent<HTMLElement>) => {
       // Only controls inside the card count; ancestors like <main tabindex=-1> don't.
       const hit = (e.target as Element).closest(interactive);
       if ((hit && e.currentTarget.contains(hit)) || window.getSelection()?.toString()) return;
-      const link = document.createElement("a");
-      link.href = href;
-      e.currentTarget.appendChild(link);
-      link.click(); // Routed by the app, so no page reload.
-      link.remove();
+      visit(href, e.currentTarget);
     },
   };
 }
@@ -211,23 +237,30 @@ const footerGuides = [
   ["/docs/accessibility/", "Motion & accessibility"],
   ["/docs/registry/", "Using the registry"],
 ];
-export function Footer() {
-  // The page opens in one light and closes in the other.
-  const night = useTheme() === "light";
+/** The end of the home page: a wall of blocks that spells whatever you write on it. */
+/** The site closes on a painting made of blocks. Type, and the blocks turn over to spell it. */
+export function Footer({ short }: { short?: boolean }) {
+  const night = useTheme() === "dark";
+  const [text, setText] = useState("");
   return (
-    <footer className="footer frame">
-      <div className="footer-block" data-scene={night ? "night" : "day"}>
-        <Scene night={night} />
-        <div className="scene-text">
-          <h2>Make something people remember.</h2>
-          <a className="btn" href="/components/">
-            Browse all {catalog.length}
-          </a>
-        </div>
+    <footer className="footer">
+      <div className={`write${short ? " is-short" : ""}`} data-scene={night ? "night" : "day"}>
+        <TypeWall
+          text={text}
+          src={`/images/art/${night ? "night" : "day"}.webp`}
+          relief="/images/art/relief.webp"
+          clear={short ? 0.3 : 0.17}
+          wall={night ? "#14162e" : "#f3efe8"}
+          colors={night ? ["#ff6a4a", "#f2be3e", "#f2bfc4", "#a9cbe6", "#f3efe8", "#5f79ff"] : ["#e9492b", "#2b3fd0", "#f2be3e", "#17493b", "#e88f9b", "#4b1e3f"]}
+        />
+        <label className="write-field">
+          <span>Write on the wall</span>
+          <input value={text} onChange={(e) => setText(e.target.value)} maxLength={26} placeholder="Your name, maybe" autoComplete="off" spellCheck={false} enterKeyHint="done" />
+        </label>
       </div>
-      <div className="footer-row">
+      <div className="footer-row frame">
         <p>
-          Free and MIT licensed. The painted blocks, the theme switch, and the messages on this site are{" "}
+          Free and MIT licensed. The glass, the blocks, the theme switch, and the messages on this site are{" "}
           <a href="/components/">Forme components</a> too.
         </p>
         <nav aria-label="Guides">
@@ -258,14 +291,10 @@ export function useTheme() {
     () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light"),
   );
 }
-/** The painting the site opens and closes on, in day or night. */
-export function Scene({ night, cell }: { night: boolean; cell?: number }) {
-  return <TypeBed src={`/images/art/${night ? "night" : "day"}.webp`} relief="/images/art/relief.webp" focus={0.86} rise={0.54} cell={cell} />;
-}
 /** The install command with a copy button, as shown on the home page and in the docs. */
-export function CopyInstall({ slug }: { slug: string }) {
+export function CopyInstall({ slug }: { slug: string | string[] }) {
   const [copied, copy] = useCopy();
-  const command = installCommand(slug);
+  const command = installCommand(...[slug].flat());
   return (
     <div className="install-command">
       <Code text={command} />

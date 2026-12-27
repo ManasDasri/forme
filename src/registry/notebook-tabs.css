@@ -12,10 +12,11 @@
 .forme-notebook button {
   position: relative;
   flex: 0 1 auto;
+  box-sizing: border-box;
   min-width: 0;
-  height: 40px;
+  height: 44px;
   margin: 0 -5px -1px 0;
-  padding: 0 20px;
+  padding: 0 clamp(10px, 4cqi, 20px);
   overflow: hidden;
   border: 0;
   border-radius: 12px 12px 0 0;
@@ -29,12 +30,17 @@
   white-space: nowrap;
   cursor: pointer;
   transform: translateY(6px);
-  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1),
+    background 0.2s;
 }
 .forme-notebook button:hover {
   transform: translateY(2px);
 }
+/* The open one is never the one that gets shortened. */
 .forme-notebook button[aria-selected="true"] {
+  flex-shrink: 0;
+  max-width: 60%;
   background: var(--forme-notebook-tab);
   transform: none;
 }
@@ -49,6 +55,7 @@
   min-height: 150px;
   padding: 22px 24px;
   border-top: 9px solid var(--forme-notebook);
+  transition: border-color 0.2s;
   border-radius: 12px;
   background: #fffefb;
   font-size: 16px;
@@ -58,8 +65,13 @@
   outline: 2.5px solid currentColor;
   outline-offset: 3px;
 }
-.forme-notebook [role="tabpanel"] > * {
+.forme-notebook [role="tabpanel"] > div > :first-child {
   margin-top: 0;
+}
+.forme-notebook [role="tabpanel"] > div > :last-child {
+  margin-bottom: 0;
+}
+.forme-notebook [role="tabpanel"] > div {
   animation: forme-notebook-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @keyframes forme-notebook-in {
@@ -70,6 +82,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .forme-notebook button {
+    transition: none;
+  }
+  .forme-notebook [role="tabpanel"] {
     transition: none;
   }
   .forme-notebook [role="tabpanel"] > * {

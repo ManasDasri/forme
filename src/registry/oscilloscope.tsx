@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import "./oscilloscope.css";
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
-/** A phosphor waveform you can tune: pointer or arrow keys set frequency and amplitude. */
+/** A wave you can tune by hand: across sets how fast, up and down sets how tall. It leaves its last few passes behind it. */
 export function Oscilloscope({
-  color = "#7dd3fc",
+  color = "#f2be3e",
   speed = 1,
   label = "Oscilloscope",
 }: {
@@ -17,6 +17,12 @@ export function Oscilloscope({
   const tune = useRef({ freq: 3, amp: 0.6 });
   const [readout, setReadout] = useState(tune.current);
   const [paused, setPaused] = useState(false);
+  // Read by the drawing loop, so tuning never restarts the wave.
+  const phase = useRef(0);
+  const live = useRef({ color, speed, redraw: () => {} });
+  live.current.color = color;
+  live.current.speed = speed;
+  useEffect(() => live.current.redraw(), [color, readout]);
   const set = (freq: number, amp: number) => {
     tune.current = { freq: clamp(freq, 1, 9), amp: clamp(amp, 0.1, 1) };
     setReadout(tune.current);
@@ -26,30 +32,35 @@ export function Oscilloscope({
       context = node.getContext("2d");
     if (!context) return;
     const media = matchMedia("(prefers-reduced-motion:reduce)");
+    const eased = { ...tune.current };
+    let passes: number[][] = [],
+      kept = 0;
     let frame = 0,
       visible = false,
       last = performance.now(),
-      t = 0,
       width = 0,
       height = 0;
     const paint = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
-      if (!paused && !media.matches) t += dt * 2.2 * clamp(speed, 0, 3);
+      const moving = !paused && !media.matches;
+      if (moving) phase.current += dt * 2.2 * clamp(live.current.speed, 0, 3);
       last = now;
-      const { freq, amp } = tune.current;
-      // Phosphor persistence: fade the previous frame instead of clearing it.
-      context.globalCompositeOperation = "source-over";
-      context.fillStyle = paused || media.matches ? "#060709" : "rgba(6,7,9,0.32)";
-      context.fillRect(0, 0, width, height);
+      const t = phase.current;
+      // Ease toward the setting, so a jump of the hand is still one bending line.
+      const ease = moving ? 1 - Math.exp(-dt * 14) : 1;
+      eased.freq += (tune.current.freq - eased.freq) * ease;
+      eased.amp += (tune.current.amp - eased.amp) * ease;
+      const { freq, amp } = eased;
+      context.clearRect(0, 0, width, height);
       const pad = 18,
         w = width - pad * 2,
-        h = height - pad * 2 - 26,
+        h = height - pad * 2 - 40,
         mid = pad + h / 2;
-      context.fillStyle = "rgba(255,255,255,0.16)";
+      context.fillStyle = "rgba(255,255,255,0.26)";
       for (let i = 0; i <= 10; i++)
         for (let j = 0; j <= 8; j++) {
           context.beginPath();
-          context.arc(pad + (w * i) / 10, pad + (h * j) / 8, 0.8, 0, Math.PI * 2);
+          context.arc(pad + (w * i) / 10, pad + (h * j) / 8, 1.1, 0, Math.PI * 2);
           context.fill();
         }
       context.strokeStyle = "rgba(255,255,255,0.1)";
@@ -70,33 +81,36 @@ export function Oscilloscope({
         context.lineTo(pad + w / 2 + len, y);
       }
       context.stroke();
-      context.beginPath();
-      for (let x = 0; x <= w; x += 1.5) {
+      const wave: number[] = [];
+      for (let x = 0; x <= w; x += 2) {
         const u = (x / w) * Math.PI * 2;
         const y =
           Math.sin(u * freq + t) * 0.78 +
           Math.sin(u * freq * 2 - t * 1.5) * 0.16 +
           Math.sin(u * freq * 3 + t * 0.7) * 0.06;
-        const taper = Math.sin((x / w) * Math.PI);
-        context.lineTo(pad + x, mid - y * amp * taper * h * 0.46);
+        wave.push(mid - y * amp * Math.sin((x / w) * Math.PI) * h * 0.46);
       }
-      context.globalCompositeOperation = "lighter";
-      context.strokeStyle = color;
-      context.globalAlpha = 0.18;
-      context.lineWidth = 7;
-      context.shadowColor = color;
-      context.shadowBlur = 18;
-      context.stroke();
+      // The last few passes stay on screen, thinner and fainter the older they are.
+      if (moving && now - kept > 45) {
+        passes = [wave, ...passes].slice(0, 7);
+        kept = now;
+      } else if (!moving) passes = [];
+      context.lineJoin = "round";
+      context.lineCap = "round";
+      context.strokeStyle = live.current.color;
+      const trace = (line: number[]) => {
+        context.beginPath();
+        line.forEach((y, i) => context.lineTo(pad + i * 2, y));
+        context.stroke();
+      };
+      for (let i = passes.length - 1; i > 0; i--) {
+        context.globalAlpha = 0.34 * (1 - i / 7);
+        context.lineWidth = 3 - i * 0.3;
+        trace(passes[i]);
+      }
       context.globalAlpha = 1;
-      context.shadowBlur = 6;
-      context.lineWidth = 1.6;
-      context.strokeStyle = color;
-      context.stroke();
-      context.shadowBlur = 0;
-      context.lineWidth = 0.6;
-      context.strokeStyle = "rgba(255,255,255,0.75)";
-      context.stroke();
-      context.globalCompositeOperation = "source-over";
+      context.lineWidth = 4;
+      trace(wave);
     };
     const tick = (now: number) => {
       paint(now);
@@ -109,10 +123,10 @@ export function Oscilloscope({
       if (visible && !document.hidden && !paused && !media.matches)
         frame = requestAnimationFrame(tick);
     };
+    live.current.redraw = () => paint(performance.now());
     const resize = new ResizeObserver(() => {
-      const rect = node.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
+      width = node.clientWidth;
+      height = node.clientHeight;
       const ratio = Math.min(devicePixelRatio || 1, 2);
       node.width = Math.round(width * ratio);
       node.height = Math.round(height * ratio);
@@ -129,14 +143,15 @@ export function Oscilloscope({
     media.addEventListener("change", start);
     return () => {
       cancelAnimationFrame(frame);
+      live.current.redraw = () => {};
       resize.disconnect();
       observer.disconnect();
       document.removeEventListener("visibilitychange", start);
       media.removeEventListener("change", start);
     };
-  }, [color, speed, paused, readout]);
+  }, [paused]);
   return (
-    <div className="forme-scope" style={{ color }}>
+    <div className="forme-scope">
       <div
         className="forme-scope-screen"
         tabIndex={0}
@@ -164,7 +179,7 @@ export function Oscilloscope({
         <span className="forme-scope-readout">
           <span>Amplitude</span> {readout.amp.toFixed(2)}
         </span>
-        <button aria-pressed={paused} onClick={() => setPaused(!paused)}>
+        <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
           {paused ? "Resume" : "Pause"}
         </button>
       </div>
