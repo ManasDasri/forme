@@ -58,7 +58,7 @@
 }
 [data-ink="vermilion"] {
   background: #e9492b;
-  color: #1f0a05;
+  color: #0f0302;
 }
 [data-ink="maize"] {
   background: #f2be3e;
@@ -81,7 +81,7 @@
   color: #fbeaf4;
 }
 
-/* Behind each demo, a quiet landscape painted entirely in that ink. */
+/* Behind each demo, a sheet of fluted glass with light in that ink behind it. */
 .stage[data-ink]::before,
 .shop [data-ink]::before {
   content: "";
@@ -91,37 +91,52 @@
   background: var(--view) center / cover;
 }
 [data-ink="paper"] {
-  --view: url("/images/views/paper.webp");
+  --view: url("/images/glass/paper.webp");
+  --view-2: url("/images/glass/paper-2.webp");
 }
 [data-ink="metal"] {
-  --view: url("/images/views/metal.webp");
+  --view: url("/images/glass/metal.webp");
+  --view-2: url("/images/glass/metal-2.webp");
 }
 [data-ink="coal"] {
-  --view: url("/images/views/coal.webp");
+  --view: url("/images/glass/coal.webp");
+  --view-2: url("/images/glass/coal-2.webp");
 }
 [data-ink="ultramarine"] {
-  --view: url("/images/views/ultramarine.webp");
+  --view: url("/images/glass/ultramarine.webp");
+  --view-2: url("/images/glass/ultramarine-2.webp");
 }
 [data-ink="vermilion"] {
-  --view: url("/images/views/vermilion.webp");
+  --view: url("/images/glass/vermilion.webp");
+  --view-2: url("/images/glass/vermilion-2.webp");
 }
 [data-ink="maize"] {
-  --view: url("/images/views/maize.webp");
+  --view: url("/images/glass/maize.webp");
+  --view-2: url("/images/glass/maize-2.webp");
 }
 [data-ink="spruce"] {
-  --view: url("/images/views/spruce.webp");
+  --view: url("/images/glass/spruce.webp");
+  --view-2: url("/images/glass/spruce-2.webp");
 }
 [data-ink="blush"] {
-  --view: url("/images/views/blush.webp");
+  --view: url("/images/glass/blush.webp");
+  --view-2: url("/images/glass/blush-2.webp");
 }
 [data-ink="sky"] {
-  --view: url("/images/views/sky.webp");
+  --view: url("/images/glass/sky.webp");
+  --view-2: url("/images/glass/sky-2.webp");
 }
 [data-ink="plum"] {
-  --view: url("/images/views/plum.webp");
+  --view: url("/images/glass/plum.webp");
+  --view-2: url("/images/glass/plum-2.webp");
 }
-/* Neighbours in the same ink face the other way. */
-.tile:nth-child(even) .stage::before {
+/* Two sheets and their mirror images take turns, so neighbours in the same ink differ. */
+.tile:nth-child(even) .stage::before,
+.block:nth-child(even) .stage::before {
+  background-image: var(--view-2);
+}
+.tile:nth-child(3n) .stage::before,
+.block:nth-child(3n) .stage::before {
   scale: -1 1;
 }
 

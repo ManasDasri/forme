@@ -490,6 +490,19 @@ export const catalog: CatalogItem[] = [
     span: "wide",
   },
   {
+    slug: "envelope",
+    name: "Envelope",
+    category: "Cards",
+    description: "Crack the wax, the flap swings back, and the letter slides out and comes to you.",
+    usage:
+      "<Envelope onOpen={() => track(\"opened\")}>\n  <p>You're invited.</p>\n</Envelope>",
+    props:
+      "children are the letter, and stay hidden from assistive technology until opened. A button with aria-expanded opens and closes it, Escape closes it, and a click partway turns the animation round. Set --forme-envelope, --forme-envelope-lining, and --forme-envelope-wax for the paper, lining, and seal.",
+    traits: ["reduced-motion","keyboard","zero-deps"],
+    ink: "sky",
+    span: "tall",
+  },
+  {
     slug: "product-card",
     name: "Product card",
     category: "Cards",
@@ -523,19 +536,6 @@ export const catalog: CatalogItem[] = [
       "Accepts native div props and any children. Tilts toward a pointer or finger, and settles when you leave. Set --forme-holo-foil from 0 to 1 for more or less shine. Reduced motion keeps the foil but not the tilt.",
     traits: ["reduced-motion","zero-deps"],
     ink: "coal",
-  },
-  {
-    slug: "envelope",
-    name: "Envelope",
-    category: "Cards",
-    description: "Crack the wax, the flap swings back, and the letter slides out and comes to you.",
-    usage:
-      "<Envelope onOpen={() => track(\"opened\")}>\n  <p>You're invited.</p>\n</Envelope>",
-    props:
-      "children are the letter, and stay hidden from assistive technology until opened. A button with aria-expanded opens and closes it, Escape closes it, and a click partway turns the animation round. Set --forme-envelope, --forme-envelope-lining, and --forme-envelope-wax for the paper, lining, and seal.",
-    traits: ["reduced-motion","keyboard","zero-deps"],
-    ink: "sky",
-    span: "tall",
   },
   {
     slug: "vinyl-player",
