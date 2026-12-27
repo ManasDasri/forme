@@ -3,8 +3,6 @@ import { catalog, categories, type Category, type Ink } from "./catalog";
 import { Demo } from "./Demo";
 import { FlutedGlassShader } from "./registry/fluted-glass-shader";
 import { KeyButton } from "./registry/key-button";
-import { Knob } from "./registry/knob";
-import { RockerSwitch } from "./registry/rocker-switch";
 import { useTheme } from "./ui";
 import "./glass.css";
 
@@ -16,16 +14,14 @@ const glasses = {
 };
 type GlassName = keyof typeof glasses;
 
-/** The opening. The parts on the plate run the glass behind it. */
+/** The opening. The keys change the color of the glass. */
 export function Hero() {
   const night = useTheme() === "dark";
   const [name, setName] = useState<GlassName>("Ember");
-  const [rib, setRib] = useState(46);
-  const [moving, setMoving] = useState(true);
   const colors = glasses[name][night ? "night" : "day"];
   return (
     <section className="hero" data-scene={night ? "night" : "day"} aria-label="Introduction" style={{ "--ground": colors[0] } as CSSProperties}>
-      <FlutedGlassShader rib={rib} colors={colors} speed={moving ? 1 : 0} />
+      <FlutedGlassShader rib={46} colors={colors} />
       <div className="hero-row frame">
         <div className="scene-text">
           <h1>
@@ -46,19 +42,12 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="plate" role="group" aria-label="Change the glass">
-          <Knob label="Rib width" min={14} max={140} step={2} value={rib} onChange={setRib} format={(v) => `${v} px`} color="#e9492b" />
-          <div className="plate-switch">
-            <RockerSwitch label="Movement" checked={moving} onChange={setMoving} />
-            <span aria-hidden="true">Movement</span>
-          </div>
-          <div className="plate-keys">
-            {(Object.keys(glasses) as GlassName[]).map((g) => (
-              <KeyButton key={g} color={glasses[g].cap} ink="#fff" aria-pressed={g === name} onClick={() => setName(g)}>
-                {g}
-              </KeyButton>
-            ))}
-          </div>
+        <div className="hero-keys" role="group" aria-label="Color of the glass">
+          {(Object.keys(glasses) as GlassName[]).map((g) => (
+            <KeyButton key={g} color={glasses[g].cap} ink="#fff" aria-pressed={g === name} onClick={() => setName(g)}>
+              {g}
+            </KeyButton>
+          ))}
         </div>
       </div>
     </section>
